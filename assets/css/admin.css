@@ -1,0 +1,75 @@
+/* Status Desk admin page. */
+.sdesk-wrap{--sdesk-max:1200px;--sdesk-accent:var(--wp-admin-theme-color,#2271b1)}
+.sdesk-wrap .sdesk-card,.sdesk-wrap .sdesk-table,.sdesk-wrap>.notice.inline{max-width:var(--sdesk-max);box-sizing:border-box}
+.sdesk-wrap .sdesk-card{background:#fff;border:1px solid #c3c4c7;border-radius:4px;padding:4px 20px 8px;margin:16px 0}
+.sdesk-wrap .sdesk-card h3{margin:14px 0 0;font-size:14px}
+.sdesk-wrap .sdesk-card .form-table{margin-top:4px}
+.sdesk-wrap .sdesk-form>h2{margin:8px 0 0}
+.sdesk-wrap .sdesk-back{margin:16px 0 0}
+.sdesk-wrap .sdesk-intro{max-width:900px;margin:16px 0 0}
+.sdesk-wrap .sdesk-empty h2{margin-top:12px}
+.sdesk-wrap .sdesk-empty-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.sdesk-wrap .sdesk-inline-form{display:inline}
+.sdesk-wrap .sdesk-search-form .search-box{margin:12px 0 8px}
+.sdesk-wrap .sdesk-clear{clear:both}
+.sdesk-wrap .sdesk-table{margin-top:16px}
+.sdesk-wrap .sdesk-table .woocommerce-help-tip{margin-left:2px}
+@media (min-width:783px){
+	.sdesk-wrap .sdesk-table .column-status{width:24%}
+	.sdesk-wrap .sdesk-table .column-slug{width:14%}
+	.sdesk-wrap .sdesk-table .column-order_count{width:7%;text-align:right}
+	/* Text cells line up with the first line of the badge in the primary cell. */
+	.sdesk-wrap .sdesk-table-badges tbody td:not(.column-primary){padding-top:13px}
+}
+.sdesk-wrap .sdesk-table code{white-space:nowrap;word-break:normal}
+.sdesk-wrap .sdesk-table tr.sdesk-highlight td{background:#fcf9e8}
+.sdesk-wrap .sdesk-table tr.sdesk-highlight td.column-primary{box-shadow:inset 4px 0 0 var(--sdesk-accent)}
+.sdesk-wrap .sdesk-table .row-title{text-decoration:none}
+.sdesk-wrap .sdesk-table .row-title mark.order-status{font-weight:400}
+.sdesk-wrap .sdesk-flag-row{display:flex;align-items:flex-start;gap:6px;margin:0 0 8px}
+.sdesk-wrap .form-table td fieldset .sdesk-flag-row label.sdesk-flag{margin:0!important}
+.sdesk-wrap .form-table td>label.sdesk-flag{display:inline-flex}
+.sdesk-wrap .sdesk-flag-row.is-disabled input[type=checkbox]{opacity:1;border-color:#a7aaad;background:#f0f0f1;cursor:not-allowed}
+.sdesk-wrap label.sdesk-flag{display:inline-flex;align-items:flex-start;gap:8px;margin:4px 0}
+.sdesk-wrap label.sdesk-flag input{flex:none;margin:2px 0 0}
+.sdesk-wrap .sdesk-flag-row .woocommerce-help-tip{flex:none;margin-top:2px}
+.sdesk-wrap .sdesk-flag-row.is-disabled,.sdesk-wrap .sdesk-flag-row.is-disabled label{color:#646970}
+.sdesk-wrap .submit .button+a,.sdesk-wrap p>.button+a,.sdesk-wrap p>.button-primary+a{margin-left:8px}
+.sdesk-wrap .sdesk-email-state{margin:6px 0 0;color:#50575e}
+.sdesk-wrap .sdesk-warning{color:#996800;margin:4px 0 0}
+.sdesk-wrap .sdesk-field-error{color:#d63638;margin:4px 0 0}
+.sdesk-wrap .form-invalid .sdesk-field-error{font-weight:600}
+.sdesk-wrap tr.form-invalid input:not([type=checkbox]),.sdesk-wrap tr.form-invalid select{border-color:#d63638;box-shadow:0 0 0 1px #d63638}
+.sdesk-wrap .sdesk-delete-confirmation{border-left:4px solid #d63638}
+.sdesk-wrap .button.sdesk-button-delete{color:#b32d2e;border-color:#b32d2e}
+.sdesk-wrap .button.sdesk-button-delete:hover,.sdesk-wrap .button.sdesk-button-delete:focus{color:#fff;background:#b32d2e;border-color:#b32d2e}
+.sdesk-wrap .sdesk-icons{display:flex;flex-wrap:wrap;gap:6px;max-width:640px}
+.sdesk-wrap .sdesk-icon-option{position:relative;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid #c3c4c7;border-radius:4px;background:#fff;cursor:pointer}
+.sdesk-wrap .sdesk-icon-option:hover{border-color:#8c8f94;background:#f6f7f7}
+.sdesk-wrap .sdesk-icon-option input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.sdesk-wrap .sdesk-icon-option:has(input:checked){border-color:var(--sdesk-accent);box-shadow:0 0 0 1px var(--sdesk-accent);background:#f0f6fc}
+.sdesk-wrap .sdesk-icon-option:has(input:focus-visible){outline:2px solid var(--sdesk-accent);outline-offset:1px}
+.sdesk-wrap .sdesk-icon-option .dashicons{font-size:20px;width:20px;height:20px}
+.sdesk-wrap .sdesk-icon-none{color:#787c82}
+/* The hidden original select of selectWoo must stay 1px wide. */
+.sdesk-wrap select.sdesk-next-select:not(.select2-hidden-accessible){min-width:320px;max-width:100%}
+.sdesk-wrap .select2-container{min-width:320px;max-width:100%}
+:where(.sdesk-wrap) mark.order-status{display:inline-flex;line-height:2.5em;color:#454545;background:#e5e5e5;border-radius:4px;border-bottom:1px solid rgba(0,0,0,.05);margin:-.25em 0;cursor:inherit!important;white-space:nowrap;max-width:100%}
+:where(.sdesk-wrap) mark.order-status>span{margin:0 1em;overflow:hidden;text-overflow:ellipsis}
+.sdesk-wrap .sdesk-preview-wrap mark.order-status .dashicons{font-size:14px;width:14px;height:14px;line-height:inherit;margin-right:4px;vertical-align:-2px}
+.sdesk-wrap .sdesk-section-title{margin:28px 0 0;font-size:1.3em}
+@media (max-width:782px){
+	.sdesk-wrap select.sdesk-next-select:not(.select2-hidden-accessible),.sdesk-wrap .select2-container{min-width:0;width:100%!important}
+	.sdesk-wrap .select2-search--inline:first-child .select2-search__field{width:100%!important}
+	.sdesk-wrap .sdesk-table code{white-space:normal;word-break:normal;overflow-wrap:anywhere}
+	.sdesk-wrap .sdesk-table .row-actions{position:static;left:auto}
+	.sdesk-wrap .sdesk-table tbody tr{display:block!important}
+	.sdesk-wrap .sdesk-table td.column-primary{width:auto;float:none;padding-right:50px}
+	.sdesk-wrap .sdesk-table tbody tr:not(:has(>.check-column)) td.column-primary{display:block;width:auto!important}
+	.sdesk-wrap .sdesk-table tr td:not(.column-primary){clear:both}
+	.sdesk-wrap .sdesk-table .row-actions span{padding:0 4px 0 0}
+	.sdesk-wrap .nav-tab{margin:0 4px 4px 0;padding:6px 8px;font-size:13px}
+}
+.sdesk-wrap .sdesk-settings-card h2{font-size:15px;margin:16px 0 4px}
+.sdesk-wrap .sdesk-settings-card>.description{margin:0 0 4px}
+.sdesk-wrap .sdesk-setting-state{margin:0 0 8px}
