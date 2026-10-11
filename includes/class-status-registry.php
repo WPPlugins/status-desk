@@ -50,7 +50,7 @@ class Status_Registry {
 			'exclude_from_search'       => false,
 			'show_in_admin_all_list'    => $show,
 			'show_in_admin_status_list' => $show,
-			// Same shape as _n_noop(), built directly: the label is the shop's own text, not a translatable string.
+			// Same shape as _n_noop().
 			'label_count'               => array(
 				0          => $format,
 				1          => $format,
@@ -71,8 +71,7 @@ class Status_Registry {
 	}
 
 	/**
-	 * Escape "%" so an admin-defined label can be embedded in a sprintf() format
-	 * (WordPress runs label_count through sprintf; "50% deposit" must not break it).
+	 * Escape "%" in a label for use in a sprintf() format.
 	 *
 	 * @param string $label Label.
 	 * @return string
@@ -109,7 +108,7 @@ class Status_Registry {
 			return $statuses;
 		}
 
-		// WooCommerce calls this filter several times per order row: build each distinct list once per request.
+		// Build each distinct list once per request.
 		$memo_key = Settings::revision() . '|' . md5( (string) wp_json_encode( $statuses ) );
 		if ( isset( self::$memo[ $memo_key ] ) ) {
 			return self::$memo[ $memo_key ];
@@ -166,7 +165,7 @@ class Status_Registry {
 		};
 
 		foreach ( $statuses as $status_key => $label ) {
-			// Skip copies of our own statuses registered by someone else; we place them.
+			// Skip managed statuses here; they are placed by position.
 			if ( isset( $managed_keys[ $status_key ] ) ) {
 				continue;
 			}
@@ -206,7 +205,7 @@ class Status_Registry {
 	}
 
 	/**
-	 * Legacy WooCommerce reports: include managed statuses that are flagged for reports.
+	 * WooCommerce reports: include managed statuses that are flagged for reports.
 	 *
 	 * @param array|mixed $statuses Status slugs without wc-.
 	 * @return array|mixed

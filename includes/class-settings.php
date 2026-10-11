@@ -2,9 +2,6 @@
 /**
  * Settings and status persistence.
  *
- * Everything lives in one small autoloaded option because the statuses are
- * needed on every request (WordPress registers them on `init`).
- *
  * @package StatusDesk
  */
 
@@ -17,10 +14,7 @@ defined( 'ABSPATH' ) || exit;
  */
 class Settings {
 	/**
-	 * Maximum custom slug length.
-	 *
-	 * WordPress stores post_status in varchar(20). WooCommerce prefixes order
-	 * statuses with "wc-", so the custom part must stay at 17 chars or less.
+	 * Maximum custom slug length without the "wc-" prefix.
 	 */
 	const MAX_SLUG_LENGTH = 17;
 
@@ -30,7 +24,7 @@ class Settings {
 	const MAX_NOTE_LENGTH = 1000;
 
 	/**
-	 * Maximum length of a status label (the option is autoloaded on every request).
+	 * Maximum length of a status label.
 	 */
 	const MAX_LABEL_LENGTH = 100;
 
@@ -122,7 +116,7 @@ class Settings {
 	}
 
 	/**
-	 * Drop the request cache (tests, migrations).
+	 * Drop the request cache.
 	 *
 	 * @return void
 	 */
@@ -163,7 +157,7 @@ class Settings {
 		}
 
 		$clean['delete_on_remove'] = empty( $settings['delete_on_remove'] ) ? 0 : 1;
-		// On unless switched off: shops that update from an older version get it too (sending fewer duplicates is safe).
+		// On unless switched off.
 		$clean['customer_email_once'] = array_key_exists( 'customer_email_once', $settings ) && empty( $settings['customer_email_once'] ) ? 0 : 1;
 
 		return $clean;
@@ -207,10 +201,7 @@ class Settings {
 		);
 
 		/**
-		 * Filter a sanitized status row before it is stored or used.
-		 *
-		 * Keep extension data in the extension's own option: keys that are not
-		 * part of the status row are dropped after this filter.
+		 * Filter a sanitized status row; keys outside the status row are dropped afterwards.
 		 *
 		 * @param array $clean  Sanitized status.
 		 * @param array $status Raw status.
@@ -373,8 +364,7 @@ class Settings {
 	}
 
 	/**
-	 * Managed statuses that count as "the order was placed" when entered from
-	 * pending/failed (everything except statuses that still wait for payment).
+	 * Managed statuses that count as a placed order (all except those awaiting payment).
 	 *
 	 * @return string[]
 	 */
@@ -391,9 +381,6 @@ class Settings {
 
 	/**
 	 * Next-status buttons for any status.
-	 *
-	 * Managed statuses carry their own buttons. Other statuses (built-in
-	 * WooCommerce ones) have none unless an extension adds them.
 	 *
 	 * @param string $slug Status slug.
 	 * @return array
@@ -661,8 +648,6 @@ class Settings {
 		/**
 		 * Fires after a managed status was deleted.
 		 *
-		 * Extensions remove their references to the status here.
-		 *
 		 * @param string $slug Status slug.
 		 */
 		do_action( 'status_desk_status_deleted', $slug );
@@ -695,9 +680,7 @@ class Settings {
 			);
 		}
 
-		// Legacy storage. WP_Query silently drops statuses that are not registered
-		// in the current request (and would then count every order), so ask the
-		// posts table directly.
+		// Post storage: count in the posts table directly.
 		global $wpdb;
 		$count = $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- admin-only count, must not be cached.
 			$wpdb->prepare(
@@ -712,16 +695,11 @@ class Settings {
 	/**
 	 * Number of orders per status (slug without wc- => count), for display.
 	 *
-	 * One query for all statuses, cached and kept current by WooCommerce
-	 * (OrderUtil::get_count_for_type()). Includes statuses that are not
-	 * registered right now. Use count_orders_with_status() where an exact,
-	 * uncached number matters (deleting a status).
-	 *
 	 * @return array<string,int>
 	 */
 	public static function order_counts() {
 		$counts = array();
-		if ( class_exists( '\Automattic\WooCommerce\Utilities\OrderUtil' ) && method_exists( '\Automattic\WooCommerce\Utilities\OrderUtil', 'get_count_for_type' ) ) { // @phpstan-ignore function.alreadyNarrowedType (get_count_for_type() exists since WooCommerce 8.7; older shops fall back below.)
+		if ( class_exists( '\Automattic\WooCommerce\Utilities\OrderUtil' ) && method_exists( '\Automattic\WooCommerce\Utilities\OrderUtil', 'get_count_for_type' ) ) { // @phpstan-ignore function.alreadyNarrowedType (get_count_for_type() needs WooCommerce 8.7+.)
 			foreach ( (array) \Automattic\WooCommerce\Utilities\OrderUtil::get_count_for_type( 'shop_order' ) as $status => $count ) {
 				$counts[ preg_replace( '/^wc-/', '', (string) $status ) ] = absint( $count );
 			}
@@ -776,9 +754,7 @@ class Settings {
 	}
 
 	/**
-	 * Query trashed orders by their pre-trash status, for HPOS and legacy storage.
-	 *
-	 * The legacy order data store ignores meta_query, so posts are queried directly there.
+	 * Query trashed orders by their pre-trash status, for HPOS and post storage.
 	 *
 	 * @param string $slug  Status slug.
 	 * @param int    $limit Limit.

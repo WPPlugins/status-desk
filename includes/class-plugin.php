@@ -38,19 +38,16 @@ class Plugin {
 		}
 
 		/**
-		 * Fires after Status Desk has registered its hooks. Add-ons start here.
+		 * Fires after Status Desk has registered its hooks.
 		 *
 		 * @param string $version Plugin version.
-		 * @param string $api     Extension API generation (STATUS_DESK_API).
+		 * @param string $api     Extension API version (STATUS_DESK_API).
 		 */
 		do_action( 'status_desk_loaded', STATUS_DESK_VERSION, STATUS_DESK_API );
 	}
 
 	/**
 	 * Admin notice when WooCommerce is missing, on the Plugins screen only.
-	 *
-	 * WordPress already refuses to activate Status Desk without WooCommerce
-	 * ("Requires Plugins"), so this shows only when WooCommerce went missing later.
 	 *
 	 * @return void
 	 */

@@ -1,11 +1,6 @@
-<?php // phpcs:disable Generic.Files.OneObjectStructurePerFile.MultipleFound, WordPress.Files.FileName.InvalidClassFileName -- intentional: one tiny class per email slot.
+<?php // phpcs:disable Generic.Files.OneObjectStructurePerFile.MultipleFound, WordPress.Files.FileName.InvalidClassFileName -- one class per email slot.
 /**
  * Distinct class names for status emails.
- *
- * WooCommerce's email preview and "Send a test email" find an email by its PHP
- * class name, so every status email needs its own class. Each slot is an empty
- * subclass; Emails::register_emails() hands them out in a stable order. More
- * emails than slots still send correctly, only their preview falls back.
  *
  * @package StatusDesk
  */

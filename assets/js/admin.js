@@ -89,7 +89,7 @@
 			} );
 		}
 
-		// "Customer can pay" has no effect while the status counts as paid.
+		// Disable "Customer can pay" while the status counts as paid.
 		var $paid = $( '#sdesk-is_paid' );
 		var $pay = $( '#sdesk-needs_payment' );
 		function syncPayment() {
@@ -107,7 +107,7 @@
 		if ( $form.length ) {
 			var initial = null;
 			setTimeout( function () {
-				// After a validation error the restored values are not saved yet.
+				// Restored values after a validation error count as unsaved.
 				initial = $( '.sdesk-field-error' ).length ? '' : $form.serialize();
 			}, 0 );
 			$form.on( 'submit', function () {

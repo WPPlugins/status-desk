@@ -51,7 +51,7 @@
 .sdesk-wrap .sdesk-icon-option:has(input:focus-visible){outline:2px solid var(--sdesk-accent);outline-offset:1px}
 .sdesk-wrap .sdesk-icon-option .dashicons{font-size:20px;width:20px;height:20px}
 .sdesk-wrap .sdesk-icon-none{color:#787c82}
-/* The hidden original select of selectWoo must stay 1px wide. */
+/* Excludes the hidden original select of selectWoo. */
 .sdesk-wrap select.sdesk-next-select:not(.select2-hidden-accessible){min-width:320px;max-width:100%}
 .sdesk-wrap .select2-container{min-width:320px;max-width:100%}
 :where(.sdesk-wrap) mark.order-status{display:inline-flex;line-height:2.5em;color:#454545;background:#e5e5e5;border-radius:4px;border-bottom:1px solid rgba(0,0,0,.05);margin:-.25em 0;cursor:inherit!important;white-space:nowrap;max-width:100%}

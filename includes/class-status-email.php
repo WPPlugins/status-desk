@@ -2,8 +2,6 @@
 /**
  * Customer email for one managed status.
  *
- * Loaded only when WooCommerce builds its mailer (WC_Email is available then).
- *
  * @package StatusDesk
  */
 
@@ -51,8 +49,7 @@ class Status_Email extends \WC_Email {
 	private static $sent_now = 0;
 
 	/**
-	 * Emails sent right away in one request; more go out in the background
-	 * (a bulk action on 100 orders would otherwise send 100 emails before the page loads).
+	 * Emails sent right away per request; further emails are queued.
 	 */
 	const SEND_NOW = 5;
 
@@ -65,7 +62,7 @@ class Status_Email extends \WC_Email {
 		$this->status         = $status;
 		$this->id             = Emails::key( $status['slug'] );
 		$this->customer_email = true;
-		if ( property_exists( $this, 'email_group' ) ) { // @phpstan-ignore function.alreadyNarrowedType (WooCommerce versions before the email groups do not have this property.)
+		if ( property_exists( $this, 'email_group' ) ) { // @phpstan-ignore function.alreadyNarrowedType (property depends on the WooCommerce version.)
 			$this->email_group = 'orders';
 		}
 		$this->template_base  = STATUS_DESK_PATH . 'templates/';
@@ -141,8 +138,6 @@ class Status_Email extends \WC_Email {
 		/**
 		 * Whether this status email should be sent for this order.
 		 *
-		 * Return false to skip it, e.g. when another plugin moved the order and sends its own email.
-		 *
 		 * @param bool      $send  Send the email.
 		 * @param \WC_Order $order Order.
 		 * @param \WC_Email $email This email.
@@ -192,7 +187,7 @@ class Status_Email extends \WC_Email {
 	}
 
 	/**
-	 * Reset the per-request counter (tests).
+	 * Reset the per-request counter.
 	 *
 	 * @return void
 	 */

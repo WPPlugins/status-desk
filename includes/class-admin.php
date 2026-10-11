@@ -97,7 +97,7 @@ class Admin {
 	}
 
 	/**
-	 * Load WooCommerce admin styles/scripts (help tips, enhanced selects) on our page.
+	 * Load WooCommerce admin styles/scripts (help tips, enhanced selects) on the plugin page.
 	 *
 	 * @param array $ids Screen ids.
 	 * @return array
@@ -110,7 +110,7 @@ class Admin {
 	}
 
 	/**
-	 * Assets for our page only.
+	 * Assets for the plugin page only.
 	 *
 	 * @param string $hook Current admin page hook.
 	 * @return void
@@ -191,7 +191,7 @@ class Admin {
 	}
 
 	/**
-	 * URL of the orders list filtered by a status, for HPOS and legacy storage.
+	 * URL of the orders list filtered by a status, for HPOS and post storage.
 	 *
 	 * @param string $status Status slug without wc- ("trash" for the Trash).
 	 * @return string
@@ -261,9 +261,6 @@ class Admin {
 	/**
 	 * A query-string value as an unslashed, NOT sanitized string ('' when missing or not a scalar).
 	 *
-	 * Only for reading view state (tab, search, page…); never trusted for changes.
-	 * Callers must sanitize the result (sanitize_key(), sanitize_text_field(), absint()…).
-	 *
 	 * @param string $key Key.
 	 * @return string
 	 */
@@ -272,9 +269,7 @@ class Admin {
 	}
 
 	/**
-	 * A posted single-line value, unslashed and sanitized ('' or $fallback when missing or not a scalar).
-	 *
-	 * Only call from a handler that has already verified its nonce.
+	 * A posted single-line value, unslashed and sanitized (nonce-verified handlers only).
 	 *
 	 * @param string $key      Field name.
 	 * @param string $fallback Value when the field is missing.
@@ -285,9 +280,7 @@ class Admin {
 	}
 
 	/**
-	 * A posted checkbox as 1 or 0.
-	 *
-	 * Only call from a handler that has already verified its nonce.
+	 * A posted checkbox as 1 or 0 (nonce-verified handlers only).
 	 *
 	 * @param string $key Field name.
 	 * @return int
@@ -297,9 +290,7 @@ class Admin {
 	}
 
 	/**
-	 * A posted list of keys (slugs), each run through sanitize_key().
-	 *
-	 * Only call from a handler that has already verified its nonce.
+	 * A posted list of keys (slugs), each run through sanitize_key() (nonce-verified handlers only).
 	 *
 	 * @param string $key Field name (without []).
 	 * @return string[]
@@ -308,7 +299,7 @@ class Admin {
 		if ( ! isset( $_POST[ $key ] ) || ! is_array( $_POST[ $key ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- the calling handler verified the nonce.
 			return array();
 		}
-		$values = array_filter( wp_unslash( $_POST[ $key ] ), 'is_scalar' ); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- the calling handler verified the nonce; sanitized on the next line.
+		$values = array_filter( wp_unslash( $_POST[ $key ] ), 'is_scalar' ); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- nonce verified by caller; sanitized below.
 		return array_values(
 			array_filter(
 				array_map(
@@ -322,12 +313,7 @@ class Admin {
 	}
 
 	/**
-	 * Fields that extensions add to Status Desk forms.
-	 *
-	 * Extensions name their fields status_desk_ext[<extension>][<field>] (for example
-	 * status_desk_ext[my-addon][message]). Values are unslashed and run through
-	 * sanitize_textarea_field(); extensions validate them further before storing.
-	 * Only call from a handler that has already verified its nonce.
+	 * Fields that extensions add to Status Desk forms (status_desk_ext[<extension>][<field>]).
 	 *
 	 * @return array
 	 */
@@ -335,7 +321,7 @@ class Admin {
 		if ( ! isset( $_POST['status_desk_ext'] ) || ! is_array( $_POST['status_desk_ext'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- the calling handler verified the nonce.
 			return array();
 		}
-		return map_deep( wp_unslash( $_POST['status_desk_ext'] ), 'sanitize_textarea_field' ); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- the calling handler verified the nonce; sanitized by map_deep().
+		return map_deep( wp_unslash( $_POST['status_desk_ext'] ), 'sanitize_textarea_field' ); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- nonce verified by caller; sanitized by map_deep().
 	}
 
 	/**
@@ -812,7 +798,7 @@ class Admin {
 		$preview = array_merge(
 			$status,
 			array(
-				'slug'  => 'sdesk-preview', // Not the real slug: the preview is drawn by admin.js, not by the saved CSS.
+				'slug'  => 'sdesk-preview', // Placeholder slug; admin.js draws the preview.
 				'label' => '' !== $status['label'] ? $status['label'] : __( 'Preview', 'status-desk' ),
 			)
 		);
@@ -952,7 +938,7 @@ class Admin {
 		echo '<p class="description">' . esc_html( sprintf( __( 'Up to %d. Every status is also available under Bulk actions in the orders list.', 'status-desk' ), self::MAX_NEXT ) ) . '</p>';
 		echo '</td></tr></tbody></table></div>';
 
-		// Section: communication. Add-ons (Status Desk Pro) add team fields to this card.
+		// Section: communication; add-ons may add fields here.
 		$communication = has_action( 'status_desk_status_form_after_fields' ) ? __( 'Customer and team communication', 'status-desk' ) : __( 'Customer communication', 'status-desk' );
 		echo '<div class="sdesk-card"><h3>' . esc_html( $communication ) . '</h3>';
 		echo '<table class="form-table" role="presentation"><tbody>';
@@ -1098,15 +1084,15 @@ class Admin {
 		echo '</tbody></table></div>';
 
 		/**
-		 * Print extra cards (each a complete .sdesk-card block) between Notifications and Plugin data on the Settings tab.
+		 * Print extra cards (.sdesk-card blocks) between Notifications and Plugin data on the Settings tab.
 		 */
 		do_action( 'status_desk_settings_cards' );
 
 		if ( has_action( 'status_desk_settings_fields' ) ) {
-			// Add-ons built for Status Desk 1.4 and older print plain rows.
+			// Card for add-ons that print plain rows.
 			echo '<div class="sdesk-card sdesk-settings-card"><table class="form-table" role="presentation"><tbody>';
 			/**
-			 * Print extra settings rows (table rows) on the Settings tab. Kept for add-ons written for Status Desk 1.4 and older.
+			 * Print extra settings rows (table rows) on the Settings tab.
 			 */
 			do_action( 'status_desk_settings_fields' );
 			echo '</tbody></table></div>';
@@ -1387,12 +1373,11 @@ class Admin {
 			)
 		);
 
-		// Set first: an add-on may replace it with a warning (e.g. an email address it left out).
+		// Default notice; add-ons may replace it.
 		$this->set_notice( __( 'Settings saved.', 'status-desk' ) );
 
 		/**
 		 * Fires when the Settings tab form is saved (nonce and capability already checked).
-		 * Call Admin::flash() to replace the "Settings saved." message.
 		 *
 		 * @param array $ext Extension fields, see Admin::extension_fields().
 		 */
@@ -1500,7 +1485,7 @@ class Admin {
 			return '';
 		}
 
-		// Built-in WooCommerce statuses cannot be imported: Settings explains that the slug belongs to WooCommerce.
+		// Built-in WooCommerce statuses are rejected by Settings.
 		if ( Settings::is_protected_slug( $slug ) ) {
 			return '';
 		}

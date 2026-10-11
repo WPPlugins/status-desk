@@ -21,7 +21,7 @@ class Order_Behaviour {
 	public function init() {
 		add_filter( 'wc_order_is_editable', array( $this, 'filter_is_editable' ), 20, 2 );
 		add_filter( 'woocommerce_valid_order_statuses_for_payment', array( $this, 'filter_valid_for_payment' ), 20, 2 );
-		// A paid order must also be able to leave an "awaiting payment" status.
+		// Also allow payment completion from "awaiting payment" statuses.
 		add_filter( 'woocommerce_valid_order_statuses_for_payment_complete', array( $this, 'filter_valid_for_payment' ), 20, 2 );
 		add_action( 'init', array( $this, 'hook_paid_side_effects' ), 20 );
 	}
@@ -44,10 +44,7 @@ class Order_Behaviour {
 	}
 
 	/**
-	 * WooCommerce reduces stock, records sales and coupon usage only when an order
-	 * enters processing / completed / on-hold. Do the same when a new order goes
-	 * straight from pending (or failed) to a managed status, e.g. via a payment
-	 * method default. Each function is idempotent (WooCommerce keeps a flag).
+	 * Reduces stock and records sales and coupon usage when a new order enters a managed status.
 	 *
 	 * @return void
 	 */
@@ -73,7 +70,7 @@ class Order_Behaviour {
 	 * @param \WC_Order|null $order    Order.
 	 * @return array
 	 */
-	public function filter_valid_for_payment( $statuses, $order = null ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter -- signature of the woocommerce_valid_order_statuses_for_payment filter.
+	public function filter_valid_for_payment( $statuses, $order = null ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter -- filter signature.
 		if ( ! is_array( $statuses ) ) {
 			return $statuses;
 		}

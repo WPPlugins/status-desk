@@ -2,9 +2,6 @@
 /**
  * Orders screens: colors, icons, bulk actions, next-status buttons.
  *
- * Works for both the HPOS orders screen (admin.php?page=wc-orders) and the
- * legacy posts screen (edit.php?post_type=shop_order).
- *
  * @package StatusDesk
  */
 
@@ -38,7 +35,7 @@ class Orders_List {
 	}
 
 	/**
-	 * Screen ids of the orders list (HPOS and legacy).
+	 * Screen ids of the orders list (HPOS and posts screen).
 	 *
 	 * @return array
 	 */
@@ -73,8 +70,6 @@ class Orders_List {
 
 	/**
 	 * Whether the current user has the Actions column hidden on the orders list.
-	 *
-	 * WooCommerce hides that column by default until the user enables it in Screen Options.
 	 *
 	 * @return bool
 	 */
@@ -116,7 +111,7 @@ class Orders_List {
 		if ( ! $screen || ! in_array( $screen->id, self::list_screen_ids(), true ) || ! current_user_can( 'edit_shop_orders' ) ) {
 			return;
 		}
-		// The order edit screen of High-Performance Order Storage shares the list's screen id.
+		// Skip the HPOS order edit and new-order screens.
 		if ( in_array( Admin::query( 'action' ), array( 'edit', 'new' ), true ) ) {
 			return;
 		}
@@ -176,7 +171,7 @@ class Orders_List {
 	}
 
 	/**
-	 * Screen ids of WooCommerce order screens (list and edit, HPOS and legacy).
+	 * Screen ids of WooCommerce order screens (list and edit, HPOS and posts screens).
 	 *
 	 * @return array
 	 */
@@ -221,7 +216,7 @@ class Orders_List {
 		foreach ( Settings::statuses() as $status ) {
 			$slug = (string) $status['slug'];
 			if ( ! preg_match( '/^[a-z0-9_-]+$/', $slug ) ) {
-				continue; // Defense in depth: never print unexpected characters into CSS.
+				continue; // Only safe slug characters in CSS.
 			}
 			$status['color'] = Settings::sanitize_color( $status['color'] ?? '' );
 			$status['icon']  = Icons::exists( $status['icon'] ?? '' ) ? $status['icon'] : '';
@@ -331,9 +326,6 @@ class Orders_List {
 	/**
 	 * "Change status to …" bulk actions for managed statuses.
 	 *
-	 * WooCommerce core already handles any `mark_{status}` action for
-	 * registered statuses, on both order screens.
-	 *
 	 * @param array $actions Bulk actions.
 	 * @return array
 	 */
@@ -344,7 +336,7 @@ class Orders_List {
 
 		$extra = array();
 		foreach ( Settings::statuses() as $status ) {
-			// WordPress prints bulk action labels without escaping them.
+			// Escape the label for the bulk actions menu.
 			$extra[ 'mark_' . $status['slug'] ] = esc_html(
 				sprintf(
 					/* translators: %s: order status label */
@@ -358,7 +350,7 @@ class Orders_List {
 			return $actions;
 		}
 
-		// Insert before "Move to Trash" when present, so status changes stay grouped.
+		// Insert before "Move to Trash" when present.
 		$result = array();
 		foreach ( $actions as $key => $label ) {
 			if ( 'trash' === $key ) {
@@ -408,10 +400,10 @@ class Orders_List {
 	}
 
 	/**
-	 * Remove our action when core already offers the same target status.
+	 * Remove next-status actions that WooCommerce already offers.
 	 *
 	 * @param array $existing Existing actions.
-	 * @param array $ours     Our actions.
+	 * @param array $ours     Next-status actions.
 	 * @return array
 	 */
 	private static function dedupe( array $existing, array $ours ) {

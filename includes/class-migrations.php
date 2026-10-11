@@ -19,13 +19,7 @@ class Migrations {
 	const VERSION_OPTION = 'status_desk_db_version';
 
 	/**
-	 * Option where 1.0.x settings that are not part of this plugin any more are kept.
-	 *
-	 * Status Desk 1.0.x stored a few extra settings (team notes, customer
-	 * messages, admin emails, built-in status buttons, payment method defaults,
-	 * history switch) next to the statuses. From 1.1.0 they belong to the Pro
-	 * add-on. They are moved here unchanged, so nothing a shop configured is
-	 * lost; the add-on reads them from this option.
+	 * Option that stores the extra settings read by add-ons.
 	 */
 	const EXTRAS_OPTION = 'status_desk_pro_settings';
 
@@ -45,7 +39,7 @@ class Migrations {
 	}
 
 	/**
-	 * 1.1.0: move settings that are no longer used by this plugin to their own option.
+	 * Moves the extra settings to their own option.
 	 *
 	 * @return void
 	 */

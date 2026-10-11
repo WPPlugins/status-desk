@@ -1,10 +1,6 @@
 <?php
 /**
- * Uninstall: remove plugin data only when the administrator opted in.
- *
- * Orders are never deleted or changed. Data of the Pro add-on is left to the
- * add-on's own uninstall routine. On multisite, each site decides for itself
- * (its own "Delete all Status Desk data" setting).
+ * Removes plugin data on uninstall when the site opted in.
  *
  * @package StatusDesk
  */
@@ -30,7 +26,7 @@ $status_desk_uninstall_site = static function () {
 		delete_option( $option );
 	}
 
-	// "Customer email sent" marks on orders (legacy and HPOS storage), in chunks. Orders themselves are not changed.
+	// "Customer email sent" order meta in post and HPOS tables, in chunks.
 	$tables    = array( $wpdb->postmeta => 'meta_id' );
 	$hpos_meta = $wpdb->prefix . 'wc_orders_meta';
 	if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $hpos_meta ) ) ) === $hpos_meta ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-time cleanup.
@@ -50,7 +46,7 @@ $status_desk_uninstall_site = static function () {
 	}
 	wp_cache_flush();
 
-	// User meta is shared by all sites of a network, so it is only removed on single sites.
+	// User meta is removed on single sites only.
 	if ( ! is_multisite() ) {
 		delete_metadata( 'user', 0, 'status_desk_actions_notice_dismissed', '', true );
 	}

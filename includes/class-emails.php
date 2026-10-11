@@ -1,9 +1,6 @@
 <?php
 /**
- * Status emails: registers one customer email per managed status.
- *
- * The emails appear in WooCommerce → Settings → Emails, where subject, heading,
- * additional content and format are edited the usual WooCommerce way.
+ * Registers one customer email per managed status.
  *
  * @package StatusDesk
  */
@@ -27,7 +24,7 @@ class Emails {
 	const RESEND_ACTION = 'sdesk_resend_status_email';
 
 	/**
-	 * Action Scheduler hook: a customer email sent in the background (many emails in one request, e.g. a bulk action).
+	 * Action Scheduler hook that sends a queued customer email.
 	 */
 	const QUEUE_HOOK = 'status_desk_send_status_email_later';
 
@@ -59,18 +56,7 @@ class Emails {
 	}
 
 	/**
-	 * WooCommerce's own emails are wired to fixed transitions (pending → processing,
-	 * pending → on-hold, …). Wire the same emails for managed statuses:
-	 *
-	 * - pending/failed → managed status (e.g. via a payment method default or by hand):
-	 *   shop "New order" email, and the customer "processing" (paid status) or
-	 *   "on-hold" email — unless this status has its own customer email switched on.
-	 * - pending/failed → managed "awaiting payment" status (e.g. bank transfer mapped to
-	 *   "Awaiting transfer"): the order is placed, so the shop gets "New order" and the
-	 *   customer the "on-hold" email (with the bank details of the payment method) —
-	 *   unless this status has its own customer email switched on.
-	 * - managed "awaiting payment" status → processing / on-hold / completed (customer paid):
-	 *   shop "New order" email (WooCommerce sends it only once per order) and the matching customer email.
+	 * Hooks WooCommerce emails to transitions into and out of managed statuses.
 	 *
 	 * @param \WC_Emails $mailer Mailer.
 	 * @return void
@@ -210,10 +196,7 @@ class Emails {
 	}
 
 	/**
-	 * Remember that the customer email of this status was sent.
-	 *
-	 * Saved without a full order save (with High-Performance Order Storage WooCommerce would
-	 * otherwise set a new "last modified" date and fire order-updated hooks).
+	 * Stores when the customer email of this status was sent, without a full order save.
 	 *
 	 * @param \WC_Order $order Order.
 	 * @param string    $slug  Status slug.
@@ -233,7 +216,7 @@ class Emails {
 	}
 
 	/**
-	 * Filter callback: no full order save after our meta change.
+	 * Filter callback that skips the full order save after a meta change.
 	 *
 	 * @return bool
 	 */
@@ -279,8 +262,7 @@ class Emails {
 		if ( ! $order instanceof \WC_Order || ! current_user_can( 'edit_shop_orders' ) ) {
 			return;
 		}
-		// The status was changed in the same save: the action was chosen for the old status, and the
-		// email of the new status already went out as usual.
+		// Skip when the status changed in the same save.
 		if ( isset( self::$changed_now[ $order->get_id() ] ) ) {
 			$order->add_order_note( __( 'Status Desk: "Email the customer" was not sent because the status was changed in the same save. Choose the action again if the customer should get the email of the new status a second time.', 'status-desk' ), 0, true );
 			return;
@@ -323,7 +305,7 @@ class Emails {
 	public static function send_queued( $order_id, $slug ) {
 		$order = wc_get_order( absint( $order_id ) );
 		$slug  = sanitize_key( (string) $slug );
-		// Sent only while the order still has this status: an email about an outdated status would confuse.
+		// Send only while the order still has this status.
 		if ( ! $order instanceof \WC_Order || $order->get_status() !== $slug ) {
 			return;
 		}
@@ -350,7 +332,7 @@ class Emails {
 	}
 
 	/**
-	 * Add our email objects to WooCommerce.
+	 * Adds the status email objects to WooCommerce.
 	 *
 	 * @param array $emails Email objects keyed by class/id.
 	 * @return array
@@ -381,7 +363,7 @@ class Emails {
 	}
 
 	/**
-	 * Let WooCommerce fire `woocommerce_order_status_{slug}_notification` for our statuses.
+	 * Let WooCommerce fire `woocommerce_order_status_{slug}_notification` for managed statuses.
 	 *
 	 * @param array $actions Email actions.
 	 * @return array

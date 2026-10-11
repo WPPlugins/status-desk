@@ -1,11 +1,6 @@
 <?php
 /**
- * Adopt order statuses that another plugin (or custom code) registered.
- *
- * Typical use: switching from another custom-status plugin. While the other
- * plugin is still active its statuses are visible to WooCommerce, so they can
- * be copied here; after that the other plugin can be deactivated and existing
- * orders keep a registered status.
+ * Imports order statuses registered by other plugins or custom code.
  *
  * @package StatusDesk
  */
@@ -75,9 +70,9 @@ class Importer {
 		$imported = array();
 		$skipped  = array();
 
-		// Import in WooCommerce order so a parent is managed before its children.
+		// Import in WooCommerce order, parents first.
 		foreach ( $wanted as $slug => $row ) {
-			// The stored slug must be exactly the original one, otherwise orders would lose their status.
+			// Skip slugs that cannot be stored unchanged.
 			if ( Settings::sanitize_slug( $slug ) !== $slug ) {
 				$skipped[ $slug ] = __( 'This slug cannot be stored unchanged, so it is not imported.', 'status-desk' );
 				continue;
