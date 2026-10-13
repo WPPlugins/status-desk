@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Order behavior flags: editable, awaiting payment.
  */
-class Order_Behaviour {
+class Order_Behavior {
 	/**
 	 * Register hooks.
 	 *

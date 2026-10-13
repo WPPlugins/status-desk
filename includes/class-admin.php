@@ -41,6 +41,13 @@ class Admin {
 	private $hook = '';
 
 	/**
+	 * Extension fields of the form being saved.
+	 *
+	 * @var array
+	 */
+	private static $extension_fields = array();
+
+	/**
 	 * Register hooks.
 	 *
 	 * @return void
@@ -269,59 +276,32 @@ class Admin {
 	}
 
 	/**
-	 * A posted single-line value, unslashed and sanitized (nonce-verified handlers only).
+	 * Non-empty keys from a list that was run through sanitize_key().
 	 *
-	 * @param string $key      Field name.
-	 * @param string $fallback Value when the field is missing.
-	 * @return string
-	 */
-	private static function posted_text( $key, $fallback = '' ) {
-		return isset( $_POST[ $key ] ) && is_scalar( $_POST[ $key ] ) ? sanitize_text_field( (string) wp_unslash( $_POST[ $key ] ) ) : $fallback; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- the calling handler verified the nonce.
-	}
-
-	/**
-	 * A posted checkbox as 1 or 0 (nonce-verified handlers only).
-	 *
-	 * @param string $key Field name.
-	 * @return int
-	 */
-	private static function posted_flag( $key ) {
-		return empty( $_POST[ $key ] ) ? 0 : 1; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- the calling handler verified the nonce.
-	}
-
-	/**
-	 * A posted list of keys (slugs), each run through sanitize_key() (nonce-verified handlers only).
-	 *
-	 * @param string $key Field name (without []).
+	 * @param mixed $values Sanitized values.
 	 * @return string[]
 	 */
-	private static function posted_keys( $key ) {
-		if ( ! isset( $_POST[ $key ] ) || ! is_array( $_POST[ $key ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- the calling handler verified the nonce.
+	private static function key_list( $values ) {
+		if ( ! is_array( $values ) ) {
 			return array();
 		}
-		$values = array_filter( wp_unslash( $_POST[ $key ] ), 'is_scalar' ); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- nonce verified by caller; sanitized below.
 		return array_values(
 			array_filter(
-				array_map(
-					static function ( $value ) {
-						return sanitize_key( (string) $value );
-					},
-					$values
-				)
+				$values,
+				static function ( $value ) {
+					return is_string( $value ) && '' !== $value;
+				}
 			)
 		);
 	}
 
 	/**
-	 * Fields that extensions add to Status Desk forms (status_desk_ext[<extension>][<field>]).
+	 * Fields that extensions add to Status Desk forms (status_desk_ext[<extension>][<field>]), as read by the current handler.
 	 *
 	 * @return array
 	 */
 	public static function extension_fields() {
-		if ( ! isset( $_POST['status_desk_ext'] ) || ! is_array( $_POST['status_desk_ext'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- the calling handler verified the nonce.
-			return array();
-		}
-		return map_deep( wp_unslash( $_POST['status_desk_ext'] ), 'sanitize_textarea_field' ); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- nonce verified by caller; sanitized by map_deep().
+		return self::$extension_fields;
 	}
 
 	/**
@@ -623,7 +603,7 @@ class Admin {
 			'status'      => array( __( 'Status', 'status-desk' ), __( 'How the status label looks in the orders list. Click it to edit.', 'status-desk' ) ),
 			'slug'        => array( __( 'Slug', 'status-desk' ), __( 'Internal ID saved on orders. Used by other plugins and integrations.', 'status-desk' ) ),
 			'position'    => array( __( 'Shown after', 'status-desk' ), __( 'The status this one appears after in lists and dropdowns.', 'status-desk' ) ),
-			'behaviour'   => array( __( 'Behavior', 'status-desk' ), __( 'Payment, editing and report settings for this status.', 'status-desk' ) ),
+			'behavior'    => array( __( 'Behavior', 'status-desk' ), __( 'Payment, editing and report settings for this status.', 'status-desk' ) ),
 			'next'        => array( __( 'Buttons', 'status-desk' ), __( 'One-click buttons offered for orders in this status.', 'status-desk' ) ),
 			'emails'      => array( __( 'Emails', 'status-desk' ), __( 'Emails sent when an order gets this status. Click to edit the email.', 'status-desk' ) ),
 			'order_count' => array( __( 'Orders', 'status-desk' ), __( 'Number of orders with this status now. Click to see them.', 'status-desk' ) ),
@@ -648,21 +628,21 @@ class Admin {
 				$delete_args['status_page'] = $page;
 			}
 
-			$behaviour = array();
+			$behavior = array();
 			if ( ! empty( $status['is_paid'] ) ) {
-				$behaviour[] = __( 'Paid', 'status-desk' );
+				$behavior[] = __( 'Paid', 'status-desk' );
 			}
 			if ( ! empty( $status['needs_payment'] ) && empty( $status['is_paid'] ) ) {
-				$behaviour[] = __( 'Awaiting payment', 'status-desk' );
+				$behavior[] = __( 'Awaiting payment', 'status-desk' );
 			}
 			if ( ! empty( $status['is_editable'] ) ) {
-				$behaviour[] = __( 'Editable', 'status-desk' );
+				$behavior[] = __( 'Editable', 'status-desk' );
 			}
 			if ( empty( $status['in_reports'] ) ) {
-				$behaviour[] = __( 'Not in reports', 'status-desk' );
+				$behavior[] = __( 'Not in reports', 'status-desk' );
 			}
 			if ( empty( $status['show_in_admin_list'] ) ) {
-				$behaviour[] = __( 'Hidden in lists', 'status-desk' );
+				$behavior[] = __( 'Hidden in lists', 'status-desk' );
 			}
 
 			$next = array();
@@ -709,7 +689,7 @@ class Admin {
 
 			echo '<td class="column-slug" data-colname="' . esc_attr( $columns['slug'][0] ) . '"><code>wc-' . esc_html( (string) $status['slug'] ) . '</code></td>';
 			echo '<td class="column-position" data-colname="' . esc_attr( $columns['position'][0] ) . '">' . esc_html( $choices[ $status['position_after'] ] ?? $status['position_after'] ) . '</td>';
-			echo '<td class="column-behaviour" data-colname="' . esc_attr( $columns['behaviour'][0] ) . '">' . esc_html( empty( $behaviour ) ? '—' : implode( ', ', $behaviour ) ) . '</td>';
+			echo '<td class="column-behavior" data-colname="' . esc_attr( $columns['behavior'][0] ) . '">' . esc_html( empty( $behavior ) ? '—' : implode( ', ', $behavior ) ) . '</td>';
 			echo '<td class="column-next" data-colname="' . esc_attr( $columns['next'][0] ) . '">' . esc_html( empty( $next ) ? '—' : implode( ', ', $next ) ) . '</td>';
 			echo '<td class="column-emails" data-colname="' . esc_attr( $columns['emails'][0] ) . '">';
 			echo empty( $email_links ) ? '—' : wp_kses( implode( ', ', $email_links ), self::link_html() );
@@ -1177,21 +1157,23 @@ class Admin {
 		check_admin_referer( 'status_desk_save_status' );
 		$this->assert_capability();
 
-		$mode = 'edit' === sanitize_key( self::posted_text( 'mode' ) ) ? 'edit' : 'create';
+		$mode = isset( $_POST['mode'] ) && 'edit' === sanitize_key( wp_unslash( $_POST['mode'] ) ) ? 'edit' : 'create';
 		$raw  = array(
-			'slug'               => self::posted_text( 'slug' ),
-			'label'              => self::posted_text( 'label' ),
-			'position_after'     => self::posted_text( 'position_after', 'processing' ),
-			'color'              => self::posted_text( 'color' ),
-			'icon'               => self::posted_text( 'icon' ),
-			'next_statuses'      => self::posted_keys( 'next_statuses' ),
-			'is_paid'            => self::posted_flag( 'is_paid' ),
-			'needs_payment'      => self::posted_flag( 'needs_payment' ),
-			'is_editable'        => self::posted_flag( 'is_editable' ),
-			'in_reports'         => self::posted_flag( 'in_reports' ),
-			'show_in_admin_list' => self::posted_flag( 'show_in_admin_list' ),
-			'email_customer'     => self::posted_flag( 'email_customer' ),
+			'slug'               => isset( $_POST['slug'] ) ? sanitize_text_field( wp_unslash( $_POST['slug'] ) ) : '',
+			'label'              => isset( $_POST['label'] ) ? sanitize_text_field( wp_unslash( $_POST['label'] ) ) : '',
+			'position_after'     => isset( $_POST['position_after'] ) ? sanitize_text_field( wp_unslash( $_POST['position_after'] ) ) : 'processing',
+			'color'              => isset( $_POST['color'] ) ? sanitize_text_field( wp_unslash( $_POST['color'] ) ) : '',
+			'icon'               => isset( $_POST['icon'] ) ? sanitize_text_field( wp_unslash( $_POST['icon'] ) ) : '',
+			'next_statuses'      => isset( $_POST['next_statuses'] ) ? self::key_list( map_deep( wp_unslash( $_POST['next_statuses'] ), 'sanitize_key' ) ) : array(),
+			'is_paid'            => empty( $_POST['is_paid'] ) ? 0 : 1,
+			'needs_payment'      => empty( $_POST['needs_payment'] ) ? 0 : 1,
+			'is_editable'        => empty( $_POST['is_editable'] ) ? 0 : 1,
+			'in_reports'         => empty( $_POST['in_reports'] ) ? 0 : 1,
+			'show_in_admin_list' => empty( $_POST['show_in_admin_list'] ) ? 0 : 1,
+			'email_customer'     => empty( $_POST['email_customer'] ) ? 0 : 1,
 		);
+
+		self::$extension_fields = isset( $_POST['status_desk_ext'] ) && is_array( $_POST['status_desk_ext'] ) ? map_deep( wp_unslash( $_POST['status_desk_ext'] ), 'sanitize_textarea_field' ) : array();
 
 		/**
 		 * Filter the raw status values read from the form, before saving.
@@ -1200,7 +1182,7 @@ class Admin {
 		 * @param array  $ext  Extension fields, see Admin::extension_fields().
 		 * @param string $mode create|edit.
 		 */
-		$raw    = apply_filters( 'status_desk_status_form_values', $raw, self::extension_fields(), $mode );
+		$raw    = apply_filters( 'status_desk_status_form_values', $raw, self::$extension_fields, $mode );
 		$status = Settings::sanitize_status( $raw );
 		$back   = 'edit' === $mode ? array( 'edit' => $status['slug'] ) : array( 'action' => 'new' );
 
@@ -1269,9 +1251,9 @@ class Admin {
 		check_admin_referer( 'status_desk_delete_status' );
 		$this->assert_capability();
 
-		$slug   = Settings::sanitize_slug( self::posted_text( 'slug' ) );
-		$search = self::posted_text( 'return_search' );
-		$page   = max( 1, absint( self::posted_text( 'return_page', '1' ) ) );
+		$slug   = Settings::sanitize_slug( isset( $_POST['slug'] ) ? sanitize_text_field( wp_unslash( $_POST['slug'] ) ) : '' );
+		$search = isset( $_POST['return_search'] ) ? sanitize_text_field( wp_unslash( $_POST['return_search'] ) ) : '';
+		$page   = isset( $_POST['return_page'] ) && is_scalar( $_POST['return_page'] ) ? max( 1, absint( $_POST['return_page'] ) ) : 1;
 
 		$return = array();
 		if ( '' !== $search ) {
@@ -1281,7 +1263,7 @@ class Admin {
 			$return['status_page'] = $page;
 		}
 
-		if ( ! self::posted_flag( 'confirm_delete' ) ) {
+		if ( empty( $_POST['confirm_delete'] ) ) {
 			$this->set_notice( __( 'Confirm the deletion before continuing.', 'status-desk' ), 'error' );
 			$this->redirect( 'statuses', array_merge( $return, array( 'delete' => $slug ) ) );
 		}
@@ -1321,7 +1303,7 @@ class Admin {
 		check_admin_referer( 'status_desk_import' );
 		$this->assert_capability();
 
-		$slugs = self::posted_keys( 'import' );
+		$slugs = isset( $_POST['import'] ) ? self::key_list( map_deep( wp_unslash( $_POST['import'] ), 'sanitize_key' ) ) : array();
 		if ( empty( $slugs ) ) {
 			$this->set_notice( __( 'Select at least one status to import.', 'status-desk' ), 'error' );
 			$this->redirect( 'import' );
@@ -1368,10 +1350,12 @@ class Admin {
 
 		Settings::update_general(
 			array(
-				'delete_on_remove'    => self::posted_flag( 'delete_on_remove' ),
-				'customer_email_once' => self::posted_flag( 'customer_email_once' ),
+				'delete_on_remove'    => empty( $_POST['delete_on_remove'] ) ? 0 : 1,
+				'customer_email_once' => empty( $_POST['customer_email_once'] ) ? 0 : 1,
 			)
 		);
+
+		self::$extension_fields = isset( $_POST['status_desk_ext'] ) && is_array( $_POST['status_desk_ext'] ) ? map_deep( wp_unslash( $_POST['status_desk_ext'] ), 'sanitize_textarea_field' ) : array();
 
 		// Default notice; add-ons may replace it.
 		$this->set_notice( __( 'Settings saved.', 'status-desk' ) );
@@ -1381,7 +1365,7 @@ class Admin {
 		 *
 		 * @param array $ext Extension fields, see Admin::extension_fields().
 		 */
-		do_action( 'status_desk_settings_saved', self::extension_fields() );
+		do_action( 'status_desk_settings_saved', self::$extension_fields );
 
 		$this->redirect( 'settings' );
 	}

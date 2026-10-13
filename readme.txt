@@ -4,7 +4,7 @@ Tags: woocommerce, order status, custom order status, order workflow, bulk actio
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.6.4
+Stable tag: 1.6.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -53,10 +53,6 @@ Status Desk adds your own order statuses to WooCommerce — "Packed", "Shipped",
 * High-Performance Order Storage (HPOS) and legacy order storage.
 * Cart and Checkout blocks (the plugin does not change checkout).
 * No external requests, no tracking, no custom database tables.
-
-= Add-on =
-
-An optional add-on for shops with a team, Status Desk Pro, is planned for the WooCommerce Marketplace. Status Desk is complete without it.
 
 More about Status Desk: [wedoingood.com/plugins/status-desk](https://wedoingood.com/plugins/status-desk/)
 
@@ -122,6 +118,9 @@ Please email office@wedoingood.com and do not post it in the support forum. We c
 
 == Upgrade Notice ==
 
+= 1.6.6 =
+Form values are read in the request handlers. Readme and code tidy-up. No functional changes.
+
 = 1.6.4 =
 Plugin homepage and author links. No functional changes.
 
@@ -129,6 +128,10 @@ Plugin homepage and author links. No functional changes.
 First release on WordPress.org.
 
 == Changelog ==
+
+= 1.6.6 =
+* Form values are read in the request handlers, after the security checks.
+* Readme text and code tidy-up. No functional changes.
 
 = 1.6.4 =
 * Plugin homepage and author links point to wedoingood.com. No functional changes.

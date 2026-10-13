@@ -21,7 +21,7 @@
 			return '';
 		}
 		var l = luminance( hex );
-		// Black or white, whichever has the higher WCAG contrast (always at least 4.5:1).
+		// Black or white, whichever has the higher WCAG contrast.
 		return 1.05 / ( l + 0.05 ) >= ( l + 0.05 ) / 0.05 ? '#ffffff' : '#000000';
 	}
 

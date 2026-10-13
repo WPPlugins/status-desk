@@ -28,7 +28,7 @@ class Plugin {
 		add_action( 'switch_blog', array( Settings::class, 'flush_cache' ) );
 
 		( new Status_Registry() )->init();
-		( new Order_Behaviour() )->init();
+		( new Order_Behavior() )->init();
 		( new Emails() )->init();
 
 		if ( is_admin() ) {

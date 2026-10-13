@@ -117,7 +117,7 @@ class Emails {
 			}
 			$map[ 'woocommerce_order_status_' . $slug . '_to_processing' ] = array( 'WC_Email_New_Order', 'WC_Email_Customer_Processing_Order' );
 			$map[ 'woocommerce_order_status_' . $slug . '_to_on-hold' ]    = array( 'WC_Email_New_Order', 'WC_Email_Customer_On_Hold_Order' );
-			$map[ 'woocommerce_order_status_' . $slug . '_to_completed' ]  = array( 'WC_Email_New_Order' ); // Core sends "completed" on any transition.
+			$map[ 'woocommerce_order_status_' . $slug . '_to_completed' ]  = array( 'WC_Email_New_Order' );
 		}
 
 		$built = array( $revision => $map );
@@ -228,7 +228,7 @@ class Emails {
 	 * "Email the customer: <status>" in the order actions of the order screen.
 	 *
 	 * @param array          $actions Actions.
-	 * @param \WC_Order|null $order   Order (WooCommerce 8.7+ passes it).
+	 * @param \WC_Order|null $order   Order or null.
 	 * @return array
 	 */
 	public function order_actions( $actions, $order = null ) {

@@ -77,7 +77,7 @@ class Orders_List {
 		$screen_id = Settings::hpos_enabled() ? 'woocommerce_page_wc-orders' : 'edit-shop_order';
 		$hidden    = get_user_option( 'manage' . $screen_id . 'columnshidden' );
 		if ( ! is_array( $hidden ) ) {
-			return true; // WooCommerce default: billing, shipping and actions are hidden.
+			return true; // Hidden by default.
 		}
 		return in_array( 'wc_actions', $hidden, true );
 	}
@@ -150,8 +150,8 @@ class Orders_List {
 			update_user_meta( $user_id, $key, array_values( array_diff( $hidden, array( 'wc_actions' ) ) ) );
 		}
 
-		$redirect = '' !== Admin::query( 'redirect' ) ? esc_url_raw( Admin::query( 'redirect' ) ) : admin_url();
-		wp_safe_redirect( $redirect );
+		$redirect = isset( $_GET['redirect'] ) && is_string( $_GET['redirect'] ) ? esc_url_raw( wp_unslash( $_GET['redirect'] ) ) : '';
+		wp_safe_redirect( '' !== $redirect ? $redirect : admin_url() );
 		exit;
 	}
 
@@ -300,7 +300,7 @@ class Orders_List {
 
 		$luminance = self::luminance( $hex );
 
-		// WCAG contrast ratio against white and against black: the better one is always at least 4.5:1.
+		// WCAG contrast ratio against white and against black.
 		$with_white = 1.05 / ( $luminance + 0.05 );
 		$with_black = ( $luminance + 0.05 ) / 0.05;
 

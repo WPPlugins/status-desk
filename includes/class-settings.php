@@ -281,7 +281,7 @@ class Settings {
 		$slug = (string) preg_replace( '/[^a-z0-9\-_]+/', '-', $slug );
 		$slug = trim( (string) preg_replace( '/\-+/', '-', $slug ), '-_' );
 
-		return trim( (string) substr( $slug, 0, self::MAX_SLUG_LENGTH ), '-_' ); // substr() returns false for '' on PHP 7.4.
+		return trim( (string) substr( $slug, 0, self::MAX_SLUG_LENGTH ), '-_' );
 	}
 
 	/**
