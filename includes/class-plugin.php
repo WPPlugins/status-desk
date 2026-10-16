@@ -32,6 +32,7 @@ class Plugin {
 		( new Emails() )->init();
 
 		if ( is_admin() ) {
+			Pause::init();
 			( new Orders_List() )->init();
 			( new Admin() )->init();
 			add_filter( 'plugin_action_links_' . plugin_basename( STATUS_DESK_FILE ), array( __CLASS__, 'action_links' ) );

@@ -79,6 +79,7 @@ class Settings {
 			'needs_payment'      => 0,
 			'in_reports'         => 1,
 			'email_customer'     => 0,
+			'fallback'           => '',
 		);
 	}
 
@@ -198,7 +199,12 @@ class Settings {
 			'needs_payment'      => empty( $status['needs_payment'] ) ? 0 : 1,
 			'in_reports'         => array_key_exists( 'in_reports', $status ) ? ( empty( $status['in_reports'] ) ? 0 : 1 ) : 1,
 			'email_customer'     => empty( $status['email_customer'] ) ? 0 : 1,
+			'fallback'           => isset( $status['fallback'] ) && is_scalar( $status['fallback'] ) && in_array( (string) $status['fallback'], Pause::TARGETS, true ) ? (string) $status['fallback'] : '',
 		);
+		// A paid status can only move to a paid standard status.
+		if ( $clean['is_paid'] && ! in_array( $clean['fallback'], array( '', 'processing', 'completed' ), true ) ) {
+			$clean['fallback'] = '';
+		}
 
 		/**
 		 * Filter a sanitized status row; keys outside the status row are dropped afterwards.

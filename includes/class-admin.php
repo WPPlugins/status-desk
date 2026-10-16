@@ -906,7 +906,21 @@ class Admin {
 			self::print_help_tip( $texts[1] );
 			echo '</span>';
 		}
-		echo '</fieldset></td></tr></tbody></table></div>';
+		echo '</fieldset></td></tr>';
+
+		$all_statuses = Settings::statuses();
+		$automatic    = Pause::automatic_target( $status, $all_statuses );
+		$targets      = Pause::targets();
+		echo '<tr><th scope="row"><label for="sdesk-fallback">' . esc_html__( 'If Status Desk is turned off', 'status-desk' ) . '</label> ';
+		self::print_help_tip( __( 'While Status Desk is off, WooCommerce can’t show this status, so its orders move to this standard status. They move back when you turn Status Desk on again. Customers are not emailed.', 'status-desk' ) );
+		echo '</th><td><select id="sdesk-fallback" name="fallback">';
+		/* translators: %s: standard WooCommerce status. */
+		echo '<option value="" ' . selected( '', $status['fallback'] ?? '', false ) . '>' . esc_html( sprintf( __( 'Automatic: %s', 'status-desk' ), $targets[ $automatic ] ?? $automatic ) ) . '</option>';
+		foreach ( $targets as $target_slug => $target_label ) {
+			echo '<option value="' . esc_attr( $target_slug ) . '" ' . selected( $target_slug, $status['fallback'] ?? '', false ) . '>' . esc_html( $target_label ) . '</option>';
+		}
+		echo '</select><p class="description">' . esc_html__( 'Where orders with this status go while Status Desk is off. Automatic uses the standard status this one is shown after. A paid status moves only to Processing or Completed.', 'status-desk' ) . '</p></td></tr>';
+		echo '</tbody></table></div>';
 
 		// Section: buttons.
 		echo '<div class="sdesk-card"><h3>' . esc_html__( 'Buttons', 'status-desk' ) . '</h3>';
@@ -1171,6 +1185,7 @@ class Admin {
 			'in_reports'         => empty( $_POST['in_reports'] ) ? 0 : 1,
 			'show_in_admin_list' => empty( $_POST['show_in_admin_list'] ) ? 0 : 1,
 			'email_customer'     => empty( $_POST['email_customer'] ) ? 0 : 1,
+			'fallback'           => isset( $_POST['fallback'] ) ? sanitize_key( wp_unslash( $_POST['fallback'] ) ) : '',
 		);
 
 		self::$extension_fields = isset( $_POST['status_desk_ext'] ) && is_array( $_POST['status_desk_ext'] ) ? map_deep( wp_unslash( $_POST['status_desk_ext'] ), 'sanitize_textarea_field' ) : array();

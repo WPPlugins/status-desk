@@ -4,7 +4,7 @@ Tags: woocommerce, order status, custom order status, order workflow, bulk actio
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.6.6
+Stable tag: 1.6.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -80,6 +80,10 @@ No. The slug is stored on every order in that status, so it is locked after crea
 
 Yes. Both order storage modes are supported, and links to filtered order lists adapt automatically.
 
+= What happens to my orders if I turn off or delete Status Desk? =
+
+Orders are never deleted. While Status Desk is off, WooCommerce can't show its statuses, so orders with a Status Desk status move to a standard status (for example Packed → Processing). Customers are not emailed, and a note is added to each order. You choose the standard status for each status under "If Status Desk is turned off"; Automatic uses the standard status it is shown after. Apps connected to your store, for example for shipping or accounting, see the standard status while Status Desk is off. When you turn Status Desk on again, the orders move back, unless you changed their status in the meantime.
+
 = What happens to my statuses if I delete the plugin? =
 
 They stay, unless you enable "Delete all Status Desk data when the plugin is deleted" in Settings. Orders themselves are never deleted.
@@ -118,6 +122,9 @@ Please email office@wedoingood.com and do not post it in the support forum. We c
 
 == Upgrade Notice ==
 
+= 1.6.8 =
+Improved handling of orders when Status Desk is turned off or deleted.
+
 = 1.6.6 =
 Form values are read in the request handlers. Readme and code tidy-up. No functional changes.
 
@@ -128,6 +135,12 @@ Plugin homepage and author links. No functional changes.
 First release on WordPress.org.
 
 == Changelog ==
+
+= 1.6.8 =
+* Improved handling of orders when Status Desk is turned off or deleted: they move to a standard status and back when Status Desk is turned on again. No customer emails; a note is added to each order.
+* New setting per status: "If Status Desk is turned off".
+* The Plugins screen shows where orders move before Status Desk is turned off.
+* "Delete all Status Desk data" also cleans up settings from earlier versions.
 
 = 1.6.6 =
 * Form values are read in the request handlers, after the security checks.
