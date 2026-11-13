@@ -34,6 +34,16 @@ class Admin {
 	const MAX_NEXT = Settings::MAX_NEXT;
 
 	/**
+	 * The plugin's own page on the author's site.
+	 */
+	const PLUGIN_PAGE = 'https://wedoingood.com/plugins/status-desk/';
+
+	/**
+	 * The plugin's support forum on WordPress.org.
+	 */
+	const SUPPORT_URL = 'https://wordpress.org/support/plugin/status-desk/';
+
+	/**
 	 * Page hook suffix.
 	 *
 	 * @var string
@@ -175,6 +185,12 @@ class Admin {
 				)
 			);
 		}
+
+		$screen->set_help_sidebar(
+			'<p><strong>' . esc_html__( 'More help', 'status-desk' ) . '</strong></p>'
+			. '<p><a href="' . esc_url( self::PLUGIN_PAGE ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Plugin page', 'status-desk' ) . '</a></p>'
+			. '<p><a href="' . esc_url( self::SUPPORT_URL ) . '">' . esc_html__( 'Support forum', 'status-desk' ) . '</a></p>'
+		);
 	}
 
 	/**

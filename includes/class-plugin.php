@@ -36,6 +36,7 @@ class Plugin {
 			( new Orders_List() )->init();
 			( new Admin() )->init();
 			add_filter( 'plugin_action_links_' . plugin_basename( STATUS_DESK_FILE ), array( __CLASS__, 'action_links' ) );
+			add_filter( 'plugin_row_meta', array( __CLASS__, 'row_meta' ), 10, 2 );
 		}
 
 		/**
@@ -69,6 +70,20 @@ class Plugin {
 	public static function action_links( $links ) {
 		$url = add_query_arg( array( 'page' => Admin::PAGE ), admin_url( 'admin.php' ) );
 		array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'status-desk' ) . '</a>' );
+		return $links;
+	}
+
+	/**
+	 * Support forum in the plugin's row, next to the plugin page from the Plugin URI header.
+	 *
+	 * @param mixed  $links Row links.
+	 * @param string $file  Plugin file the row belongs to.
+	 * @return mixed
+	 */
+	public static function row_meta( $links, $file ) {
+		if ( is_array( $links ) && plugin_basename( STATUS_DESK_FILE ) === $file ) {
+			$links[] = '<a href="' . esc_url( Admin::SUPPORT_URL ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Support forum', 'status-desk' ) . '</a>';
+		}
 		return $links;
 	}
 }

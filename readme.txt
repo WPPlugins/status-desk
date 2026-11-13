@@ -4,7 +4,7 @@ Tags: woocommerce, order status, custom order status, order workflow, bulk actio
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.6.8
+Stable tag: 1.6.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -122,6 +122,9 @@ Please email office@wedoingood.com and do not post it in the support forum. We c
 
 == Upgrade Notice ==
 
+= 1.6.9 =
+Support and plugin page links. No functional changes.
+
 = 1.6.8 =
 Improved handling of orders when Status Desk is turned off or deleted.
 
@@ -135,6 +138,9 @@ Plugin homepage and author links. No functional changes.
 First release on WordPress.org.
 
 == Changelog ==
+
+= 1.6.9 =
+* Support forum link in the plugin row; plugin page and support forum links in the Help tab. No functional changes.
 
 = 1.6.8 =
 * Improved handling of orders when Status Desk is turned off or deleted: they move to a standard status and back when Status Desk is turned on again. No customer emails; a note is added to each order.

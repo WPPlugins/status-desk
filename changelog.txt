@@ -1,5 +1,8 @@
 *** Status Desk Changelog ***
 
+2026-11-13 - version 1.6.9
+* Add - Support forum link in the plugin row; plugin page and support forum links in the Help tab.
+
 2026-10-14 - version 1.6.8
 * Tweak - Improved handling of orders when Status Desk is turned off or deleted: they move to a standard status and back when Status Desk is turned on again. No customer emails; a note is added to each order.
 * New - Setting per status: "If Status Desk is turned off".
