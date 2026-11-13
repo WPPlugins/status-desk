@@ -1,5 +1,8 @@
 *** Status Desk Changelog ***
 
+2026-11-13 - version 1.6.10
+* Tweak - Readme: a section about Status Desk Pro and an FAQ entry. No code changes.
+
 2026-11-13 - version 1.6.9
 * Add - Support forum link in the plugin row; plugin page and support forum links in the Help tab.
 

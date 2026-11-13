@@ -4,7 +4,7 @@ Tags: woocommerce, order status, custom order status, order workflow, bulk actio
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.6.9
+Stable tag: 1.6.10
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -54,6 +54,24 @@ Status Desk adds your own order statuses to WooCommerce — "Packed", "Shipped",
 * Cart and Checkout blocks (the plugin does not change checkout).
 * No external requests, no tracking, no custom database tables.
 
+= Status Desk Pro =
+
+A paid add-on for shops where more than one person handles orders. Everything in Status Desk, plus:
+
+✔ **Orders move on by themselves** — after a set time, for all orders or for one payment method.
+
+✔ **Team emails for each status** — the items, the address and your note, right away or once a day.
+
+✔ **Late orders get flagged** — set a time limit for each status.
+
+✔ **Bank transfers in their own status** — a starting status for each payment method.
+
+✔ **Status messages in My Account** — fewer "Where is my order?" emails.
+
+✔ **Status history on every order** — who moved an order, and when.
+
+[See Status Desk Pro →](https://wedoingood.com/plugins/status-desk/#plans)
+
 More about Status Desk: [wedoingood.com/plugins/status-desk](https://wedoingood.com/plugins/status-desk/)
 
 == Installation ==
@@ -63,6 +81,10 @@ More about Status Desk: [wedoingood.com/plugins/status-desk](https://wedoingood.
 3. Open WooCommerce → Status Desk and add your first status.
 
 == Frequently Asked Questions ==
+
+= Is there a paid version? =
+
+Yes: Status Desk Pro, a separate add-on that runs next to the free plugin. The free plugin stays complete on its own. [What Pro adds](https://wedoingood.com/plugins/status-desk/#plans)
 
 = Where do I find Status Desk after installing it? =
 
@@ -122,6 +144,9 @@ Please email office@wedoingood.com and do not post it in the support forum. We c
 
 == Upgrade Notice ==
 
+= 1.6.10 =
+Readme: a section about Status Desk Pro. No code changes.
+
 = 1.6.9 =
 Support and plugin page links. No functional changes.
 
@@ -138,6 +163,9 @@ Plugin homepage and author links. No functional changes.
 First release on WordPress.org.
 
 == Changelog ==
+
+= 1.6.10 =
+* Readme: a section about Status Desk Pro and an FAQ entry. No code changes.
 
 = 1.6.9 =
 * Support forum link in the plugin row; plugin page and support forum links in the Help tab. No functional changes.
