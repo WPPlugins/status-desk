@@ -31,6 +31,7 @@ $status_desk_uninstall_site = static function () {
 	delete_option( 'status_desk_settings' );
 	delete_option( 'status_desk_db_version' );
 	delete_option( 'status_desk_usage' );
+	delete_option( 'status_desk_since' );
 	delete_option( \StatusDesk\Pause::FLAG );
 	delete_option( \StatusDesk\Pause::NOTICE );
 	delete_option( \StatusDesk\Pause::LOCK );

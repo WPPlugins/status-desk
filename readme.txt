@@ -4,7 +4,7 @@ Tags: woocommerce, order status, custom order status, order workflow, bulk actio
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.6.10
+Stable tag: 1.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -70,9 +70,9 @@ A paid add-on for shops where more than one person handles orders. Everything in
 
 ✔ **Status history on every order** — who moved an order, and when.
 
-[See Status Desk Pro →](https://wedoingood.com/plugins/status-desk/#plans)
+[See Status Desk Pro →](https://wedoingood.com/plugins/status-desk/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=status-desk-pro)
 
-More about Status Desk: [wedoingood.com/plugins/status-desk](https://wedoingood.com/plugins/status-desk/)
+More about Status Desk: [wedoingood.com/plugins/status-desk](https://wedoingood.com/plugins/status-desk/?utm_source=wordpress.org&utm_medium=readme-more&utm_campaign=status-desk-pro)
 
 == Installation ==
 
@@ -84,7 +84,11 @@ More about Status Desk: [wedoingood.com/plugins/status-desk](https://wedoingood.
 
 = Is there a paid version? =
 
-Yes: Status Desk Pro, a separate add-on that runs next to the free plugin. The free plugin stays complete on its own. [What Pro adds](https://wedoingood.com/plugins/status-desk/#plans)
+Yes: Status Desk Pro, a separate add-on that runs next to the free plugin. The free plugin stays complete on its own. [What Pro adds](https://wedoingood.com/plugins/status-desk/?utm_source=wordpress.org&utm_medium=readme-faq&utm_campaign=status-desk-pro)
+
+= Can I hide the notes about Status Desk Pro? =
+
+Yes. Click "Hide Pro notes" or × next to a note: the notes stay hidden until you log in again. They are never shown while Status Desk Pro is active, and site builders can turn them off with the `status_desk_show_pro_notes` filter.
 
 = Where do I find Status Desk after installing it? =
 
@@ -144,6 +148,9 @@ Please email office@wedoingood.com and do not post it in the support forum. We c
 
 == Upgrade Notice ==
 
+= 1.7.0 =
+Short notes about Status Desk Pro on the Status Desk screen, which you can hide. No changes to statuses, orders or emails.
+
 = 1.6.10 =
 Readme: a section about Status Desk Pro. No code changes.
 
@@ -163,6 +170,11 @@ Plugin homepage and author links. No functional changes.
 First release on WordPress.org.
 
 == Changelog ==
+
+= 1.7.0 =
+* Short notes about Status Desk Pro on the Status Desk screen only: in Settings → Notifications, in the status form, once on the Statuses tab after two weeks of use, and a "Status Desk Pro" tab. "Hide Pro notes" or × hides them until your next log-in. They are not shown while Status Desk Pro is active.
+* Links to wedoingood.com carry fixed utm labels that name the place of the link. Nothing is sent from your site.
+* No changes to statuses, orders or emails.
 
 = 1.6.10 =
 * Readme: a section about Status Desk Pro and an FAQ entry. No code changes.

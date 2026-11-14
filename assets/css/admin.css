@@ -73,3 +73,53 @@
 .sdesk-wrap .sdesk-settings-card h2{font-size:15px;margin:16px 0 4px}
 .sdesk-wrap .sdesk-settings-card>.description{margin:0 0 4px}
 .sdesk-wrap .sdesk-setting-state{margin:0 0 8px}
+/* Notes about Status Desk Pro (class-pro-notes.php). */
+.sdesk-pro-ext{font-size:15px;width:15px;height:15px;vertical-align:-3px;margin-left:2px;text-decoration:none}
+.sdesk-pro-hide{color:#646970!important;font-size:12px;margin-left:12px;white-space:nowrap}
+.sdesk-pro-hide:hover,.sdesk-pro-hide:focus{color:#1d2327!important}
+.sdesk-pro-go{white-space:nowrap}
+.sdesk-pro-line{margin:14px 0 0!important;padding:1px 0 1px 11px;border-left:3px solid #facc15;color:#50575e;line-height:1.65;max-width:740px}
+.sdesk-pro-line strong{color:#1d2327;font-weight:600}
+.sdesk-pro-card{display:flex;gap:22px;align-items:flex-start;max-width:760px;margin:16px 0 4px;padding:16px 18px 14px;background:#f6f7f7;border:1px solid #e0e0e0;border-radius:4px;box-sizing:border-box}
+.sdesk-pro-body{flex:1;min-width:0}
+.sdesk-pro-label{margin:0 0 6px!important;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#50575e}
+.sdesk-pro-dot{display:inline-block;width:8px;height:8px;border-radius:2px;background:#facc15;margin-right:7px}
+.sdesk-pro-intro{margin:0 0 8px!important;color:#50575e}
+.sdesk-pro-ticks{margin:0 0 14px!important;padding:0;list-style:none}
+.sdesk-pro-ticks li{position:relative;padding-left:26px;margin:0 0 6px;color:#1d2327;line-height:1.5}
+.sdesk-pro-ticks li:before{content:"\2713";position:absolute;left:0;top:1px;width:17px;height:17px;border-radius:50%;background:#fef3c7;color:#1c1917;font-size:11px;font-weight:700;line-height:17px;text-align:center}
+.sdesk-pro-actions{margin:0!important;display:flex;flex-wrap:wrap;align-items:center;row-gap:8px}
+.sdesk-pro-actions .sdesk-pro-button{display:inline-flex;align-items:center;gap:3px}
+.sdesk-pro-actions .sdesk-pro-button .sdesk-pro-ext{line-height:1;height:auto;margin:0}
+.sdesk-pro-example{margin:2px 0 0;flex:0 0 220px}
+.sdesk-pro-example img{display:block;width:220px;max-width:100%;height:auto;border:1px solid #dcdcde;border-radius:3px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.sdesk-pro-example figcaption{margin-top:6px;font-size:12px;color:#646970;text-align:center}
+.sdesk-wrap .sdesk-pro-milestone{position:relative;display:flex;gap:28px;align-items:flex-start;max-width:var(--sdesk-max);margin:16px 0 18px;padding:18px 44px 18px 22px;background:#fff;border:1px solid #c3c4c7;border-top:3px solid #facc15;border-radius:4px;box-sizing:border-box}
+.sdesk-pro-milestone h2{margin:0 0 6px!important;padding:0!important;font-size:15px;font-weight:600;color:#1d2327}
+.sdesk-pro-stat{margin:0 0 14px!important;color:#50575e}
+.sdesk-pro-lead{margin:0 0 8px!important;font-weight:600;color:#1d2327}
+.sdesk-pro-milestone ul{margin:0 0 16px!important;padding:0;list-style:none}
+.sdesk-pro-milestone li{display:flex;gap:10px;margin:0 0 8px;align-items:flex-start;line-height:1.5}
+.sdesk-pro-milestone li .dashicons{flex:0 0 18px;font-size:18px;width:18px;height:18px;color:#1c1917;margin-top:1px}
+.sdesk-pro-milestone li em{font-style:normal;color:#646970;font-size:12px;margin-left:4px;white-space:nowrap}
+.sdesk-pro-milestone .sdesk-pro-example{flex-basis:200px}
+.sdesk-pro-close{position:absolute;top:8px;right:8px;color:#787c82;text-decoration:none;padding:4px}
+.sdesk-pro-close:hover,.sdesk-pro-close:focus{color:#1d2327}
+@media (max-width:782px){
+	.sdesk-pro-card,.sdesk-wrap .sdesk-pro-milestone{flex-direction:column}
+	.sdesk-pro-example{flex-basis:auto}
+}
+/* Status Desk Pro tab. */
+.sdesk-wrap .sdesk-pro-hero{padding:16px 24px 20px;border-top:3px solid #facc15}
+.sdesk-pro-hero h2{font-size:18px;margin:0 0 8px}
+.sdesk-pro-hero p{max-width:720px}
+.sdesk-wrap .sdesk-pro-features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:var(--sdesk-max);margin:0 0 16px}
+.sdesk-pro-feature{background:#fff;border:1px solid #c3c4c7;border-radius:4px;padding:16px 18px}
+.sdesk-pro-feature .dashicons{color:#1c1917;background:#fef3c7;border-radius:4px;padding:4px;width:20px;height:20px;font-size:20px}
+.sdesk-pro-feature h3{margin:10px 0 4px;font-size:14px}
+.sdesk-pro-feature p{margin:0 0 12px;color:#50575e}
+.sdesk-pro-feature img{display:block;width:100%;height:auto;border:1px solid #dcdcde;border-radius:3px;background:#fff}
+@media (max-width:1100px){.sdesk-wrap .sdesk-pro-features{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:782px){
+	.sdesk-wrap .sdesk-pro-features{grid-template-columns:1fr}
+}

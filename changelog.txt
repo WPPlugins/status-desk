@@ -1,5 +1,9 @@
 *** Status Desk Changelog ***
 
+2026-11-14 - version 1.7.0
+* Add - Short notes about Status Desk Pro on the Status Desk screen only: in Settings → Notifications, in the status form, once on the Statuses tab after two weeks of use, and a "Status Desk Pro" tab. "Hide Pro notes" or × hides them until your next log-in. They are not shown while Status Desk Pro is active.
+* Tweak - Links to wedoingood.com carry fixed utm labels that name the place of the link. Nothing is sent from your site.
+
 2026-11-13 - version 1.6.10
 * Tweak - Readme: a section about Status Desk Pro and an FAQ entry. No code changes.
 

@@ -90,7 +90,13 @@ class Admin {
 		 *
 		 * @param array $tabs Tabs.
 		 */
-		return apply_filters( 'status_desk_admin_tabs', $tabs );
+		$tabs = (array) apply_filters( 'status_desk_admin_tabs', $tabs );
+
+		// Status Desk Pro stays the last tab, also after tabs added by add-ons.
+		if ( Pro_Notes::tab_visible() ) {
+			$tabs['pro'] = __( 'Status Desk Pro', 'status-desk' );
+		}
+		return $tabs;
 	}
 
 	/**
@@ -188,7 +194,7 @@ class Admin {
 
 		$screen->set_help_sidebar(
 			'<p><strong>' . esc_html__( 'More help', 'status-desk' ) . '</strong></p>'
-			. '<p><a href="' . esc_url( self::PLUGIN_PAGE ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Plugin page', 'status-desk' ) . '</a></p>'
+			. '<p><a href="' . esc_url( Pro_Notes::page_url( 'help-plugin-page' ) ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Plugin page', 'status-desk' ) . '</a></p>'
 			. '<p><a href="' . esc_url( self::SUPPORT_URL ) . '">' . esc_html__( 'Support forum', 'status-desk' ) . '</a></p>'
 		);
 	}
@@ -375,6 +381,9 @@ class Admin {
 			case 'settings':
 				$this->render_settings_tab();
 				break;
+			case 'pro':
+				Pro_Notes::render_pro_tab();
+				break;
 			case 'statuses':
 				if ( 'list' === $view ) {
 					$this->render_statuses_list();
@@ -432,6 +441,8 @@ class Admin {
 		 * @param array $statuses Managed statuses.
 		 */
 		do_action( 'status_desk_before_statuses_list', $statuses );
+
+		Pro_Notes::print_statuses_card( $statuses );
 
 		$this->render_status_table( $statuses );
 	}
@@ -922,7 +933,9 @@ class Admin {
 			self::print_help_tip( $texts[1] );
 			echo '</span>';
 		}
-		echo '</fieldset></td></tr>';
+		echo '</fieldset>';
+		Pro_Notes::print_status_form_note( 'behavior', $status );
+		echo '</td></tr>';
 
 		$all_statuses = Settings::statuses();
 		$automatic    = Pause::automatic_target( $status, $all_statuses );
@@ -946,6 +959,7 @@ class Admin {
 		self::render_next_select( 'next_statuses', 'sdesk-next', $status['next_statuses'], $is_edit ? $status['slug'] : '' );
 		/* translators: %d: maximum number of buttons */
 		echo '<p class="description">' . esc_html( sprintf( __( 'Up to %d. Every status is also available under Bulk actions in the orders list.', 'status-desk' ), self::MAX_NEXT ) ) . '</p>';
+		Pro_Notes::print_status_form_note( 'buttons', $status );
 		echo '</td></tr></tbody></table></div>';
 
 		// Section: communication; add-ons may add fields here.
@@ -1083,7 +1097,9 @@ class Admin {
 				: sprintf( __( 'Sent when an order moves to: %s.', 'status-desk' ), implode( ', ', $sent_for ) )
 		) . '</p>';
 		echo '<label class="sdesk-flag" for="sdesk-customer-email-once"><input type="checkbox" id="sdesk-customer-email-once" name="customer_email_once" value="1" aria-describedby="sdesk-customer-email-once-desc" ' . checked( ! empty( Settings::flag( 'customer_email_once' ) ), true, false ) . ' /> ' . esc_html__( 'Send each status email only once per order', 'status-desk' ) . '</label>';
-		echo '<p class="description" id="sdesk-customer-email-once-desc">' . esc_html__( 'If an order comes back to a status it already had, the customer is not emailed again. You can still send it from the order screen (order actions).', 'status-desk' ) . '</p></td></tr>';
+		echo '<p class="description" id="sdesk-customer-email-once-desc">' . esc_html__( 'If an order comes back to a status it already had, the customer is not emailed again. You can still send it from the order screen (order actions).', 'status-desk' ) . '</p>';
+		Pro_Notes::print_settings_note();
+		echo '</td></tr>';
 
 		echo '<tr><th scope="row">' . esc_html__( 'WooCommerce emails', 'status-desk' ) . '</th><td><p>' . esc_html__( 'WooCommerce\'s own emails (New order, Processing order, Completed order…) are set in WooCommerce.', 'status-desk' ) . ' <a href="' . esc_url( admin_url( 'admin.php?page=wc-settings&tab=email' ) ) . '">' . esc_html__( 'WooCommerce → Settings → Emails', 'status-desk' ) . '</a></p></td></tr>';
 
