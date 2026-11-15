@@ -3,9 +3,10 @@
  * Short notes about Status Desk Pro on the Status Desk screen.
  *
  * Shown only on Status Desk's own screen, to users who manage WooCommerce, while Status Desk Pro is not active.
- * Plain text, a link to the plugin page and a local example image; nothing is loaded from the network.
- * "Hide Pro notes" and the card's close button hide them for the current login session only (owner, 2026-11-14);
- * they come back after the next log-in. The Status Desk Pro tab can show them again sooner.
+ * Plain text, a link to the plugin page and local example images; nothing is loaded from the network.
+ * The main note is a full-width card on the Statuses tab, from the first day and with no close button (owner,
+ * 2026-11-15). "Hide Pro notes" hides every note for the current login session only (owner, 2026-11-14); they
+ * come back after the next log-in. The Status Desk Pro tab can show them again sooner.
  *
  * @package StatusDesk
  */
@@ -25,7 +26,7 @@ final class Pro_Notes {
 	const PAGE = 'https://wedoingood.com/plugins/status-desk/';
 
 	/**
-	 * Key in the current login session (WP_Session_Tokens) for what the user hid: 'hide' (all notes), 'close' (the card).
+	 * Key in the current login session (WP_Session_Tokens) for what the user hid: 'hide' (all notes).
 	 */
 	const SESSION_KEY = 'status_desk_pro_notes';
 
@@ -33,11 +34,6 @@ final class Pro_Notes {
 	 * Option: when this site started using Status Desk (Unix time, local only).
 	 */
 	const SINCE_OPTION = 'status_desk_since';
-
-	/**
-	 * The Statuses tab card appears this long after the site started using Status Desk.
-	 */
-	const CARD_AFTER = 1209600; // 14 days.
 
 	/**
 	 * Hooks.
@@ -159,7 +155,7 @@ final class Pro_Notes {
 	}
 
 	/**
-	 * Hide, show or close notes for the current user, for this login session.
+	 * Hide or show the notes for the current user, for this login session.
 	 *
 	 * @return void
 	 */
@@ -170,11 +166,10 @@ final class Pro_Notes {
 		check_admin_referer( 'status_desk_pro_notes' );
 
 		$task = isset( $_GET['task'] ) ? sanitize_key( wp_unslash( $_GET['task'] ) ) : '';
-		if ( 'hide' === $task || 'close' === $task ) {
-			self::hide_in_session( $task, true );
+		if ( 'hide' === $task ) {
+			self::hide_in_session( 'hide', true );
 		} elseif ( 'show' === $task ) {
 			self::hide_in_session( 'hide', false );
-			self::hide_in_session( 'close', false );
 		}
 
 		$back = wp_get_referer();
@@ -289,23 +284,47 @@ final class Pro_Notes {
 	}
 
 	/**
-	 * Statuses tab: one card once the site has used Status Desk for two weeks and orders are in its statuses.
+	 * How long the site has used Status Desk, in the unit that reads naturally: days for the first two weeks (the
+	 * first day is day 1), then weeks for the first two months, then months, then years.
+	 *
+	 * @param int $seconds Time since the start.
+	 * @return string
+	 */
+	public static function duration( $seconds ) {
+		$days = (int) floor( max( 0, (int) $seconds ) / DAY_IN_SECONDS );
+		if ( $days < 14 ) {
+			$count = $days + 1;
+			/* translators: %d: number of days */
+			return sprintf( _n( '%d day with Status Desk', '%d days with Status Desk', $count, 'status-desk' ), $count );
+		}
+		if ( $days < 56 ) {
+			$weeks = (int) floor( $days / 7 );
+			/* translators: %d: number of weeks */
+			return sprintf( _n( '%d week with Status Desk', '%d weeks with Status Desk', $weeks, 'status-desk' ), $weeks );
+		}
+		if ( $days < 365 ) {
+			$months = max( 2, (int) floor( $days / 30.44 ) );
+			/* translators: %d: number of months */
+			return sprintf( _n( '%d month with Status Desk', '%d months with Status Desk', $months, 'status-desk' ), $months );
+		}
+		$years = max( 1, (int) floor( $days / 365.25 ) );
+		/* translators: %d: number of years */
+		return sprintf( _n( '%d year with Status Desk', '%d years with Status Desk', $years, 'status-desk' ), $years );
+	}
+
+	/**
+	 * Statuses tab: the main note, a full-width card from the first day, with five Pro features (owner, 2026-11-15).
+	 * It has no close button; "Hide Pro notes" hides it for the login session.
 	 *
 	 * @param array $statuses Managed statuses.
 	 * @return void
 	 */
 	public static function print_statuses_card( array $statuses ) {
-		if ( empty( $statuses ) ) {
-			return;
-		}
 		self::remember_start();
-		if ( ! self::visible() || self::hidden_in_session( 'close' ) ) {
+		if ( ! self::visible() ) {
 			return;
 		}
-		$since = (int) get_option( self::SINCE_OPTION, 0 );
-		if ( $since <= 0 || time() - $since < self::CARD_AFTER ) {
-			return;
-		}
+		$since  = (int) get_option( self::SINCE_OPTION, 0 );
 		$counts = Settings::order_counts();
 		$orders = 0;
 		$moves  = 0;
@@ -313,26 +332,21 @@ final class Pro_Notes {
 			$orders += (int) ( $counts[ $slug ] ?? 0 );
 			$moves  += count( (array) ( $status['next_statuses'] ?? array() ) );
 		}
-		if ( $orders < 1 ) {
-			return;
-		}
-
-		$weeks = max( 2, (int) floor( ( time() - $since ) / WEEK_IN_SECONDS ) );
 		$items = self::card_items( $statuses );
 
 		echo '<div class="sdesk-pro-milestone" role="region" aria-label="' . esc_attr__( 'Status Desk Pro', 'status-desk' ) . '">';
-		echo '<a class="sdesk-pro-close" href="' . esc_url( self::task_url( 'close' ) ) . '"><span class="dashicons dashicons-no-alt" aria-hidden="true"></span><span class="screen-reader-text">' . esc_html__( 'Close this card', 'status-desk' ) . '</span></a>';
 		echo '<div class="sdesk-pro-body">';
-		/* translators: %d: number of weeks */
-		echo '<h2>' . esc_html( sprintf( _n( '%d week with Status Desk', '%d weeks with Status Desk', $weeks, 'status-desk' ), $weeks ) ) . '</h2>';
-		echo '<p class="sdesk-pro-stat">';
-		/* translators: %d: number of orders */
-		echo esc_html( sprintf( _n( '%d order is in your own statuses right now.', '%d orders are in your own statuses right now.', $orders, 'status-desk' ), $orders ) );
-		if ( $moves > 0 ) {
-			/* translators: %d: number of next-status buttons */
-			echo ' ' . esc_html( sprintf( _n( 'Your team moves orders on with %d next-status button.', 'Your team moves orders on with %d next-status buttons.', $moves, 'status-desk' ), $moves ) );
+		echo '<h2>' . esc_html( self::duration( $since > 0 ? time() - $since : 0 ) ) . '</h2>';
+		if ( $orders > 0 ) {
+			echo '<p class="sdesk-pro-stat">';
+			/* translators: %d: number of orders */
+			echo esc_html( sprintf( _n( '%d order is in your own statuses right now.', '%d orders are in your own statuses right now.', $orders, 'status-desk' ), $orders ) );
+			if ( $moves > 0 ) {
+				/* translators: %d: number of next-status buttons */
+				echo ' ' . esc_html( sprintf( _n( 'Your team moves orders on with %d next-status button.', 'Your team moves orders on with %d next-status buttons.', $moves, 'status-desk' ), $moves ) );
+			}
+			echo '</p>';
 		}
-		echo '</p>';
 		echo '<p class="sdesk-pro-lead">' . esc_html__( 'Status Desk Pro also does this, for statuses like yours:', 'status-desk' ) . '</p><ul>';
 		foreach ( $items as $item ) {
 			echo '<li><span class="dashicons dashicons-' . esc_attr( $item['icon'] ) . '" aria-hidden="true"></span><span><strong>' . esc_html( $item['name'] ) . '</strong> — ' . esc_html( $item['text'] );
@@ -346,12 +360,12 @@ final class Pro_Notes {
 		self::print_page_link( 'statuses-card', __( 'See what Pro adds', 'status-desk' ), true );
 		self::print_hide_link();
 		echo '</p></div>';
-		self::print_example( 'pro-status-history.png', __( 'Status history box on the order screen in Status Desk Pro', 'status-desk' ), __( 'Status history on an order', 'status-desk' ) );
+		echo '<figure class="sdesk-pro-example sdesk-pro-example--tall"><img src="' . esc_url( STATUS_DESK_URL . 'assets/images/pro-status-history.png' ) . '" alt="' . esc_attr__( 'Status history box on the order screen in Status Desk Pro', 'status-desk' ) . '" width="240" height="262" loading="lazy" decoding="async" /></figure>';
 		echo '</div>';
 	}
 
 	/**
-	 * Three Pro features that fit this shop's statuses.
+	 * Five Pro features, with the shop's own status named where one fits.
 	 *
 	 * @param array $statuses Managed statuses.
 	 * @return array<int,array{name:string,text:string,icon:string,for:string}>
@@ -377,20 +391,18 @@ final class Pro_Notes {
 			}
 		}
 
-		$items = array();
-		if ( '' !== $bank ) {
-			$items[] = array(
-				'name' => __( 'Bank transfers in their own status', 'status-desk' ),
-				'text' => __( 'a starting status for each payment method.', 'status-desk' ),
-				'icon' => 'bank',
-				'for'  => $bank,
-			);
-		}
+		$items   = array();
 		$items[] = array(
 			'name' => __( 'Orders move on by themselves', 'status-desk' ),
 			'text' => __( 'after a set time, for all orders or for one payment method.', 'status-desk' ),
 			'icon' => 'controls-forward',
 			'for'  => '' !== $auto ? $auto : $any,
+		);
+		$items[] = array(
+			'name' => __( 'Team emails for each status', 'status-desk' ),
+			'text' => __( 'the items, the address and your note, right away or once a day.', 'status-desk' ),
+			'icon' => 'email-alt',
+			'for'  => '',
 		);
 		$items[] = array(
 			'name' => __( 'Status history on every order', 'status-desk' ),
@@ -399,12 +411,27 @@ final class Pro_Notes {
 			'for'  => '',
 		);
 		$items[] = array(
-			'name' => __( 'Status messages in My Account', 'status-desk' ),
-			'text' => __( 'fewer "Where is my order?" emails.', 'status-desk' ),
-			'icon' => 'admin-comments',
-			'for'  => $emails,
+			'name' => __( 'Late orders get flagged', 'status-desk' ),
+			'text' => __( 'set a time limit for each status.', 'status-desk' ),
+			'icon' => 'flag',
+			'for'  => '',
 		);
-		return array_slice( $items, 0, 3 );
+		if ( '' !== $bank ) {
+			$items[] = array(
+				'name' => __( 'Bank transfers in their own status', 'status-desk' ),
+				'text' => __( 'a starting status for each payment method.', 'status-desk' ),
+				'icon' => 'bank',
+				'for'  => $bank,
+			);
+		} else {
+			$items[] = array(
+				'name' => __( 'Status messages in My Account', 'status-desk' ),
+				'text' => __( 'fewer "Where is my order?" emails.', 'status-desk' ),
+				'icon' => 'admin-comments',
+				'for'  => $emails,
+			);
+		}
+		return $items;
 	}
 
 	/**
@@ -426,12 +453,12 @@ final class Pro_Notes {
 			return;
 		}
 		$features = array(
-			array( 'controls-forward', __( 'Orders move on by themselves', 'status-desk' ), __( 'After a set time, for all orders or for one payment method. For example, Shipped orders become Completed after 14 days.', 'status-desk' ), 'pro-auto-rule.png', __( 'A ready-made rule in Status Desk Pro', 'status-desk' ) ),
-			array( 'email-alt', __( 'Team emails for each status', 'status-desk' ), __( 'The items, the address and your note, right away or once a day.', 'status-desk' ), 'pro-team-email.png', __( 'The daily team email in Status Desk Pro', 'status-desk' ) ),
-			array( 'backup', __( 'Status history on every order', 'status-desk' ), __( 'Who moved an order, and when.', 'status-desk' ), 'pro-status-history.png', __( 'Status history box on the order screen in Status Desk Pro', 'status-desk' ) ),
-			array( 'flag', __( 'Late orders get flagged', 'status-desk' ), __( 'Set a time limit for each status.', 'status-desk' ), '', '' ),
-			array( 'bank', __( 'Bank transfers in their own status', 'status-desk' ), __( 'A starting status for each payment method.', 'status-desk' ), '', '' ),
-			array( 'admin-comments', __( 'Status messages in My Account', 'status-desk' ), __( 'Fewer "Where is my order?" emails.', 'status-desk' ), '', '' ),
+			array( 'controls-forward', __( 'Orders move on by themselves', 'status-desk' ), __( 'After a set time, for all orders or for one payment method. For example, Shipped orders become Completed after 14 days.', 'status-desk' ), 'pro-tab-auto.png', __( 'Automation in Status Desk Pro: the rule "Shipped → Completed after 14 days" switched on, and a ready-made rule to add', 'status-desk' ) ),
+			array( 'email-alt', __( 'Team emails for each status', 'status-desk' ), __( 'The items, the address and your note, right away or once a day.', 'status-desk' ), 'pro-tab-team.png', __( 'A team email from Status Desk Pro: the order moved to Packed, with the status note and the items', 'status-desk' ) ),
+			array( 'backup', __( 'Status history on every order', 'status-desk' ), __( 'Who moved an order, and when.', 'status-desk' ), 'pro-tab-history.png', __( 'Status history box on the order screen in Status Desk Pro', 'status-desk' ) ),
+			array( 'flag', __( 'Late orders get flagged', 'status-desk' ), __( 'Set a time limit for each status.', 'status-desk' ), 'pro-tab-late.png', __( 'The orders list with Status Desk Pro: a Packed order marked late by 14 hours, and the view "Waiting too long"', 'status-desk' ) ),
+			array( 'bank', __( 'Bank transfers in their own status', 'status-desk' ), __( 'A starting status for each payment method.', 'status-desk' ), 'pro-tab-bank.png', __( 'Payments in Status Desk Pro: new orders paid by bank transfer start in Awaiting transfer', 'status-desk' ) ),
+			array( 'admin-comments', __( 'Status messages in My Account', 'status-desk' ), __( 'Fewer "Where is my order?" emails.', 'status-desk' ), 'pro-tab-account.png', __( 'An order in My Account with Status Desk Pro: the message of the status Awaiting transfer, with the payment reference', 'status-desk' ) ),
 		);
 
 		echo '<div class="sdesk-card sdesk-pro-hero">';
@@ -440,7 +467,7 @@ final class Pro_Notes {
 		echo '<p>' . esc_html__( 'Status Desk is complete on its own and stays free. Status Desk Pro is a separate add-on that runs next to it and also does this:', 'status-desk' ) . '</p>';
 		echo '<p class="sdesk-pro-actions">';
 		self::print_page_link( 'pro-tab', __( 'See plans and price', 'status-desk' ), true );
-		if ( self::hidden_in_session( 'hide' ) || self::hidden_in_session( 'close' ) ) {
+		if ( self::hidden_in_session( 'hide' ) ) {
 			echo '<a class="sdesk-pro-hide" href="' . esc_url( self::task_url( 'show' ) ) . '">' . esc_html__( 'Show Pro notes again', 'status-desk' ) . '</a>';
 		}
 		echo '</p></div>';
@@ -450,7 +477,7 @@ final class Pro_Notes {
 			echo '<div class="sdesk-pro-feature"><span class="dashicons dashicons-' . esc_attr( $feature[0] ) . '" aria-hidden="true"></span>';
 			echo '<h3>' . esc_html( $feature[1] ) . '</h3><p>' . esc_html( $feature[2] ) . '</p>';
 			if ( '' !== $feature[3] ) {
-				echo '<img src="' . esc_url( STATUS_DESK_URL . 'assets/images/' . $feature[3] ) . '" alt="' . esc_attr( $feature[4] ) . '" loading="lazy" decoding="async" />';
+				echo '<img src="' . esc_url( STATUS_DESK_URL . 'assets/images/' . $feature[3] ) . '" alt="' . esc_attr( $feature[4] ) . '" width="900" height="546" loading="lazy" decoding="async" />';
 			}
 			echo '</div>';
 		}

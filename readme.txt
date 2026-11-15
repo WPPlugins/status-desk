@@ -4,7 +4,7 @@ Tags: woocommerce, order status, custom order status, order workflow, bulk actio
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.7.0
+Stable tag: 1.7.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -88,7 +88,7 @@ Yes: Status Desk Pro, a separate add-on that runs next to the free plugin. The f
 
 = Can I hide the notes about Status Desk Pro? =
 
-Yes. Click "Hide Pro notes" or × next to a note: the notes stay hidden until you log in again. They are never shown while Status Desk Pro is active, and site builders can turn them off with the `status_desk_show_pro_notes` filter.
+Yes. Click "Hide Pro notes" under a note: the notes stay hidden until you log in again. They are never shown while Status Desk Pro is active, and site builders can turn them off with the `status_desk_show_pro_notes` filter.
 
 = Where do I find Status Desk after installing it? =
 
@@ -170,6 +170,11 @@ Plugin homepage and author links. No functional changes.
 First release on WordPress.org.
 
 == Changelog ==
+
+= 1.7.1 =
+* The card about Status Desk Pro on the Statuses tab now shows from the first day, across the full width, with five Pro features. Its heading counts days, then weeks, months and years. "Hide Pro notes" hides it until your next log-in.
+* The "Status Desk Pro" tab: every feature has a picture, and all cards have the same size.
+* No changes to statuses, orders or emails.
 
 = 1.7.0 =
 * Short notes about Status Desk Pro on the Status Desk screen only: in Settings → Notifications, in the status form, once on the Statuses tab after two weeks of use, and a "Status Desk Pro" tab. "Hide Pro notes" or × hides them until your next log-in. They are not shown while Status Desk Pro is active.
