@@ -101,6 +101,7 @@
 .sdesk-pro-milestone ul{margin:0 0 16px!important;padding:0;list-style:none}
 .sdesk-pro-milestone li{display:flex;gap:10px;margin:0 0 8px;align-items:flex-start;line-height:1.5}
 .sdesk-pro-milestone li .dashicons{flex:0 0 18px;font-size:18px;width:18px;height:18px;color:#1c1917;margin-top:1px}
+.sdesk-pro-milestone li.sdesk-pro-more{font-weight:600}
 .sdesk-pro-milestone li em{font-style:normal;color:#646970;font-size:12px;margin-left:4px;white-space:nowrap}
 .sdesk-pro-milestone .sdesk-pro-example{flex-basis:200px}
 /* The card's example: a window as high as the card; below the picture the window's grey continues. */

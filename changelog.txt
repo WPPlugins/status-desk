@@ -1,5 +1,9 @@
 *** Status Desk Changelog ***
 
+2026-11-16 - version 1.7.2
+* Tweak - The card about Status Desk Pro on the Statuses tab ends with a line that Pro does more than these five features, with a link to the full list on the plugin page.
+* Tweak - Readme: the Status Desk Pro section ends with a link to the full list of features.
+
 2026-11-15 - version 1.7.1
 * Tweak - The card about Status Desk Pro on the Statuses tab shows from the first day, across the full width, with five Pro features; its heading counts days, then weeks, months and years. "Hide Pro notes" hides it until your next log-in.
 * Tweak - The "Status Desk Pro" tab: every feature has a picture, and all cards have the same size.

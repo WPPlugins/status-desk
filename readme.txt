@@ -4,7 +4,7 @@ Tags: woocommerce, order status, custom order status, order workflow, bulk actio
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.7.1
+Stable tag: 1.7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -70,7 +70,7 @@ A paid add-on for shops where more than one person handles orders. Everything in
 
 ✔ **Status history on every order** — who moved an order, and when.
 
-[See Status Desk Pro →](https://wedoingood.com/plugins/status-desk/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=status-desk-pro)
+And many more features: [see the full list of Status Desk Pro features →](https://wedoingood.com/plugins/status-desk/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=status-desk-pro)
 
 More about Status Desk: [wedoingood.com/plugins/status-desk](https://wedoingood.com/plugins/status-desk/?utm_source=wordpress.org&utm_medium=readme-more&utm_campaign=status-desk-pro)
 
@@ -170,6 +170,10 @@ Plugin homepage and author links. No functional changes.
 First release on WordPress.org.
 
 == Changelog ==
+
+= 1.7.2 =
+* The card about Status Desk Pro on the Statuses tab ends with a line that Pro does more than these five features, with a link to the full list on the plugin page. No changes to statuses, orders or emails.
+* Readme: the Status Desk Pro section ends with a link to the full list of features.
 
 = 1.7.1 =
 * The card about Status Desk Pro on the Statuses tab now shows from the first day, across the full width, with five Pro features. Its heading counts days, then weeks, months and years. "Hide Pro notes" hides it until your next log-in.

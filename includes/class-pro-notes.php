@@ -203,6 +203,18 @@ final class Pro_Notes {
 	}
 
 	/**
+	 * Last line of the main card: Pro does more than the features above, with a link to the full list.
+	 *
+	 * @param string $place Where the link is (utm_medium).
+	 * @return void
+	 */
+	private static function print_more_item( $place ) {
+		echo '<li class="sdesk-pro-more"><span class="dashicons dashicons-plus-alt2" aria-hidden="true"></span><span>' . esc_html__( 'And many more great features.', 'status-desk' ) . ' ';
+		self::print_page_link( $place, __( 'See the full list on our site', 'status-desk' ) );
+		echo '</span></li>';
+	}
+
+	/**
 	 * "Hide Pro notes" link.
 	 *
 	 * @return void
@@ -356,6 +368,7 @@ final class Pro_Notes {
 			}
 			echo '</span></li>';
 		}
+		self::print_more_item( 'statuses-card' );
 		echo '</ul><p class="sdesk-pro-actions">';
 		self::print_page_link( 'statuses-card', __( 'See what Pro adds', 'status-desk' ), true );
 		self::print_hide_link();
