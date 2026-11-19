@@ -1,5 +1,8 @@
 *** Status Desk Changelog ***
 
+2026-11-19 - version 1.7.3
+* Tweak - The plugin is now called "Status Desk – Custom Order Status for WooCommerce". New short description and tags. No code changes.
+
 2026-11-16 - version 1.7.2
 * Tweak - The card about Status Desk Pro on the Statuses tab ends with a line that Pro does more than these five features, with a link to the full list on the plugin page.
 * Tweak - Readme: the Status Desk Pro section ends with a link to the full list of features.

@@ -1,14 +1,14 @@
-=== Status Desk – Custom Order Statuses for WooCommerce ===
+=== Status Desk – Custom Order Status for WooCommerce ===
 Contributors: wedoingood
-Tags: woocommerce, order status, custom order status, order workflow, bulk actions
+Tags: custom order status, order status, woocommerce order status, custom status, order workflow
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.7.2
+Stable tag: 1.7.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Custom WooCommerce order statuses with colors, icons, customer emails, one-click next-status buttons, bulk actions and safe deletion.
+Add custom order status to WooCommerce: colors, icons, customer emails, one-click next-status buttons and bulk status changes. Safe deletion.
 
 == Description ==
 
@@ -148,6 +148,9 @@ Please email office@wedoingood.com and do not post it in the support forum. We c
 
 == Upgrade Notice ==
 
+= 1.7.3 =
+New plugin name and readme text. No code changes.
+
 = 1.7.0 =
 Short notes about Status Desk Pro on the Status Desk screen, which you can hide. No changes to statuses, orders or emails.
 
@@ -170,6 +173,9 @@ Plugin homepage and author links. No functional changes.
 First release on WordPress.org.
 
 == Changelog ==
+
+= 1.7.3 =
+* The plugin is now called "Status Desk – Custom Order Status for WooCommerce". New short description and tags. No changes to statuses, orders or emails.
 
 = 1.7.2 =
 * The card about Status Desk Pro on the Statuses tab ends with a line that Pro does more than these five features, with a link to the full list on the plugin page. No changes to statuses, orders or emails.
