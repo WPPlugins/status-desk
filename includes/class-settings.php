@@ -171,8 +171,7 @@ class Settings {
 	 * @return array
 	 */
 	public static function sanitize_status( array $status ) {
-		$label = isset( $status['label'] ) && is_scalar( $status['label'] ) ? sanitize_text_field( (string) $status['label'] ) : '';
-		$label = function_exists( 'mb_substr' ) ? mb_substr( $label, 0, self::MAX_LABEL_LENGTH ) : (string) substr( $label, 0, self::MAX_LABEL_LENGTH );
+		$label = self::sanitize_label( $status['label'] ?? '' );
 		$slug  = isset( $status['slug'] ) && is_scalar( $status['slug'] ) ? self::sanitize_slug( $status['slug'] ) : '';
 
 		if ( '' === $label && '' !== $slug ) {
@@ -213,8 +212,30 @@ class Settings {
 		 * @param array $status Raw status.
 		 */
 		$filtered = apply_filters( 'status_desk_sanitize_status', $clean, $status );
+		if ( ! is_array( $filtered ) ) {
+			return $clean;
+		}
 
-		return is_array( $filtered ) ? array_merge( $clean, array_intersect_key( $filtered, $clean ) ) : $clean;
+		$merged = array_merge( $clean, array_intersect_key( $filtered, $clean ) );
+		if ( $merged['label'] !== $clean['label'] ) {
+			$merged['label'] = self::sanitize_label( $merged['label'] );
+			if ( '' === $merged['label'] ) {
+				$merged['label'] = $clean['label'];
+			}
+		}
+
+		return $merged;
+	}
+
+	/**
+	 * Sanitize a status label: one line of plain text, at most MAX_LABEL_LENGTH characters.
+	 *
+	 * @param mixed $label Raw label.
+	 * @return string
+	 */
+	public static function sanitize_label( $label ) {
+		$label = self::plain_text( $label );
+		return function_exists( 'mb_substr' ) ? mb_substr( $label, 0, self::MAX_LABEL_LENGTH ) : (string) substr( $label, 0, self::MAX_LABEL_LENGTH );
 	}
 
 	/**
@@ -224,11 +245,42 @@ class Settings {
 	 * @return string
 	 */
 	public static function sanitize_note( $note ) {
-		$note = sanitize_textarea_field( (string) $note );
+		$note = self::plain_text( $note, true );
 		if ( function_exists( 'mb_substr' ) ) {
 			return mb_substr( $note, 0, self::MAX_NOTE_LENGTH );
 		}
 		return (string) substr( $note, 0, self::MAX_NOTE_LENGTH );
+	}
+
+	/**
+	 * Plain text from a value that may contain markup, also when the markup is written as HTML entities.
+	 *
+	 * @param mixed $value     Raw value.
+	 * @param bool  $multiline Keep line breaks (notes).
+	 * @return string Empty when the value is not a scalar or does not settle.
+	 */
+	public static function plain_text( $value, $multiline = false ) {
+		if ( ! is_scalar( $value ) ) {
+			return '';
+		}
+		$text = (string) $value;
+		for ( $i = 0; $i < 10; $i++ ) {
+			$plain = $text;
+			for ( $j = 0; $j < 10; $j++ ) {
+				$decoded = html_entity_decode( $plain, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+				if ( $decoded === $plain ) {
+					break;
+				}
+				$plain = $decoded;
+			}
+			$clean = $multiline ? sanitize_textarea_field( $plain ) : sanitize_text_field( $plain );
+			$clean = (string) preg_replace( '/&lt;(?=[a-z!\/?])/i', '', $clean );
+			if ( $clean === $text ) {
+				return $clean;
+			}
+			$text = $clean;
+		}
+		return '';
 	}
 
 	/**

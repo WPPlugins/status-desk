@@ -4,7 +4,7 @@ Tags: custom order status, order status, woocommerce order status, custom status
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.7.3
+Stable tag: 1.7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -148,6 +148,9 @@ Please email office@wedoingood.com and do not post it in the support forum. We c
 
 == Upgrade Notice ==
 
+= 1.7.4 =
+Security hardening. Recommended update.
+
 = 1.7.3 =
 New plugin name and readme text. No code changes.
 
@@ -173,6 +176,10 @@ Plugin homepage and author links. No functional changes.
 First release on WordPress.org.
 
 == Changelog ==
+
+= 1.7.4 =
+* Security hardening.
+* Status labels and help tips are always shown as plain text.
 
 = 1.7.3 =
 * The plugin is now called "Status Desk – Custom Order Status for WooCommerce". New short description and tags. No changes to statuses, orders or emails.

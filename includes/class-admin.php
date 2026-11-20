@@ -255,6 +255,8 @@ class Admin {
 	 * @return string HTML (escaped).
 	 */
 	public static function help_tip( $text ) {
+		// The tooltip renders its text as HTML.
+		$text = Settings::plain_text( $text );
 		if ( function_exists( 'wc_help_tip' ) ) {
 			return wc_help_tip( $text );
 		}
@@ -799,7 +801,7 @@ class Admin {
 		if ( is_array( $kept ) ) {
 			$typed          = Settings::sanitize_status( array_merge( $status, $kept ) );
 			$typed['slug']  = $is_edit ? $status['slug'] : Settings::sanitize_slug( $kept['slug'] ?? '' );
-			$typed['label'] = sanitize_text_field( (string) ( $kept['label'] ?? '' ) );
+			$typed['label'] = Settings::sanitize_label( $kept['label'] ?? '' );
 			$status         = array_merge( $status, $typed );
 		}
 		$preview = array_merge(

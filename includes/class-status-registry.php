@@ -40,7 +40,7 @@ class Status_Registry {
 	 * @return array
 	 */
 	public static function post_status_args( array $status ) {
-		$label  = sanitize_text_field( (string) ( $status['label'] ?? $status['slug'] ) );
+		$label  = Settings::plain_text( $status['label'] ?? $status['slug'] );
 		$show   = ! empty( $status['show_in_admin_list'] );
 		$format = self::format_safe( $label ) . ' <span class="count">(%s)</span>';
 
@@ -160,7 +160,7 @@ class Status_Registry {
 				}
 
 				$inserted[ $custom_key ] = true;
-				$append( $custom_key, sanitize_text_field( (string) ( $custom_status['label'] ?? $custom_key ) ) );
+				$append( $custom_key, Settings::plain_text( $custom_status['label'] ?? $custom_key ) );
 			}
 		};
 
@@ -178,7 +178,7 @@ class Status_Registry {
 				continue;
 			}
 
-			$ordered[ $custom_key ] = sanitize_text_field( (string) ( $custom_status['label'] ?? $custom_key ) );
+			$ordered[ $custom_key ] = Settings::plain_text( $custom_status['label'] ?? $custom_key );
 		}
 
 		return $ordered;

@@ -341,7 +341,7 @@ class Orders_List {
 				sprintf(
 					/* translators: %s: order status label */
 					__( 'Change status to %s', 'status-desk' ),
-					$status['label']
+					Settings::plain_text( $status['label'] )
 				)
 			);
 		}
@@ -383,15 +383,21 @@ class Orders_List {
 				continue;
 			}
 
+			// The tooltip renders the title as HTML.
+			$label = Settings::plain_text( $known[ 'wc-' . $target ] );
+			if ( '' === $label ) {
+				$label = $target;
+			}
+
 			$key             = self::ACTION_PREFIX . $target;
 			$actions[ $key ] = array(
 				'url'    => wp_nonce_url(
 					admin_url( 'admin-ajax.php?action=woocommerce_mark_order_status&status=' . rawurlencode( $target ) . '&order_id=' . $order->get_id() ),
 					'woocommerce-mark-order-status'
 				),
-				'name'   => wp_strip_all_tags( (string) $known[ 'wc-' . $target ] ),
+				'name'   => $label,
 				/* translators: %s: order status label */
-				'title'  => sprintf( __( 'Change status to %s', 'status-desk' ), wp_strip_all_tags( (string) $known[ 'wc-' . $target ] ) ),
+				'title'  => sprintf( __( 'Change status to %s', 'status-desk' ), $label ),
 				'action' => $key,
 			);
 		}
