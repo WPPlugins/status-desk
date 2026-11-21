@@ -1,0 +1,1280 @@
+# Copyright (C) 2026 Status Desk – Custom Order Status for WooCommerce
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Status Desk – Custom Order Status for WooCommerce\n"
+"Report-Msgid-Bugs-To: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"X-Domain: status-desk\n"
+
+#. Plugin Name of the plugin
+#: status-desk.php
+msgid "Status Desk – Custom Order Status for WooCommerce"
+msgstr ""
+
+#. Description of the plugin
+#: status-desk.php
+msgid "Create custom WooCommerce order statuses with colors, icons, one-click next-status buttons, bulk actions and customer emails. Import statuses from other plugins. Statuses that are still used by orders can never be deleted by accident."
+msgstr ""
+
+#. Author of the plugin
+#: status-desk.php
+msgid "wedoingood"
+msgstr ""
+
+#: includes/class-admin.php:83
+msgid "Statuses"
+msgstr ""
+
+#: includes/class-admin.php:84 includes/class-admin.php:1046
+msgid "Import"
+msgstr ""
+
+#: includes/class-admin.php:85 includes/class-plugin.php:73
+msgid "Settings"
+msgstr ""
+
+#: includes/class-admin.php:97 includes/class-pro-notes.php:248 includes/class-pro-notes.php:288 includes/class-pro-notes.php:291 includes/class-pro-notes.php:349 includes/class-pro-notes.php:478
+msgid "Status Desk Pro"
+msgstr ""
+
+#: includes/class-admin.php:110 includes/class-admin.php:111 includes/class-admin.php:364 includes/class-plugin.php:62
+msgid "Status Desk"
+msgstr ""
+
+#. translators: %d: maximum number of buttons
+#: includes/class-admin.php:162
+#, php-format
+msgid "You can choose up to %d buttons."
+msgstr ""
+
+#. translators: %d: maximum number of buttons
+#: includes/class-admin.php:163
+msgid "Choose statuses…"
+msgstr ""
+
+#: includes/class-admin.php:164
+msgid "Not needed while the order counts as paid."
+msgstr ""
+
+#: includes/class-admin.php:196
+msgid "More help"
+msgstr ""
+
+#: includes/class-admin.php:197
+msgid "Plugin page"
+msgstr ""
+
+#: includes/class-admin.php:198 includes/class-plugin.php:86
+msgid "Support forum"
+msgstr ""
+
+#: includes/class-admin.php:353 includes/class-admin.php:1540 includes/class-pro-notes.php:164
+msgid "You do not have permission to manage order statuses."
+msgstr ""
+
+#: includes/class-admin.php:366 includes/class-admin.php:846 includes/class-admin.php:996
+msgid "Add status"
+msgstr ""
+
+#: includes/class-admin.php:370
+msgid "Status Desk sections"
+msgstr ""
+
+#: includes/class-admin.php:420 includes/class-admin.php:775 includes/class-settings.php:553 includes/class-settings.php:653
+msgid "Managed status was not found."
+msgstr ""
+
+#: includes/class-admin.php:431
+msgid "Next-status buttons are shown in the Actions column of the orders list. That column is hidden for you right now (WooCommerce hides it by default). The buttons are also available in the order preview."
+msgstr ""
+
+#: includes/class-admin.php:432 includes/class-orders-list.php:127
+msgid "Show the Actions column"
+msgstr ""
+
+#: includes/class-admin.php:459
+msgid "No custom statuses yet"
+msgstr ""
+
+#: includes/class-admin.php:460
+msgid "Add statuses that match how your shop handles orders, for example \"Packed\" and \"Shipped\"."
+msgstr ""
+
+#: includes/class-admin.php:461
+msgid "Add your first status"
+msgstr ""
+
+#: includes/class-admin.php:465
+msgid "Create example: Packed → Shipped"
+msgstr ""
+
+#: includes/class-admin.php:467
+msgid "Switching from another custom-status plugin?"
+msgstr ""
+
+#: includes/class-admin.php:467
+msgid "Import its statuses"
+msgstr ""
+
+#. translators: %s: status label
+#: includes/class-admin.php:494
+#, php-format
+msgid "Delete status \"%s\"?"
+msgstr ""
+
+#. translators: 1: order count, 2: status label
+#: includes/class-admin.php:503
+#, php-format
+msgid "%1$d order currently uses \"%2$s\". Reassign it before deleting this status."
+msgid_plural "%1$d orders currently use \"%2$s\". Reassign them before deleting this status."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: order count
+#: includes/class-admin.php:513 includes/class-settings.php:671
+#, php-format
+msgid "%d order in the Trash had this status. Delete it permanently, or restore and reassign it first."
+msgid_plural "%d orders in the Trash had this status. Delete them permanently, or restore and reassign them first."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-admin.php:520
+msgid "View affected orders"
+msgstr ""
+
+#: includes/class-admin.php:523
+msgid "Open the Trash"
+msgstr ""
+
+#: includes/class-admin.php:525 includes/class-admin.php:542 includes/class-admin.php:997 includes/class-pause.php:609
+msgid "Cancel"
+msgstr ""
+
+#. translators: %s: status slug
+#: includes/class-admin.php:532
+#, php-format
+msgid "This removes wc-%s from your order statuses. No orders use it. Other plugins or custom code may still refer to this slug."
+msgstr ""
+
+#: includes/class-admin.php:540
+msgid "I understand this status definition will be permanently removed."
+msgstr ""
+
+#: includes/class-admin.php:541
+msgid "Delete status permanently"
+msgstr ""
+
+#. translators: %s: email name, e.g. Customer
+#: includes/class-admin.php:580
+#, php-format
+msgid "%s (off)"
+msgstr ""
+
+#: includes/class-admin.php:615 includes/class-admin.php:617
+msgid "Search statuses"
+msgstr ""
+
+#: includes/class-admin.php:616
+msgid "Search by label or slug"
+msgstr ""
+
+#: includes/class-admin.php:619
+msgid "Reset"
+msgstr ""
+
+#: includes/class-admin.php:625
+msgid "No statuses match this search."
+msgstr ""
+
+#: includes/class-admin.php:632 includes/class-admin.php:1047
+msgid "Status"
+msgstr ""
+
+#: includes/class-admin.php:632
+msgid "How the status label looks in the orders list. Click it to edit."
+msgstr ""
+
+#: includes/class-admin.php:633 includes/class-admin.php:865 includes/class-admin.php:1048 includes/class-admin.php:1059
+msgid "Slug"
+msgstr ""
+
+#: includes/class-admin.php:633
+msgid "Internal ID saved on orders. Used by other plugins and integrations."
+msgstr ""
+
+#: includes/class-admin.php:634
+msgid "Shown after"
+msgstr ""
+
+#: includes/class-admin.php:634
+msgid "The status this one appears after in lists and dropdowns."
+msgstr ""
+
+#: includes/class-admin.php:635
+msgid "Behavior"
+msgstr ""
+
+#: includes/class-admin.php:635
+msgid "Payment, editing and report settings for this status."
+msgstr ""
+
+#: includes/class-admin.php:636 includes/class-admin.php:957
+msgid "Buttons"
+msgstr ""
+
+#: includes/class-admin.php:636
+msgid "One-click buttons offered for orders in this status."
+msgstr ""
+
+#: includes/class-admin.php:637 includes/class-admin.php:1174
+msgid "Emails"
+msgstr ""
+
+#: includes/class-admin.php:637
+msgid "Emails sent when an order gets this status. Click to edit the email."
+msgstr ""
+
+#: includes/class-admin.php:638 includes/class-admin.php:1052 includes/class-admin.php:1061
+msgid "Orders"
+msgstr ""
+
+#: includes/class-admin.php:638
+msgid "Number of orders with this status now. Click to see them."
+msgstr ""
+
+#: includes/class-admin.php:662 includes/class-admin.php:1049 includes/class-admin.php:1060
+msgid "Paid"
+msgstr ""
+
+#: includes/class-admin.php:665
+msgid "Awaiting payment"
+msgstr ""
+
+#: includes/class-admin.php:668
+msgid "Editable"
+msgstr ""
+
+#: includes/class-admin.php:671
+msgid "Not in reports"
+msgstr ""
+
+#: includes/class-admin.php:674
+msgid "Hidden in lists"
+msgstr ""
+
+#: includes/class-admin.php:684
+msgid "Customer"
+msgstr ""
+
+#. translators: %s: status label
+#: includes/class-admin.php:696
+#, php-format
+msgid "Edit status %s"
+msgstr ""
+
+#. translators: %s: status label
+#: includes/class-admin.php:698
+#, php-format
+msgid "Delete status %s"
+msgstr ""
+
+#: includes/class-admin.php:713
+msgid "Edit"
+msgstr ""
+
+#: includes/class-admin.php:714
+msgid "Delete"
+msgstr ""
+
+#: includes/class-admin.php:716 includes/class-admin.php:1058
+msgid "Show more details"
+msgstr ""
+
+#. translators: 1: order count, 2: status label
+#: includes/class-admin.php:726
+#, php-format
+msgid "%1$d order with status %2$s"
+msgid_plural "%1$d orders with status %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-admin.php:752
+msgid "Previous"
+msgstr ""
+
+#: includes/class-admin.php:753
+msgid "Next"
+msgstr ""
+
+#: includes/class-admin.php:776 includes/class-admin.php:835
+msgid "Back to statuses"
+msgstr ""
+
+#: includes/class-admin.php:811 includes/class-admin.php:898
+msgid "Preview"
+msgstr ""
+
+#. translators: %s: status label
+#: includes/class-admin.php:844
+#, php-format
+msgid "Edit status: %s"
+msgstr ""
+
+#: includes/class-admin.php:851
+msgid "Name and look"
+msgstr ""
+
+#: includes/class-admin.php:855
+msgid "Label"
+msgstr ""
+
+#: includes/class-admin.php:856
+msgid "The status name your team and customers see, e.g. \"Packed\"."
+msgstr ""
+
+#: includes/class-admin.php:866
+msgid "Internal ID saved on every order (wc-…). Leave empty to create it from the label. It cannot be changed later."
+msgstr ""
+
+#: includes/class-admin.php:871
+msgid "Locked: existing orders and integrations use it."
+msgstr ""
+
+#. translators: %d: maximum slug length
+#: includes/class-admin.php:878
+#, php-format
+msgid "Optional. Lowercase letters, numbers, hyphens and underscores, up to %d characters."
+msgstr ""
+
+#: includes/class-admin.php:882
+msgid "Badge color"
+msgstr ""
+
+#: includes/class-admin.php:883
+msgid "Background color of the status label in the orders list. The text color adjusts automatically for readability."
+msgstr ""
+
+#: includes/class-admin.php:888 includes/class-admin.php:891
+msgid "Icon"
+msgstr ""
+
+#: includes/class-admin.php:889
+msgid "Small symbol shown on the status label and on buttons that move orders to this status."
+msgstr ""
+
+#: includes/class-admin.php:892
+msgid "No icon"
+msgstr ""
+
+#: includes/class-admin.php:905
+msgid "Show after"
+msgstr ""
+
+#: includes/class-admin.php:906
+msgid "Where the status appears in status dropdowns and filters. It never moves orders by itself."
+msgstr ""
+
+#: includes/class-admin.php:923 includes/class-admin.php:925
+msgid "Order behavior"
+msgstr ""
+
+#: includes/class-admin.php:924
+msgid "While an order has this status"
+msgstr ""
+
+#: includes/class-admin.php:927
+msgid "Treat the order as paid"
+msgstr ""
+
+#: includes/class-admin.php:927
+msgid "Check only when the money has been received. Paid orders count as sales and cannot be paid again."
+msgstr ""
+
+#: includes/class-admin.php:928
+msgid "Customer can pay for the order"
+msgstr ""
+
+#: includes/class-admin.php:928
+msgid "Shows a \"Pay\" button to the customer in My Account. Ignored when the status is marked as paid."
+msgstr ""
+
+#: includes/class-admin.php:929
+msgid "Order items and totals stay editable"
+msgstr ""
+
+#: includes/class-admin.php:929
+msgid "Lets you change products, prices and totals while the order has this status."
+msgstr ""
+
+#: includes/class-admin.php:930
+msgid "Include in WooCommerce Analytics and reports"
+msgstr ""
+
+#: includes/class-admin.php:930
+msgid "Counts orders in this status in WooCommerce Analytics and sales reports."
+msgstr ""
+
+#: includes/class-admin.php:931
+msgid "Show in the orders list and its status filters"
+msgstr ""
+
+#: includes/class-admin.php:931
+msgid "Shows this status as a filter above the orders list and keeps its orders visible under \"All\"."
+msgstr ""
+
+#: includes/class-admin.php:945
+msgid "If Status Desk is turned off"
+msgstr ""
+
+#: includes/class-admin.php:946
+msgid "While Status Desk is off, WooCommerce can’t show this status, so its orders move to this standard status. They move back when you turn Status Desk on again. Customers are not emailed."
+msgstr ""
+
+#. translators: %s: standard WooCommerce status.
+#: includes/class-admin.php:949
+#, php-format
+msgid "Automatic: %s"
+msgstr ""
+
+#: includes/class-admin.php:953
+msgid "Where orders with this status go while Status Desk is off. Automatic uses the standard status this one is shown after. A paid status moves only to Processing or Completed."
+msgstr ""
+
+#: includes/class-admin.php:958
+msgid "Next-status buttons"
+msgstr ""
+
+#: includes/class-admin.php:959
+msgid "One-click buttons to move an order on, e.g. Packed → Shipped. Shown in the Actions column of the orders list and in the order preview."
+msgstr ""
+
+#. translators: %d: maximum number of buttons
+#: includes/class-admin.php:963
+#, php-format
+msgid "Up to %d. Every status is also available under Bulk actions in the orders list."
+msgstr ""
+
+#: includes/class-admin.php:968
+msgid "Customer and team communication"
+msgstr ""
+
+#: includes/class-admin.php:968
+msgid "Customer communication"
+msgstr ""
+
+#: includes/class-admin.php:972
+msgid "Customer email"
+msgstr ""
+
+#: includes/class-admin.php:973
+msgid "Send the customer an email when their order gets this status. Subject and text are edited in WooCommerce → Settings → Emails."
+msgstr ""
+
+#: includes/class-admin.php:975
+msgid "Email the customer when an order moves to this status"
+msgstr ""
+
+#: includes/class-admin.php:978
+msgid "On"
+msgstr ""
+
+#: includes/class-admin.php:978
+msgid "Switched off in WooCommerce → Emails"
+msgstr ""
+
+#: includes/class-admin.php:978
+msgid "Edit customer email"
+msgstr ""
+
+#: includes/class-admin.php:981
+msgid "Sent once per order. To send it again, use the order actions on the order screen."
+msgstr ""
+
+#: includes/class-admin.php:996
+msgid "Save status"
+msgstr ""
+
+#: includes/class-admin.php:1032
+msgid "Switching from another custom-status plugin? While it is still active, its statuses are listed here. Import them, check the result, then deactivate the other plugin — existing orders keep their status."
+msgstr ""
+
+#: includes/class-admin.php:1033
+msgid "Works with any plugin or custom code that registers WooCommerce order statuses."
+msgstr ""
+
+#: includes/class-admin.php:1037
+msgid "No order statuses from other plugins were found. If you are not switching plugins, you do not need this tab."
+msgstr ""
+
+#: includes/class-admin.php:1038
+msgid "Go to statuses"
+msgstr ""
+
+#: includes/class-admin.php:1042
+msgid "Only import statuses of a plugin you are replacing. Statuses that belong to plugins you keep (for example pre-orders, shipping or returns plugins) should stay with those plugins — uncheck them."
+msgstr ""
+
+#: includes/class-admin.php:1050
+msgid "Whether the other plugin treats orders in this status as paid. This is kept."
+msgstr ""
+
+#: includes/class-admin.php:1053
+msgid "Orders that use this status now. They keep it after the import."
+msgstr ""
+
+#: includes/class-admin.php:1060
+msgid "Yes"
+msgstr ""
+
+#: includes/class-admin.php:1060
+msgid "No"
+msgstr ""
+
+#: includes/class-admin.php:1064
+msgid "Import selected statuses"
+msgstr ""
+
+#: includes/class-admin.php:1079
+msgid "Notifications"
+msgstr ""
+
+#: includes/class-admin.php:1080
+msgid "Which emails Status Desk sends, to whom, and how often."
+msgstr ""
+
+#: includes/class-admin.php:1094
+msgid "Emails to customers"
+msgstr ""
+
+#: includes/class-admin.php:1097
+msgid "No status emails the customer yet. Switch it on in a status."
+msgstr ""
+
+#. translators: %s: list of order status labels
+#: includes/class-admin.php:1099
+#, php-format
+msgid "Sent when an order moves to: %s."
+msgstr ""
+
+#: includes/class-admin.php:1101
+msgid "Send each status email only once per order"
+msgstr ""
+
+#: includes/class-admin.php:1102
+msgid "If an order comes back to a status it already had, the customer is not emailed again. You can still send it from the order screen (order actions)."
+msgstr ""
+
+#: includes/class-admin.php:1106
+msgid "WooCommerce emails"
+msgstr ""
+
+#: includes/class-admin.php:1106
+msgid "WooCommerce's own emails (New order, Processing order, Completed order…) are set in WooCommerce."
+msgstr ""
+
+#: includes/class-admin.php:1106
+msgid "WooCommerce → Settings → Emails"
+msgstr ""
+
+#: includes/class-admin.php:1129
+msgid "Plugin data"
+msgstr ""
+
+#: includes/class-admin.php:1136
+msgid "Status Desk data"
+msgstr ""
+
+#: includes/class-admin.php:1137
+msgid "Removes statuses and settings of Status Desk when you delete the plugin. Orders stay but show an unknown status."
+msgstr ""
+
+#: includes/class-admin.php:1139
+msgid "Delete all Status Desk data when the plugin is deleted"
+msgstr ""
+
+#: includes/class-admin.php:1140
+msgid "Off by default. Orders are never deleted."
+msgstr ""
+
+#: includes/class-admin.php:1142
+msgid "Save settings"
+msgstr ""
+
+#: includes/class-admin.php:1154
+msgid "Overview"
+msgstr ""
+
+#: includes/class-admin.php:1156
+msgid "Status Desk adds your own order statuses to WooCommerce — for example \"Packed\", \"Shipped\" or \"Ready for pickup\" — and helps your team move orders through them."
+msgstr ""
+
+#: includes/class-admin.php:1157
+msgid "It never changes existing orders on its own. Orders move only when someone changes the status, uses a button or a bulk action."
+msgstr ""
+
+#: includes/class-admin.php:1161
+msgid "Buttons and bulk actions"
+msgstr ""
+
+#: includes/class-admin.php:1163
+msgid "Next-status buttons appear in the Actions column of the orders list (turn it on in Screen Options if it is hidden) and in the order preview. Every custom status is also available under Bulk actions."
+msgstr ""
+
+#: includes/class-admin.php:1167
+msgid "Example workflow"
+msgstr ""
+
+#: includes/class-admin.php:1169
+msgid "Create \"Packed\" (show after Processing, paid, button: Shipped) and \"Shipped\" (show after Packed, paid, button: Completed, customer email on)."
+msgstr ""
+
+#: includes/class-admin.php:1170
+msgid "Your team can now move paid orders Packed → Shipped → Completed with one click per step, and move Processing orders to Packed in bulk from the orders list."
+msgstr ""
+
+#: includes/class-admin.php:1176
+msgid "Check \"Email the customer\" on a status. The email then appears in WooCommerce → Settings → Emails like any other WooCommerce email: switch it off there, change subject, heading, text or format."
+msgstr ""
+
+#: includes/class-admin.php:1177
+msgid "Each status email goes to a customer only once per order (Settings → Notifications). If an order comes back to a status, use \"Email the customer\" in the order actions on the order screen to send it again."
+msgstr ""
+
+#: includes/class-admin.php:1178
+msgid "Placeholders: {site_title}, {order_number}, {order_date}, {status}. To change the layout, copy templates/emails/status-desk-status.php from the plugin to yourtheme/woocommerce/emails/."
+msgstr ""
+
+#: includes/class-admin.php:1182
+msgid "Deleting a status"
+msgstr ""
+
+#: includes/class-admin.php:1184
+msgid "A status cannot be deleted while any order — including orders in the Trash — still uses it. Reassign those orders first. Statuses shown after the deleted one move up automatically."
+msgstr ""
+
+#: includes/class-admin.php:1249
+msgid "The selected status is not available. Choose another one."
+msgstr ""
+
+#. translators: %s: status label
+#: includes/class-admin.php:1270
+#, php-format
+msgid "Status \"%s\" updated."
+msgstr ""
+
+#. translators: %s: status label
+#: includes/class-admin.php:1270
+#, php-format
+msgid "Status \"%s\" created."
+msgstr ""
+
+#: includes/class-admin.php:1316
+msgid "Confirm the deletion before continuing."
+msgstr ""
+
+#. translators: 1: status label, 2: number of dependent statuses
+#: includes/class-admin.php:1332
+#, php-format
+msgid "Status \"%1$s\" deleted. %2$d status that was shown after it moved up."
+msgid_plural "Status \"%1$s\" deleted. %2$d statuses that were shown after it moved up."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: status label
+#: includes/class-admin.php:1340
+#, php-format
+msgid "Status \"%s\" deleted."
+msgstr ""
+
+#: includes/class-admin.php:1357
+msgid "Select at least one status to import."
+msgstr ""
+
+#. translators: 1: status slug, 2: reason it was skipped
+#: includes/class-admin.php:1367
+#, php-format
+msgid "%1$s (%2$s)"
+msgstr ""
+
+#. translators: 1: number imported, 2: list of skipped statuses
+#: includes/class-admin.php:1372
+#, php-format
+msgid "Imported %1$d status. Skipped: %2$s"
+msgid_plural "Imported %1$d statuses. Skipped: %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of imported statuses
+#: includes/class-admin.php:1382
+#, php-format
+msgid "Imported %d status. You can now deactivate the other plugin."
+msgid_plural "Imported %d statuses. You can now deactivate the other plugin."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-admin.php:1410
+msgid "Settings saved."
+msgstr ""
+
+#: includes/class-admin.php:1433
+msgid "Packed"
+msgstr ""
+
+#: includes/class-admin.php:1442
+msgid "Shipped"
+msgstr ""
+
+#: includes/class-admin.php:1474
+msgid "Example statuses Packed and Shipped created. Move Processing orders to Packed with a bulk action, then use the one-click buttons."
+msgstr ""
+
+#: includes/class-admin.php:1475
+msgid "The example statuses already exist."
+msgstr ""
+
+#: includes/class-admin.php:1527
+msgid "Another plugin or WooCommerce already owns this status slug. Use the Import tab to take it over."
+msgstr ""
+
+#. translators: %s: order status label
+#: includes/class-emails.php:251
+#, php-format
+msgid "Email the customer: %s"
+msgstr ""
+
+#: includes/class-emails.php:267
+msgid "Status Desk: \"Email the customer\" was not sent because the status was changed in the same save. Choose the action again if the customer should get the email of the new status a second time."
+msgstr ""
+
+#. translators: %s: order status label
+#: includes/class-emails.php:279
+#, php-format
+msgid "Status Desk: the \"%s\" email was sent to the customer from the order actions."
+msgstr ""
+
+#. translators: %s: order status label
+#: includes/class-emails.php:282
+#, php-format
+msgid "Status Desk: the \"%s\" email could not be sent to the customer (check the billing email and that the email is switched on)."
+msgstr ""
+
+#: includes/class-icons.php:62
+msgid "Check mark"
+msgstr ""
+
+#: includes/class-icons.php:63
+msgid "Check mark in circle"
+msgstr ""
+
+#: includes/class-icons.php:64
+msgid "Clock"
+msgstr ""
+
+#: includes/class-icons.php:65
+msgid "Calendar"
+msgstr ""
+
+#: includes/class-icons.php:66
+msgid "Cart"
+msgstr ""
+
+#: includes/class-icons.php:67
+msgid "Bag / package"
+msgstr ""
+
+#: includes/class-icons.php:68
+msgid "Box"
+msgstr ""
+
+#: includes/class-icons.php:69
+msgid "Clipboard"
+msgstr ""
+
+#: includes/class-icons.php:70
+msgid "Tools"
+msgstr ""
+
+#: includes/class-icons.php:71
+msgid "Hammer"
+msgstr ""
+
+#: includes/class-icons.php:72
+msgid "Printer"
+msgstr ""
+
+#: includes/class-icons.php:73
+msgid "Delivery"
+msgstr ""
+
+#: includes/class-icons.php:74
+msgid "Location pin"
+msgstr ""
+
+#: includes/class-icons.php:75
+msgid "Shop / pickup"
+msgstr ""
+
+#: includes/class-icons.php:76
+msgid "Email"
+msgstr ""
+
+#: includes/class-icons.php:77
+msgid "Phone"
+msgstr ""
+
+#: includes/class-icons.php:78
+msgid "Money"
+msgstr ""
+
+#: includes/class-icons.php:79
+msgid "Bank"
+msgstr ""
+
+#: includes/class-icons.php:80
+msgid "Lock"
+msgstr ""
+
+#: includes/class-icons.php:81
+msgid "Warning"
+msgstr ""
+
+#: includes/class-icons.php:82
+msgid "Flag"
+msgstr ""
+
+#: includes/class-icons.php:83
+msgid "Star"
+msgstr ""
+
+#: includes/class-icons.php:84
+msgid "Heart"
+msgstr ""
+
+#: includes/class-icons.php:85
+msgid "Thumbs up"
+msgstr ""
+
+#: includes/class-icons.php:86
+msgid "Eye / review"
+msgstr ""
+
+#: includes/class-icons.php:87
+msgid "Refresh / in progress"
+msgstr ""
+
+#: includes/class-icons.php:88
+msgid "Return"
+msgstr ""
+
+#: includes/class-icons.php:89
+msgid "Cross"
+msgstr ""
+
+#: includes/class-icons.php:90
+msgid "Tag"
+msgstr ""
+
+#: includes/class-importer.php:77
+msgid "This slug cannot be stored unchanged, so it is not imported."
+msgstr ""
+
+#: includes/class-orders-list.php:126
+msgid "Status Desk: your next-status buttons are in the Actions column, which is hidden."
+msgstr ""
+
+#: includes/class-orders-list.php:128
+msgid "Don't show again"
+msgstr ""
+
+#: includes/class-orders-list.php:140 includes/class-orders-list.php:166
+msgid "You do not have permission to do this."
+msgstr ""
+
+#. translators: %s: order status label
+#: includes/class-orders-list.php:343 includes/class-orders-list.php:400
+#, php-format
+msgid "Change status to %s"
+msgstr ""
+
+#: includes/class-orders-list.php:464
+msgid "Change status:"
+msgstr ""
+
+#: includes/class-pause.php:56
+msgid "On hold"
+msgstr ""
+
+#: includes/class-pause.php:57
+msgid "Processing"
+msgstr ""
+
+#: includes/class-pause.php:58
+msgid "Completed"
+msgstr ""
+
+#: includes/class-pause.php:59
+msgid "Cancelled"
+msgstr ""
+
+#: includes/class-pause.php:60
+msgid "Refunded"
+msgstr ""
+
+#. translators: 1: Status Desk status, 2: standard WooCommerce status.
+#: includes/class-pause.php:407
+#, php-format
+msgid "Status Desk was turned off, so the order status changed from %1$s to %2$s. It changes back when Status Desk is turned on again."
+msgstr ""
+
+#. translators: 1: standard WooCommerce status, 2: Status Desk status.
+#: includes/class-pause.php:490
+#, php-format
+msgid "Status Desk was turned on again, so the order status changed back from %1$s to %2$s."
+msgstr ""
+
+#. translators: %d: number of orders.
+#: includes/class-pause.php:572
+#, php-format
+msgid "Status Desk is on again: %d order moved back to its Status Desk status."
+msgid_plural "Status Desk is on again: %d orders moved back to their Status Desk statuses."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: Status Desk status, 2: number of orders, 3: standard WooCommerce status.
+#: includes/class-pause.php:595
+#, php-format
+msgid "%1$s (%2$d) → %3$s"
+msgstr ""
+
+#: includes/class-pause.php:603
+msgid "Turn off Status Desk?"
+msgstr ""
+
+#. translators: %d: number of orders.
+#: includes/class-pause.php:605
+#, php-format
+msgid "%d order has a Status Desk status. While Status Desk is off, WooCommerce can’t show these statuses, so the order moves to a standard status:"
+msgid_plural "%d orders have Status Desk statuses. While Status Desk is off, WooCommerce can’t show these statuses, so the orders move to standard statuses:"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-pause.php:607
+msgid "Customers are not emailed, and a note is added to each order. Apps connected to your store, for example for shipping or accounting, see the standard status while Status Desk is off. When you turn Status Desk on again, the orders move back."
+msgstr ""
+
+#: includes/class-pause.php:608
+msgid "Move orders and turn off"
+msgstr ""
+
+#: includes/class-plugin.php:62
+msgid "WooCommerce is required. Install and activate WooCommerce to use your order statuses; this message disappears once it is active."
+msgstr ""
+
+#: includes/class-pro-notes.php:188
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: includes/class-pro-notes.php:212
+msgid "And many more great features."
+msgstr ""
+
+#: includes/class-pro-notes.php:213
+msgid "See the full list on our site"
+msgstr ""
+
+#: includes/class-pro-notes.php:223
+msgid "Hide Pro notes"
+msgstr ""
+
+#: includes/class-pro-notes.php:249
+msgid "Status Desk emails your customers. Status Desk Pro also adds:"
+msgstr ""
+
+#: includes/class-pro-notes.php:251 includes/class-pro-notes.php:415 includes/class-pro-notes.php:470
+msgid "Team emails for each status"
+msgstr ""
+
+#: includes/class-pro-notes.php:251 includes/class-pro-notes.php:416
+msgid "the items, the address and your note, right away or once a day."
+msgstr ""
+
+#: includes/class-pro-notes.php:252 includes/class-pro-notes.php:441 includes/class-pro-notes.php:474
+msgid "Status messages in My Account"
+msgstr ""
+
+#: includes/class-pro-notes.php:252 includes/class-pro-notes.php:442
+msgid "fewer \"Where is my order?\" emails."
+msgstr ""
+
+#: includes/class-pro-notes.php:254 includes/class-pro-notes.php:373
+msgid "See what Pro adds"
+msgstr ""
+
+#: includes/class-pro-notes.php:257
+msgid "Example of the daily team email from Status Desk Pro"
+msgstr ""
+
+#: includes/class-pro-notes.php:257
+msgid "The daily team email in Pro"
+msgstr ""
+
+#: includes/class-pro-notes.php:288
+msgid "New orders get the status their payment method gives them."
+msgstr ""
+
+#: includes/class-pro-notes.php:288
+msgid "can start them in a status like this one instead: a starting status for each payment method."
+msgstr ""
+
+#: includes/class-pro-notes.php:289 includes/class-pro-notes.php:292
+msgid "See Status Desk Pro"
+msgstr ""
+
+#: includes/class-pro-notes.php:291
+msgid "Status Desk moves an order on with one click."
+msgstr ""
+
+#: includes/class-pro-notes.php:291
+msgid "also moves orders on by themselves after a set time, and flags late orders."
+msgstr ""
+
+#. translators: %d: number of days
+#: includes/class-pro-notes.php:310
+#, php-format
+msgid "%d day with Status Desk"
+msgid_plural "%d days with Status Desk"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of weeks
+#: includes/class-pro-notes.php:315
+#, php-format
+msgid "%d week with Status Desk"
+msgid_plural "%d weeks with Status Desk"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of months
+#: includes/class-pro-notes.php:320
+#, php-format
+msgid "%d month with Status Desk"
+msgid_plural "%d months with Status Desk"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of years
+#: includes/class-pro-notes.php:324
+#, php-format
+msgid "%d year with Status Desk"
+msgid_plural "%d years with Status Desk"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of orders
+#: includes/class-pro-notes.php:355
+#, php-format
+msgid "%d order is in your own statuses right now."
+msgid_plural "%d orders are in your own statuses right now."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of next-status buttons
+#: includes/class-pro-notes.php:358
+#, php-format
+msgid "Your team moves orders on with %d next-status button."
+msgid_plural "Your team moves orders on with %d next-status buttons."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-pro-notes.php:362
+msgid "Status Desk Pro also does this, for statuses like yours:"
+msgstr ""
+
+#. translators: %s: status label
+#: includes/class-pro-notes.php:367
+#, php-format
+msgid "For “%s”"
+msgstr ""
+
+#: includes/class-pro-notes.php:376 includes/class-pro-notes.php:471
+msgid "Status history box on the order screen in Status Desk Pro"
+msgstr ""
+
+#: includes/class-pro-notes.php:409 includes/class-pro-notes.php:469
+msgid "Orders move on by themselves"
+msgstr ""
+
+#: includes/class-pro-notes.php:410
+msgid "after a set time, for all orders or for one payment method."
+msgstr ""
+
+#: includes/class-pro-notes.php:421 includes/class-pro-notes.php:471
+msgid "Status history on every order"
+msgstr ""
+
+#: includes/class-pro-notes.php:422
+msgid "who moved an order, and when."
+msgstr ""
+
+#: includes/class-pro-notes.php:427 includes/class-pro-notes.php:472
+msgid "Late orders get flagged"
+msgstr ""
+
+#: includes/class-pro-notes.php:428
+msgid "set a time limit for each status."
+msgstr ""
+
+#: includes/class-pro-notes.php:434 includes/class-pro-notes.php:473
+msgid "Bank transfers in their own status"
+msgstr ""
+
+#: includes/class-pro-notes.php:435
+msgid "a starting status for each payment method."
+msgstr ""
+
+#: includes/class-pro-notes.php:469
+msgid "After a set time, for all orders or for one payment method. For example, Shipped orders become Completed after 14 days."
+msgstr ""
+
+#: includes/class-pro-notes.php:469
+msgid "Automation in Status Desk Pro: the rule \"Shipped → Completed after 14 days\" switched on, and a ready-made rule to add"
+msgstr ""
+
+#: includes/class-pro-notes.php:470
+msgid "The items, the address and your note, right away or once a day."
+msgstr ""
+
+#: includes/class-pro-notes.php:470
+msgid "A team email from Status Desk Pro: the order moved to Packed, with the status note and the items"
+msgstr ""
+
+#: includes/class-pro-notes.php:471
+msgid "Who moved an order, and when."
+msgstr ""
+
+#: includes/class-pro-notes.php:472
+msgid "Set a time limit for each status."
+msgstr ""
+
+#: includes/class-pro-notes.php:472
+msgid "The orders list with Status Desk Pro: a Packed order marked late by 14 hours, and the view \"Waiting too long\""
+msgstr ""
+
+#: includes/class-pro-notes.php:473
+msgid "A starting status for each payment method."
+msgstr ""
+
+#: includes/class-pro-notes.php:473
+msgid "Payments in Status Desk Pro: new orders paid by bank transfer start in Awaiting transfer"
+msgstr ""
+
+#: includes/class-pro-notes.php:474
+msgid "Fewer \"Where is my order?\" emails."
+msgstr ""
+
+#: includes/class-pro-notes.php:474
+msgid "An order in My Account with Status Desk Pro: the message of the status Awaiting transfer, with the payment reference"
+msgstr ""
+
+#: includes/class-pro-notes.php:479
+msgid "For shops where more than one person handles orders"
+msgstr ""
+
+#: includes/class-pro-notes.php:480
+msgid "Status Desk is complete on its own and stays free. Status Desk Pro is a separate add-on that runs next to it and also does this:"
+msgstr ""
+
+#: includes/class-pro-notes.php:482
+msgid "See plans and price"
+msgstr ""
+
+#: includes/class-pro-notes.php:484
+msgid "Show Pro notes again"
+msgstr ""
+
+#. translators: 1: slug, 2: status label
+#: includes/class-settings.php:505
+#, php-format
+msgid "The slug \"%1$s\" is already used by the status \"%2$s\". Choose another slug."
+msgstr ""
+
+#: includes/class-settings.php:512 includes/class-settings.php:563
+msgid "This position would create a circular status order. Choose a status that is not shown after this one."
+msgstr ""
+
+#: includes/class-settings.php:595
+msgid "Enter a label for the status."
+msgstr ""
+
+#: includes/class-settings.php:599
+msgid "Enter a slug for the status."
+msgstr ""
+
+#: includes/class-settings.php:601
+msgid "This slug belongs to a built-in WooCommerce status. Choose another slug."
+msgstr ""
+
+#: includes/class-settings.php:605
+msgid "A status cannot be shown after itself."
+msgstr ""
+
+#. translators: %d: order count
+#: includes/class-settings.php:664
+#, php-format
+msgid "%d order currently uses this status. Reassign it before deleting the status."
+msgid_plural "%d orders currently use this status. Reassign them before deleting the status."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: order status label
+#: includes/class-status-email.php:78
+#, php-format
+msgid "Order status: %s (customer)"
+msgstr ""
+
+#. translators: %s: order status label
+#: includes/class-status-email.php:80
+#, php-format
+msgid "Sent to the customer when their order moves to \"%s\". Added by Status Desk."
+msgstr ""
+
+#: includes/class-status-email.php:93
+msgid "Your {site_title} order #{order_number} is now {status}"
+msgstr ""
+
+#: includes/class-status-email.php:102
+msgid "Your order is now {status}"
+msgstr ""
+
+#: includes/class-status-email.php:111
+msgid "Thanks for shopping with us."
+msgstr ""
+
+#. translators: 1: order status label, 2: date and time
+#: includes/class-status-email.php:167
+#, php-format
+msgid "Status Desk: the \"%1$s\" email was not sent to the customer again (already sent on %2$s). Use \"Email the customer\" in the order actions to send it anyway."
+msgstr ""
+
+#. translators: %s: customer first name
+#: templates/emails/plain/status-desk-status.php:25 templates/emails/status-desk-status.php:23
+#, php-format
+msgid "Hi %s,"
+msgstr ""
+
+#. translators: %s: customer first name
+#: templates/emails/plain/status-desk-status.php:25 templates/emails/status-desk-status.php:23
+msgid "Hi there,"
+msgstr ""
+
+#. translators: 1: order number, 2: status label
+#: templates/emails/plain/status-desk-status.php:27 templates/emails/status-desk-status.php:25
+#, php-format
+msgid "The status of your order #%1$s is now \"%2$s\"."
+msgstr ""

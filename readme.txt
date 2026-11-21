@@ -4,7 +4,7 @@ Tags: custom order status, order status, woocommerce order status, custom status
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.7.4
+Stable tag: 1.7.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -148,6 +148,9 @@ Please email office@wedoingood.com and do not post it in the support forum. We c
 
 == Upgrade Notice ==
 
+= 1.7.5 =
+German translation (de_DE, de_DE_formal, de_AT, de_CH), including the customer status email.
+
 = 1.7.4 =
 Security hardening. Recommended update.
 
@@ -176,6 +179,9 @@ Plugin homepage and author links. No functional changes.
 First release on WordPress.org.
 
 == Changelog ==
+
+= 1.7.5 =
+* German translation in four variants (Germany informal and formal, Austria, Switzerland): screens, notices and the customer status email. A language pack from translate.wordpress.org, when there is one, is used first.
 
 = 1.7.4 =
 * Security hardening.

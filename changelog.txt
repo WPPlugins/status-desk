@@ -1,5 +1,8 @@
 *** Status Desk Changelog ***
 
+2026-11-20 - version 1.7.5
+* Add - German translation in four variants (de_DE, de_DE_formal, de_AT, de_CH), including the customer status email. A language pack from translate.wordpress.org is used first when there is one.
+
 2026-11-20 - version 1.7.4
 * Tweak - Security hardening.
 * Tweak - Status labels and help tips are always shown as plain text.

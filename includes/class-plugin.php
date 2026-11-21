@@ -19,6 +19,8 @@ class Plugin {
 	 * @return void
 	 */
 	public static function boot() {
+		add_filter( 'lang_dir_for_domain', array( __CLASS__, 'own_translations' ), 5, 3 );
+
 		if ( ! class_exists( 'WooCommerce' ) ) {
 			add_action( 'admin_notices', array( __CLASS__, 'missing_woocommerce_notice' ) );
 			return;
@@ -86,5 +88,42 @@ class Plugin {
 			$links[] = '<a href="' . esc_url( Admin::SUPPORT_URL ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Support forum', 'status-desk' ) . '</a>';
 		}
 		return $links;
+	}
+
+	/**
+	 * The plugin's own languages folder for the `status-desk` text domain, used
+	 * only while WordPress has no file of its own for the locale. A language
+	 * pack in WP_LANG_DIR always wins.
+	 *
+	 * @param string|false $path   Folder WordPress found for the domain and locale, false for none.
+	 * @param string       $domain Text domain.
+	 * @param string       $locale Locale.
+	 * @return string|false
+	 */
+	public static function own_translations( $path, $domain, $locale ) {
+		if ( 'status-desk' !== $domain || ! is_string( $locale ) || 1 !== preg_match( '/^[a-z]{2,3}(_[A-Z]{2})?(_[a-z0-9]+)?$/', $locale ) ) {
+			return $path;
+		}
+
+		if ( is_string( $path ) && '' !== $path && self::has_translation( $path, $locale ) ) {
+			return $path;
+		}
+
+		$own = STATUS_DESK_PATH . 'languages/';
+
+		return self::has_translation( $own, $locale ) ? $own : $path;
+	}
+
+	/**
+	 * Whether a folder holds the plugin's translation for a locale (.mo or .l10n.php).
+	 *
+	 * @param string $dir    Folder.
+	 * @param string $locale Locale.
+	 * @return bool
+	 */
+	private static function has_translation( $dir, $locale ) {
+		$dir = trailingslashit( $dir );
+
+		return is_readable( $dir . 'status-desk-' . $locale . '.mo' ) || is_readable( $dir . 'status-desk-' . $locale . '.l10n.php' );
 	}
 }

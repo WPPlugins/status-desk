@@ -3,7 +3,7 @@
  * Plugin Name:          Status Desk – Custom Order Status for WooCommerce
  * Plugin URI:           https://wedoingood.com/plugins/status-desk/
  * Description:          Create custom WooCommerce order statuses with colors, icons, one-click next-status buttons, bulk actions and customer emails. Import statuses from other plugins. Statuses that are still used by orders can never be deleted by accident.
- * Version:              1.7.4
+ * Version:              1.7.5
  * Requires at least:    6.6
  * Requires PHP:         7.4
  * Requires Plugins:     woocommerce
@@ -14,13 +14,14 @@
  * License:              GPLv2 or later
  * License URI:          https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:          status-desk
+ * Domain Path:          /languages
  *
  * @package StatusDesk
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'STATUS_DESK_VERSION', '1.7.4' );
+define( 'STATUS_DESK_VERSION', '1.7.5' );
 
 /*
  * Extension API version checked by add-ons.
