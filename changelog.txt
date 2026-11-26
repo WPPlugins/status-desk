@@ -1,5 +1,12 @@
 *** Status Desk Changelog ***
 
+2026-11-26 - version 1.7.7
+* Tweak - German (de_DE, de_DE_formal) and Ukrainian come from translate.wordpress.org as language packs; the de_DE files are no longer in the ZIP (de_AT and de_CH stay for now).
+* Tweak - German: the words of the WordPress glossary (Button, individuell, Titelform, Page-Builder) and German typography (non-breaking spaces); plugin names stay English.
+
+2026-11-25 - version 1.7.6
+* Tweak - Readme: donate link to the plugin page; the short description and a tag say "order statuses" too.
+
 2026-11-20 - version 1.7.5
 * Add - German translation in four variants (de_DE, de_DE_formal, de_AT, de_CH), including the customer status email. A language pack from translate.wordpress.org is used first when there is one.
 

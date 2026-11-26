@@ -9,10 +9,10 @@ msgstr ""
 "X-Domain: status-desk\n"
 
 msgid "Status Desk – Custom Order Status for WooCommerce"
-msgstr "Status Desk – Eigene Bestellstatus für WooCommerce"
+msgstr "Status Desk – Custom Order Status for WooCommerce"
 
 msgid "Create custom WooCommerce order statuses with colors, icons, one-click next-status buttons, bulk actions and customer emails. Import statuses from other plugins. Statuses that are still used by orders can never be deleted by accident."
-msgstr "Erstellen Sie eigene WooCommerce-Bestellstatus mit Farben, Symbolen, Ein-Klick-Schaltflächen für den nächsten Status, Mehrfachaktionen und Kunden-E-Mails. Importieren Sie Status aus anderen Plugins. Status, die noch von Bestellungen verwendet werden, können nie versehentlich gelöscht werden."
+msgstr "Erstellen Sie individuelle WooCommerce-Bestellstatus mit Farben, Symbolen, Ein-Klick-Buttons für den nächsten Status, Mehrfachaktionen und Kunden-E-Mails. Importieren Sie Status aus anderen Plugins. Status, die noch von Bestellungen verwendet werden, können nie versehentlich gelöscht werden."
 
 msgid "wedoingood"
 msgstr "wedoingood"
@@ -33,7 +33,7 @@ msgid "Status Desk"
 msgstr "Status Desk"
 
 msgid "You can choose up to %d buttons."
-msgstr "Sie können bis zu %d Schaltflächen auswählen."
+msgstr "Sie können bis zu %d Buttons auswählen."
 
 msgid "Choose statuses…"
 msgstr "Status auswählen …"
@@ -63,13 +63,13 @@ msgid "Managed status was not found."
 msgstr "Der verwaltete Status wurde nicht gefunden."
 
 msgid "Next-status buttons are shown in the Actions column of the orders list. That column is hidden for you right now (WooCommerce hides it by default). The buttons are also available in the order preview."
-msgstr "Die Schaltflächen für den nächsten Status stehen in der Spalte «Aktionen» der Bestellübersicht. Diese Spalte ist bei Ihnen gerade ausgeblendet (WooCommerce blendet sie standardmässig aus). Die Schaltflächen gibt es auch in der Bestellvorschau."
+msgstr "Die Buttons für den nächsten Status stehen in der Spalte «Aktionen» der Bestellübersicht. Diese Spalte ist bei Ihnen gerade ausgeblendet (WooCommerce blendet sie standardmässig aus). Die Buttons gibt es auch in der Bestellvorschau."
 
 msgid "Show the Actions column"
 msgstr "Spalte «Aktionen» anzeigen"
 
 msgid "No custom statuses yet"
-msgstr "Noch keine eigenen Status"
+msgstr "Noch keine individuellen Status"
 
 msgid "Add statuses that match how your shop handles orders, for example \"Packed\" and \"Shipped\"."
 msgstr "Legen Sie Status an, die zu Ihrem Ablauf passen, zum Beispiel «Verpackt» und «Versendet»."
@@ -78,10 +78,10 @@ msgid "Add your first status"
 msgstr "Ersten Status hinzufügen"
 
 msgid "Create example: Packed → Shipped"
-msgstr "Beispiel anlegen: Verpackt → Versendet"
+msgstr "Beispiel erstellen: Verpackt → Versendet"
 
 msgid "Switching from another custom-status plugin?"
-msgstr "Sie wechseln von einem anderen Plugin für eigene Status?"
+msgstr "Sie wechseln von einem anderen Plugin für individuelle Status?"
 
 msgid "Import its statuses"
 msgstr "Dessen Status importieren"
@@ -109,7 +109,7 @@ msgid "Cancel"
 msgstr "Abbrechen"
 
 msgid "This removes wc-%s from your order statuses. No orders use it. Other plugins or custom code may still refer to this slug."
-msgstr "Damit wird wc-%s aus Ihren Bestellstatus entfernt. Keine Bestellung verwendet ihn. Andere Plugins oder eigener Code können sich noch auf diesen Slug beziehen."
+msgstr "Damit wird wc-%s aus Ihren Bestellstatus entfernt. Keine Bestellung verwendet ihn. Andere Plugins oder individueller Code können sich noch auf diese Titelform beziehen."
 
 msgid "I understand this status definition will be permanently removed."
 msgstr "Mir ist bewusst, dass diese Status-Definition endgültig entfernt wird."
@@ -124,7 +124,7 @@ msgid "Search statuses"
 msgstr "Status durchsuchen"
 
 msgid "Search by label or slug"
-msgstr "Nach Bezeichnung oder Slug suchen"
+msgstr "Nach Bezeichnung oder Titelform suchen"
 
 msgid "Reset"
 msgstr "Zurücksetzen"
@@ -139,7 +139,7 @@ msgid "How the status label looks in the orders list. Click it to edit."
 msgstr "So sieht die Status-Bezeichnung in der Bestellübersicht aus. Zum Bearbeiten anklicken."
 
 msgid "Slug"
-msgstr "Slug"
+msgstr "Titelform"
 
 msgid "Internal ID saved on orders. Used by other plugins and integrations."
 msgstr "Interne Kennung, die an Bestellungen gespeichert wird. Wird von anderen Plugins und Integrationen verwendet."
@@ -157,10 +157,10 @@ msgid "Payment, editing and report settings for this status."
 msgstr "Einstellungen für Zahlung, Bearbeitung und Berichte bei diesem Status."
 
 msgid "Buttons"
-msgstr "Schaltflächen"
+msgstr "Buttons"
 
 msgid "One-click buttons offered for orders in this status."
-msgstr "Ein-Klick-Schaltflächen für Bestellungen in diesem Status."
+msgstr "Ein-Klick-Buttons für Bestellungen in diesem Status."
 
 msgid "Emails"
 msgstr "E-Mails"
@@ -234,7 +234,7 @@ msgid "Label"
 msgstr "Bezeichnung"
 
 msgid "The status name your team and customers see, e.g. \"Packed\"."
-msgstr "Der Name des Status, den Ihr Team und Ihre Kunden sehen, z. B. «Verpackt»."
+msgstr "Der Name des Status, den Ihr Team und Ihre Kunden sehen, z. B. «Verpackt»."
 
 msgid "Internal ID saved on every order (wc-…). Leave empty to create it from the label. It cannot be changed later."
 msgstr "Interne Kennung, die an jeder Bestellung gespeichert wird (wc-…). Leer lassen, um sie aus der Bezeichnung zu erzeugen. Sie kann später nicht geändert werden."
@@ -255,7 +255,7 @@ msgid "Icon"
 msgstr "Symbol"
 
 msgid "Small symbol shown on the status label and on buttons that move orders to this status."
-msgstr "Kleines Symbol auf der Status-Bezeichnung und auf Schaltflächen, die Bestellungen in diesen Status verschieben."
+msgstr "Kleines Symbol auf der Status-Bezeichnung und auf Buttons, die Bestellungen in diesen Status verschieben."
 
 msgid "No icon"
 msgstr "Kein Symbol"
@@ -282,7 +282,7 @@ msgid "Customer can pay for the order"
 msgstr "Kunde kann die Bestellung bezahlen"
 
 msgid "Shows a \"Pay\" button to the customer in My Account. Ignored when the status is marked as paid."
-msgstr "Zeigt dem Kunden unter «Mein Konto» eine Schaltfläche «Bezahlen». Wird ignoriert, wenn der Status als bezahlt markiert ist."
+msgstr "Zeigt dem Kunden unter «Mein Konto» einen Button «Bezahlen». Wird ignoriert, wenn der Status als bezahlt markiert ist."
 
 msgid "Order items and totals stay editable"
 msgstr "Artikel und Summen der Bestellung bleiben bearbeitbar"
@@ -315,10 +315,10 @@ msgid "Where orders with this status go while Status Desk is off. Automatic uses
 msgstr "Welchen Status Bestellungen mit diesem Status erhalten, solange Status Desk deaktiviert ist. «Automatisch» verwendet den Standard-Status, nach dem dieser angezeigt wird. Ein bezahlter Status wechselt nur zu «In Bearbeitung» oder «Abgeschlossen»."
 
 msgid "Next-status buttons"
-msgstr "Schaltflächen für den nächsten Status"
+msgstr "Buttons für den nächsten Status"
 
 msgid "One-click buttons to move an order on, e.g. Packed → Shipped. Shown in the Actions column of the orders list and in the order preview."
-msgstr "Ein-Klick-Schaltflächen, um eine Bestellung weiterzuschieben, z. B. Verpackt → Versendet. Angezeigt in der Spalte «Aktionen» der Bestellübersicht und in der Bestellvorschau."
+msgstr "Ein-Klick-Buttons, um eine Bestellung weiterzuschieben, z. B. Verpackt → Versendet. Angezeigt in der Spalte «Aktionen» der Bestellübersicht und in der Bestellvorschau."
 
 msgid "Up to %d. Every status is also available under Bulk actions in the orders list."
 msgstr "Bis zu %d. Jeder Status steht ausserdem unter «Mehrfachaktionen» in der Bestellübersicht zur Verfügung."
@@ -354,10 +354,10 @@ msgid "Save status"
 msgstr "Status speichern"
 
 msgid "Switching from another custom-status plugin? While it is still active, its statuses are listed here. Import them, check the result, then deactivate the other plugin — existing orders keep their status."
-msgstr "Sie wechseln von einem anderen Plugin für eigene Status? Solange es noch aktiv ist, werden seine Status hier aufgeführt. Importieren Sie sie, prüfen Sie das Ergebnis und deaktivieren Sie dann das andere Plugin – bestehende Bestellungen behalten ihren Status."
+msgstr "Sie wechseln von einem anderen Plugin für individuelle Status? Solange es noch aktiv ist, werden seine Status hier aufgeführt. Importieren Sie sie, prüfen Sie das Ergebnis und deaktivieren Sie dann das andere Plugin – bestehende Bestellungen behalten ihren Status."
 
 msgid "Works with any plugin or custom code that registers WooCommerce order statuses."
-msgstr "Funktioniert mit jedem Plugin oder eigenem Code, der WooCommerce-Bestellstatus registriert."
+msgstr "Funktioniert mit jedem Plugin oder individuellem Code, der WooCommerce-Bestellstatus registriert."
 
 msgid "No order statuses from other plugins were found. If you are not switching plugins, you do not need this tab."
 msgstr "Es wurden keine Bestellstatus aus anderen Plugins gefunden. Wenn Sie kein Plugin ersetzen, brauchen Sie diesen Tab nicht."
@@ -366,7 +366,7 @@ msgid "Go to statuses"
 msgstr "Zu den Status"
 
 msgid "Only import statuses of a plugin you are replacing. Statuses that belong to plugins you keep (for example pre-orders, shipping or returns plugins) should stay with those plugins — uncheck them."
-msgstr "Importieren Sie nur Status eines Plugins, das Sie ersetzen. Status von Plugins, die Sie behalten (zum Beispiel für Vorbestellungen, Versand oder Retouren), sollten bei diesen Plugins bleiben – entfernen Sie dort das Häkchen."
+msgstr "Importieren Sie nur Status eines Plugins, das Sie ersetzen. Status von Plugins, die Sie behalten (zum Beispiel für Vorbestellungen, Versand oder Retouren), sollten bei diesen Plugins bleiben – entfernen Sie dort das Häkchen."
 
 msgid "Whether the other plugin treats orders in this status as paid. This is kept."
 msgstr "Ob das andere Plugin Bestellungen in diesem Status als bezahlt behandelt. Das wird übernommen."
@@ -435,22 +435,22 @@ msgid "Overview"
 msgstr "Überblick"
 
 msgid "Status Desk adds your own order statuses to WooCommerce — for example \"Packed\", \"Shipped\" or \"Ready for pickup\" — and helps your team move orders through them."
-msgstr "Status Desk fügt WooCommerce Ihre eigenen Bestellstatus hinzu – zum Beispiel «Verpackt», «Versendet» oder «Bereit zur Abholung» – und hilft Ihrem Team, Bestellungen durch diese Status zu führen."
+msgstr "Status Desk fügt WooCommerce Ihre eigenen Bestellstatus hinzu – zum Beispiel «Verpackt», «Versendet» oder «Bereit zur Abholung» – und hilft Ihrem Team, Bestellungen durch diese Status zu führen."
 
 msgid "It never changes existing orders on its own. Orders move only when someone changes the status, uses a button or a bulk action."
-msgstr "Es ändert nie von sich aus bestehende Bestellungen. Bestellungen wechseln den Status nur, wenn jemand den Status ändert, eine Schaltfläche oder eine Mehrfachaktion verwendet."
+msgstr "Es ändert nie von sich aus bestehende Bestellungen. Bestellungen wechseln den Status nur, wenn jemand den Status ändert, einen Button oder eine Mehrfachaktion verwendet."
 
 msgid "Buttons and bulk actions"
-msgstr "Schaltflächen und Mehrfachaktionen"
+msgstr "Buttons und Mehrfachaktionen"
 
 msgid "Next-status buttons appear in the Actions column of the orders list (turn it on in Screen Options if it is hidden) and in the order preview. Every custom status is also available under Bulk actions."
-msgstr "Die Schaltflächen für den nächsten Status erscheinen in der Spalte «Aktionen» der Bestellübersicht (unter «Ansicht anpassen» einschalten, falls sie ausgeblendet ist) und in der Bestellvorschau. Jeder eigene Status steht ausserdem unter «Mehrfachaktionen» zur Verfügung."
+msgstr "Die Buttons für den nächsten Status erscheinen in der Spalte «Aktionen» der Bestellübersicht (unter «Ansicht anpassen» einschalten, falls sie ausgeblendet ist) und in der Bestellvorschau. Jeder individuelle Status steht ausserdem unter «Mehrfachaktionen» zur Verfügung."
 
 msgid "Example workflow"
 msgstr "Beispielablauf"
 
 msgid "Create \"Packed\" (show after Processing, paid, button: Shipped) and \"Shipped\" (show after Packed, paid, button: Completed, customer email on)."
-msgstr "Legen Sie «Verpackt» an (angezeigt nach «In Bearbeitung», bezahlt, Schaltfläche: Versendet) und «Versendet» (angezeigt nach «Verpackt», bezahlt, Schaltfläche: Abgeschlossen, Kunden-E-Mail ein)."
+msgstr "Legen Sie «Verpackt» an (angezeigt nach «In Bearbeitung», bezahlt, Button: Versendet) und «Versendet» (angezeigt nach «Verpackt», bezahlt, Button: Abgeschlossen, Kunden-E-Mail ein)."
 
 msgid "Your team can now move paid orders Packed → Shipped → Completed with one click per step, and move Processing orders to Packed in bulk from the orders list."
 msgstr "Ihr Team kann bezahlte Bestellungen jetzt mit einem Klick pro Schritt von Verpackt → Versendet → Abgeschlossen schieben und Bestellungen «In Bearbeitung» per Mehrfachaktion in der Bestellübersicht auf Verpackt setzen."
@@ -468,7 +468,7 @@ msgid "Deleting a status"
 msgstr "Einen Status löschen"
 
 msgid "A status cannot be deleted while any order — including orders in the Trash — still uses it. Reassign those orders first. Statuses shown after the deleted one move up automatically."
-msgstr "Ein Status kann nicht gelöscht werden, solange eine Bestellung – auch im Papierkorb – ihn noch verwendet. Weisen Sie diesen Bestellungen zuerst einen anderen Status zu. Status, die nach dem gelöschten angezeigt wurden, rücken automatisch nach oben."
+msgstr "Ein Status kann nicht gelöscht werden, solange eine Bestellung – auch im Papierkorb – ihn noch verwendet. Weisen Sie diesen Bestellungen zuerst einen anderen Status zu. Status, die nach dem gelöschten angezeigt wurden, rücken automatisch nach oben."
 
 msgid "The selected status is not available. Choose another one."
 msgstr "Der gewählte Status ist nicht verfügbar. Wählen Sie einen anderen."
@@ -516,13 +516,13 @@ msgid "Shipped"
 msgstr "Versendet"
 
 msgid "Example statuses Packed and Shipped created. Move Processing orders to Packed with a bulk action, then use the one-click buttons."
-msgstr "Die Beispiel-Status «Verpackt» und «Versendet» wurden erstellt. Setzen Sie Bestellungen «In Bearbeitung» per Mehrfachaktion auf «Verpackt» und verwenden Sie dann die Ein-Klick-Schaltflächen."
+msgstr "Die Beispiel-Status «Verpackt» und «Versendet» wurden erstellt. Setzen Sie Bestellungen «In Bearbeitung» per Mehrfachaktion auf «Verpackt» und verwenden Sie dann die Ein-Klick-Buttons."
 
 msgid "The example statuses already exist."
 msgstr "Die Beispiel-Status gibt es bereits."
 
 msgid "Another plugin or WooCommerce already owns this status slug. Use the Import tab to take it over."
-msgstr "Ein anderes Plugin oder WooCommerce verwendet diesen Status-Slug bereits. Übernehmen Sie ihn über den Tab «Import»."
+msgstr "Ein anderes Plugin oder WooCommerce verwendet diese Status-Titelform bereits. Übernehmen Sie den Status über den Tab «Import»."
 
 msgid "Email the customer: %s"
 msgstr "Dem Kunden eine E-Mail senden: %s"
@@ -624,10 +624,10 @@ msgid "Tag"
 msgstr "Etikett"
 
 msgid "This slug cannot be stored unchanged, so it is not imported."
-msgstr "Dieser Slug kann nicht unverändert gespeichert werden und wird daher nicht importiert."
+msgstr "Diese Titelform kann nicht unverändert gespeichert werden und wird daher nicht importiert."
 
 msgid "Status Desk: your next-status buttons are in the Actions column, which is hidden."
-msgstr "Status Desk: Ihre Schaltflächen für den nächsten Status stehen in der Spalte «Aktionen», die ausgeblendet ist."
+msgstr "Status Desk: Ihre Buttons für den nächsten Status stehen in der Spalte «Aktionen», die ausgeblendet ist."
 
 msgid "Don't show again"
 msgstr "Nicht mehr anzeigen"
@@ -765,8 +765,8 @@ msgstr[1] "%d Bestellungen haben gerade einen Ihrer eigenen Status."
 
 msgid "Your team moves orders on with %d next-status button."
 msgid_plural "Your team moves orders on with %d next-status buttons."
-msgstr[0] "Ihr Team schiebt Bestellungen mit %d Schaltfläche für den nächsten Status weiter."
-msgstr[1] "Ihr Team schiebt Bestellungen mit %d Schaltflächen für den nächsten Status weiter."
+msgstr[0] "Ihr Team schiebt Bestellungen mit %d Button für den nächsten Status weiter."
+msgstr[1] "Ihr Team schiebt Bestellungen mit %d Buttons für den nächsten Status weiter."
 
 msgid "Status Desk Pro also does this, for statuses like yours:"
 msgstr "Status Desk Pro kann ausserdem Folgendes, für Status wie Ihre:"
@@ -847,7 +847,7 @@ msgid "Show Pro notes again"
 msgstr "Pro-Hinweise wieder anzeigen"
 
 msgid "The slug \"%1$s\" is already used by the status \"%2$s\". Choose another slug."
-msgstr "Der Slug «%1$s» wird bereits vom Status «%2$s» verwendet. Wählen Sie einen anderen Slug."
+msgstr "Die Titelform «%1$s» wird bereits vom Status «%2$s» verwendet. Wählen Sie eine andere Titelform."
 
 msgid "This position would create a circular status order. Choose a status that is not shown after this one."
 msgstr "Diese Position würde eine kreisförmige Status-Reihenfolge erzeugen. Wählen Sie einen Status, der nicht nach diesem angezeigt wird."
@@ -856,10 +856,10 @@ msgid "Enter a label for the status."
 msgstr "Geben Sie eine Bezeichnung für den Status ein."
 
 msgid "Enter a slug for the status."
-msgstr "Geben Sie einen Slug für den Status ein."
+msgstr "Geben Sie eine Titelform für den Status ein."
 
 msgid "This slug belongs to a built-in WooCommerce status. Choose another slug."
-msgstr "Dieser Slug gehört zu einem eingebauten WooCommerce-Status. Wählen Sie einen anderen Slug."
+msgstr "Diese Titelform gehört zu einem eingebauten WooCommerce-Status. Wählen Sie eine andere Titelform."
 
 msgid "A status cannot be shown after itself."
 msgstr "Ein Status kann nicht nach sich selbst angezeigt werden."

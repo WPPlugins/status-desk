@@ -1,14 +1,15 @@
 === Status Desk – Custom Order Status for WooCommerce ===
 Contributors: wedoingood
-Tags: custom order status, order status, woocommerce order status, custom status, order workflow
+Donate link: https://wedoingood.com/plugins/status-desk/?utm_source=wordpress.org&utm_medium=readme-donate&utm_campaign=status-desk-pro
+Tags: custom order status, order status, woocommerce order status, custom status, order statuses
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.7.5
+Stable tag: 1.7.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Add custom order status to WooCommerce: colors, icons, customer emails, one-click next-status buttons and bulk status changes. Safe deletion.
+Add custom order statuses to WooCommerce: colors, icons, customer emails, one-click next-status buttons and bulk status changes. Safe deletion.
 
 == Description ==
 
@@ -148,6 +149,12 @@ Please email office@wedoingood.com and do not post it in the support forum. We c
 
 == Upgrade Notice ==
 
+= 1.7.7 =
+German (Germany) and Ukrainian now come from translate.wordpress.org as language packs. No changes to statuses, orders or emails.
+
+= 1.7.6 =
+Readme only. No changes to statuses, orders or emails.
+
 = 1.7.5 =
 German translation (de_DE, de_DE_formal, de_AT, de_CH), including the customer status email.
 
@@ -179,6 +186,15 @@ Plugin homepage and author links. No functional changes.
 First release on WordPress.org.
 
 == Changelog ==
+
+= 1.7.7 =
+* Translations: German (Germany, informal and formal) and Ukrainian come from translate.wordpress.org as language packs, which WordPress installs on its own. The German files for Germany are no longer in the plugin; Austria and Switzerland keep theirs for now.
+* German: the words of the WordPress glossary (Button, individuell, Titelform, Page-Builder) and German typography (non-breaking spaces); plugin names stay English.
+* No changes to statuses, orders or emails.
+
+= 1.7.6 =
+* Readme: donate link to the plugin page; the short description and a tag say "order statuses" too.
+* No changes to statuses, orders or emails.
 
 = 1.7.5 =
 * German translation in four variants (Germany informal and formal, Austria, Switzerland): screens, notices and the customer status email. A language pack from translate.wordpress.org, when there is one, is used first.
