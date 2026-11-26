@@ -1,5 +1,8 @@
 *** Status Desk Changelog ***
 
+2026-11-26 - version 1.7.8
+* Tweak - Tested with WordPress 7.2 and WooCommerce 11.3.
+
 2026-11-26 - version 1.7.7
 * Tweak - German (de_DE, de_DE_formal) and Ukrainian come from translate.wordpress.org as language packs; the de_DE files are no longer in the ZIP (de_AT and de_CH stay for now).
 * Tweak - German: the words of the WordPress glossary (Button, individuell, Titelform, Page-Builder) and German typography (non-breaking spaces); plugin names stay English.

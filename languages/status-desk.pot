@@ -17,6 +17,11 @@ msgstr ""
 msgid "Status Desk – Custom Order Status for WooCommerce"
 msgstr ""
 
+#. Plugin URI of the plugin
+#: status-desk.php
+msgid "https://wedoingood.com/plugins/status-desk/"
+msgstr ""
+
 #. Description of the plugin
 #: status-desk.php
 msgid "Create custom WooCommerce order statuses with colors, icons, one-click next-status buttons, bulk actions and customer emails. Import statuses from other plugins. Statuses that are still used by orders can never be deleted by accident."
@@ -25,6 +30,11 @@ msgstr ""
 #. Author of the plugin
 #: status-desk.php
 msgid "wedoingood"
+msgstr ""
+
+#. Author URI of the plugin
+#: status-desk.php
+msgid "https://wedoingood.com/"
 msgstr ""
 
 #: includes/class-admin.php:83

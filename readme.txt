@@ -3,9 +3,9 @@ Contributors: wedoingood
 Donate link: https://wedoingood.com/plugins/status-desk/?utm_source=wordpress.org&utm_medium=readme-donate&utm_campaign=status-desk-pro
 Tags: custom order status, order status, woocommerce order status, custom status, order statuses
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.7.7
+Stable tag: 1.7.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -186,6 +186,9 @@ Plugin homepage and author links. No functional changes.
 First release on WordPress.org.
 
 == Changelog ==
+
+= 1.7.8 =
+* Tested with WordPress 7.2 and WooCommerce 11.3.
 
 = 1.7.7 =
 * Translations: German (Germany, informal and formal) and Ukrainian come from translate.wordpress.org as language packs, which WordPress installs on its own. The German files for Germany are no longer in the plugin; Austria and Switzerland keep theirs for now.

@@ -11,11 +11,17 @@ msgstr ""
 msgid "Status Desk – Custom Order Status for WooCommerce"
 msgstr "Status Desk – Custom Order Status for WooCommerce"
 
+msgid "https://wedoingood.com/plugins/status-desk/"
+msgstr "https://wedoingood.com/plugins/status-desk/"
+
 msgid "Create custom WooCommerce order statuses with colors, icons, one-click next-status buttons, bulk actions and customer emails. Import statuses from other plugins. Statuses that are still used by orders can never be deleted by accident."
 msgstr "Erstellen Sie individuelle WooCommerce-Bestellstatus mit Farben, Symbolen, Ein-Klick-Buttons für den nächsten Status, Mehrfachaktionen und Kunden-E-Mails. Importieren Sie Status aus anderen Plugins. Status, die noch von Bestellungen verwendet werden, können nie versehentlich gelöscht werden."
 
 msgid "wedoingood"
 msgstr "wedoingood"
+
+msgid "https://wedoingood.com/"
+msgstr "https://wedoingood.com/"
 
 msgid "Statuses"
 msgstr "Status"
