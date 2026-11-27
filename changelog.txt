@@ -1,5 +1,8 @@
 *** Status Desk Changelog ***
 
+2026-11-27 - version 1.7.9
+* Tweak - Code comments removed; no changes to how the plugin works.
+
 2026-11-26 - version 1.7.8
 * Tweak - Tested with WordPress 7.2 and WooCommerce 11.3.
 

@@ -1,30 +1,12 @@
 <?php
-/**
- * WooCommerce status registration.
- *
- * @package StatusDesk
- */
 
 namespace StatusDesk;
 
 defined( 'ABSPATH' ) || exit;
 
-/**
- * Registers managed statuses with WordPress and WooCommerce.
- */
 class Status_Registry {
-	/**
-	 * Built status lists for this request, see add_order_statuses().
-	 *
-	 * @var array
-	 */
 	private static $memo = array();
 
-	/**
-	 * Register hooks.
-	 *
-	 * @return void
-	 */
 	public function init() {
 		add_action( 'init', array( $this, 'register_statuses' ), 9 );
 		add_filter( 'wc_order_statuses', array( $this, 'add_order_statuses' ), 20 );
@@ -33,12 +15,6 @@ class Status_Registry {
 		add_filter( 'woocommerce_analytics_excluded_order_statuses', array( $this, 'add_analytics_excluded_statuses' ), 20 );
 	}
 
-	/**
-	 * Arguments for register_post_status(), aligned with WooCommerce core.
-	 *
-	 * @param array $status Managed status.
-	 * @return array
-	 */
 	public static function post_status_args( array $status ) {
 		$label  = Settings::plain_text( $status['label'] ?? $status['slug'] );
 		$show   = ! empty( $status['show_in_admin_list'] );
@@ -50,7 +26,6 @@ class Status_Registry {
 			'exclude_from_search'       => false,
 			'show_in_admin_all_list'    => $show,
 			'show_in_admin_status_list' => $show,
-			// Same shape as _n_noop().
 			'label_count'               => array(
 				0          => $format,
 				1          => $format,
@@ -61,30 +36,13 @@ class Status_Registry {
 			),
 		);
 
-		/**
-		 * Filter the register_post_status() arguments of a managed status.
-		 *
-		 * @param array $args   Arguments.
-		 * @param array $status Managed status.
-		 */
 		return apply_filters( 'status_desk_register_status_args', $args, $status );
 	}
 
-	/**
-	 * Escape "%" in a label for use in a sprintf() format.
-	 *
-	 * @param string $label Label.
-	 * @return string
-	 */
 	public static function format_safe( $label ) {
 		return str_replace( '%', '%%', (string) $label );
 	}
 
-	/**
-	 * Register each managed status with WordPress.
-	 *
-	 * @return void
-	 */
 	public function register_statuses() {
 		foreach ( Settings::statuses() as $status ) {
 			$slug = Settings::sanitize_slug( $status['slug'] ?? '' );
@@ -96,19 +54,12 @@ class Status_Registry {
 		}
 	}
 
-	/**
-	 * Add managed statuses to the WooCommerce status list in their configured position.
-	 *
-	 * @param array $statuses Existing WooCommerce statuses.
-	 * @return array
-	 */
 	public function add_order_statuses( $statuses ) {
 		$managed = Settings::statuses();
 		if ( empty( $managed ) || ! is_array( $statuses ) ) {
 			return $statuses;
 		}
 
-		// Build each distinct list once per request.
 		$memo_key = Settings::revision() . '|' . md5( (string) wp_json_encode( $statuses ) );
 		if ( isset( self::$memo[ $memo_key ] ) ) {
 			return self::$memo[ $memo_key ];
@@ -120,13 +71,6 @@ class Status_Registry {
 		return self::$memo[ $memo_key ];
 	}
 
-	/**
-	 * Build the ordered status list.
-	 *
-	 * @param array $statuses Existing WooCommerce statuses.
-	 * @param array $managed  Managed statuses.
-	 * @return array
-	 */
 	private function order_statuses_with_managed( array $statuses, array $managed ) {
 
 		$grouped = array();
@@ -165,7 +109,6 @@ class Status_Registry {
 		};
 
 		foreach ( $statuses as $status_key => $label ) {
-			// Skip managed statuses here; they are placed by position.
 			if ( isset( $managed_keys[ $status_key ] ) ) {
 				continue;
 			}
@@ -184,12 +127,6 @@ class Status_Registry {
 		return $ordered;
 	}
 
-	/**
-	 * Tell WooCommerce which managed statuses count as paid.
-	 *
-	 * @param array $paid_statuses Existing paid status slugs without wc-.
-	 * @return array
-	 */
 	public function add_paid_statuses( $paid_statuses ) {
 		if ( ! is_array( $paid_statuses ) ) {
 			$paid_statuses = array();
@@ -204,18 +141,11 @@ class Status_Registry {
 		return array_values( array_unique( array_filter( $paid_statuses ) ) );
 	}
 
-	/**
-	 * WooCommerce reports: include managed statuses that are flagged for reports.
-	 *
-	 * @param array|mixed $statuses Status slugs without wc-.
-	 * @return array|mixed
-	 */
 	public function add_report_statuses( $statuses ) {
 		if ( ! is_array( $statuses ) ) {
 			return $statuses;
 		}
 
-		// Some callers pass refund-only lists; leave those untouched.
 		if ( array( 'refunded' ) === array_values( $statuses ) ) {
 			return $statuses;
 		}
@@ -229,12 +159,6 @@ class Status_Registry {
 		return array_values( array_unique( $statuses ) );
 	}
 
-	/**
-	 * WooCommerce Analytics: exclude managed statuses that are not flagged for reports.
-	 *
-	 * @param array|mixed $excluded Excluded status slugs without wc-.
-	 * @return array|mixed
-	 */
 	public function add_analytics_excluded_statuses( $excluded ) {
 		if ( ! is_array( $excluded ) ) {
 			return $excluded;

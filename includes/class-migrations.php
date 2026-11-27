@@ -1,33 +1,14 @@
 <?php
-/**
- * One-time data upgrades between plugin versions.
- *
- * @package StatusDesk
- */
 
 namespace StatusDesk;
 
 defined( 'ABSPATH' ) || exit;
 
-/**
- * Migrations.
- */
 class Migrations {
-	/**
-	 * Option that stores the data version.
-	 */
 	const VERSION_OPTION = 'status_desk_db_version';
 
-	/**
-	 * Option that stores the extra settings read by add-ons.
-	 */
 	const EXTRAS_OPTION = 'status_desk_pro_settings';
 
-	/**
-	 * Run pending migrations.
-	 *
-	 * @return void
-	 */
 	public static function run() {
 		$version = (string) get_option( self::VERSION_OPTION, '' );
 		if ( '' !== $version && version_compare( $version, '1.1.0', '>=' ) ) {
@@ -38,11 +19,6 @@ class Migrations {
 		update_option( self::VERSION_OPTION, STATUS_DESK_VERSION, true );
 	}
 
-	/**
-	 * Moves the extra settings to their own option.
-	 *
-	 * @return void
-	 */
 	private static function move_extras_1_1_0() {
 		$raw = get_option( STATUS_DESK_OPTION, null );
 		if ( ! is_array( $raw ) ) {
@@ -87,7 +63,6 @@ class Migrations {
 			add_option( self::EXTRAS_OPTION, $extras, '', true );
 		}
 
-		// Store the statuses without the moved keys.
 		Settings::flush_cache();
 		Settings::update( $raw );
 	}

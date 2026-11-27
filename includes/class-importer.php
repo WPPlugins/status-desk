@@ -1,23 +1,10 @@
 <?php
-/**
- * Imports order statuses registered by other plugins or custom code.
- *
- * @package StatusDesk
- */
 
 namespace StatusDesk;
 
 defined( 'ABSPATH' ) || exit;
 
-/**
- * Importer.
- */
 class Importer {
-	/**
-	 * Statuses registered by someone else that are not managed here yet.
-	 *
-	 * @return array slug => array( label, position_after, is_paid, show_in_admin_list )
-	 */
 	public static function external_statuses() {
 		if ( ! function_exists( 'wc_get_order_statuses' ) ) {
 			return array();
@@ -40,7 +27,6 @@ class Importer {
 					'position_after'     => $previous,
 					'is_paid'            => in_array( $slug, $paid, true ) ? 1 : 0,
 					'show_in_admin_list' => ( $object && empty( $object->show_in_admin_all_list ) ) ? 0 : 1,
-					// Keep the shop's current Analytics setting for this status.
 					'in_reports'         => in_array( $slug, $excluded, true ) ? 0 : 1,
 				);
 			}
@@ -51,12 +37,6 @@ class Importer {
 		return $found;
 	}
 
-	/**
-	 * Import the given slugs.
-	 *
-	 * @param array $slugs Slugs to import (subset of external_statuses()).
-	 * @return array { imported: string[], skipped: array slug => message }
-	 */
 	public static function import( array $slugs ) {
 		$available = self::external_statuses();
 		$wanted    = array();
@@ -70,9 +50,7 @@ class Importer {
 		$imported = array();
 		$skipped  = array();
 
-		// Import in WooCommerce order, parents first.
 		foreach ( $wanted as $slug => $row ) {
-			// Skip slugs that cannot be stored unchanged.
 			if ( Settings::sanitize_slug( $slug ) !== $slug ) {
 				$skipped[ $slug ] = __( 'This slug cannot be stored unchanged, so it is not imported.', 'status-desk' );
 				continue;

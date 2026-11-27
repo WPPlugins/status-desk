@@ -1,56 +1,31 @@
 <?php
-/**
- * Orders keep a visible status while Status Desk is turned off.
- *
- * @package StatusDesk
- */
 
 namespace StatusDesk;
 
 defined( 'ABSPATH' ) || exit;
 
-/**
- * Moves orders from managed statuses to standard statuses when the plugin is turned off, and back when it is turned on.
- */
 class Pause {
 
-	/** Order meta: managed status the order had (slug without wc-). */
 	const FROM = '_status_desk_paused_from';
 
-	/** Order meta: standard status the order was moved to (slug without wc-). */
 	const TO = '_status_desk_paused_to';
 
-	/** Option: orders were moved and wait to move back. */
 	const FLAG = 'status_desk_paused';
 
-	/** Option: result of the last move back, for one admin notice. */
 	const NOTICE = 'status_desk_resumed';
 
-	/** Option: a move back is running. */
 	const LOCK = 'status_desk_resume_lock';
 
-	/** Orders per query. */
 	const CHUNK = 500;
 
-	/** Standard statuses an order can move to; "Pending payment" is left out because WooCommerce cancels unpaid pending orders. */
 	const TARGETS = array( 'on-hold', 'processing', 'completed', 'cancelled', 'refunded' );
 
-	/**
-	 * Hooks.
-	 *
-	 * @return void
-	 */
 	public static function init() {
 		add_action( 'admin_init', array( __CLASS__, 'maybe_resume' ) );
 		add_action( 'admin_notices', array( __CLASS__, 'resumed_notice' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'plugins_screen' ) );
 	}
 
-	/**
-	 * Labels of the standard statuses an order can move to.
-	 *
-	 * @return array<string,string>
-	 */
 	public static function targets() {
 		$labels = function_exists( 'wc_get_order_statuses' ) ? wc_get_order_statuses() : array(
 			'wc-on-hold'    => __( 'On hold', 'status-desk' ),
@@ -66,13 +41,6 @@ class Pause {
 		return $out;
 	}
 
-	/**
-	 * Standard status chosen automatically: the standard status the managed status is shown after.
-	 *
-	 * @param array $status   Managed status.
-	 * @param array $statuses All managed statuses.
-	 * @return string
-	 */
 	public static function automatic_target( array $status, array $statuses ) {
 		$slug = (string) ( $status['position_after'] ?? 'processing' );
 		$seen = array();
@@ -96,13 +64,6 @@ class Pause {
 		return $target;
 	}
 
-	/**
-	 * Standard status the orders of a managed status move to.
-	 *
-	 * @param array $status   Managed status.
-	 * @param array $statuses All managed statuses.
-	 * @return string
-	 */
 	public static function target( array $status, array $statuses ) {
 		$chosen = (string) ( $status['fallback'] ?? '' );
 		if ( in_array( $chosen, self::TARGETS, true ) && ( empty( $status['is_paid'] ) || in_array( $chosen, array( 'processing', 'completed' ), true ) ) ) {
@@ -111,17 +72,12 @@ class Pause {
 		return self::automatic_target( $status, $statuses );
 	}
 
-	/**
-	 * Tables used for orders on this site.
-	 *
-	 * @return array{hpos: bool, orders: string, orders_meta: string, sync: bool, stats: string}
-	 */
 	private static function tables() {
 		global $wpdb;
 		$orders = $wpdb->prefix . 'wc_orders';
 		$stats  = $wpdb->prefix . 'wc_order_stats';
 		$has    = static function ( $table ) use ( $wpdb ) {
-			return $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $table ) ) ) === $table; // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- table check on turn off and on.
+			return $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $table ) ) ) === $table; // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		};
 		$exists = $has( $orders );
 		return array(
@@ -133,12 +89,6 @@ class Pause {
 		);
 	}
 
-	/**
-	 * Status tables to change: [table, id column, status column, type column, type].
-	 *
-	 * @param array $t Tables.
-	 * @return array<int,array{0: string, 1: string, 2: string, 3: string}>
-	 */
 	private static function status_tables( array $t ) {
 		global $wpdb;
 		$list = array();
@@ -153,12 +103,6 @@ class Pause {
 		return $list;
 	}
 
-	/**
-	 * Meta tables to change: [table, order id column].
-	 *
-	 * @param array $t Tables.
-	 * @return array<int,array{0: string, 1: string}>
-	 */
 	private static function meta_tables( array $t ) {
 		global $wpdb;
 		$list = array();
@@ -171,15 +115,6 @@ class Pause {
 		return $list;
 	}
 
-	/**
-	 * IDs of orders with a status (or, for trashed orders, the status before the trash), in id order.
-	 *
-	 * @param array  $t       Tables.
-	 * @param string $status  Status with wc- prefix.
-	 * @param bool   $trashed Trashed orders.
-	 * @param int    $after   Return ids greater than this.
-	 * @return int[]
-	 */
 	private static function ids( array $t, $status, $trashed, $after ) {
 		global $wpdb;
 		if ( $t['hpos'] ) {
@@ -188,23 +123,13 @@ class Pause {
 			$table = array( $wpdb->posts, 'ID', 'post_status', 'post_type', $wpdb->postmeta, 'post_id' );
 		}
 		if ( $trashed ) {
-			$ids = $wpdb->get_col( $wpdb->prepare( 'SELECT o.%i FROM %i o INNER JOIN %i m ON m.%i = o.%i AND m.meta_key = %s WHERE o.%i = %s AND o.%i = %s AND m.meta_value = %s AND o.%i > %d ORDER BY o.%i LIMIT %d', $table[1], $table[0], $table[4], $table[5], $table[1], '_wp_trash_meta_status', $table[3], 'shop_order', $table[2], 'trash', $status, $table[1], $after, $table[1], self::CHUNK ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- batch on turn off.
+			$ids = $wpdb->get_col( $wpdb->prepare( 'SELECT o.%i FROM %i o INNER JOIN %i m ON m.%i = o.%i AND m.meta_key = %s WHERE o.%i = %s AND o.%i = %s AND m.meta_value = %s AND o.%i > %d ORDER BY o.%i LIMIT %d', $table[1], $table[0], $table[4], $table[5], $table[1], '_wp_trash_meta_status', $table[3], 'shop_order', $table[2], 'trash', $status, $table[1], $after, $table[1], self::CHUNK ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		} else {
-			$ids = $wpdb->get_col( $wpdb->prepare( 'SELECT %i FROM %i WHERE %i = %s AND %i = %s AND %i > %d ORDER BY %i LIMIT %d', $table[1], $table[0], $table[3], 'shop_order', $table[2], $status, $table[1], $after, $table[1], self::CHUNK ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- batch on turn off.
+			$ids = $wpdb->get_col( $wpdb->prepare( 'SELECT %i FROM %i WHERE %i = %s AND %i = %s AND %i > %d ORDER BY %i LIMIT %d', $table[1], $table[0], $table[3], 'shop_order', $table[2], $status, $table[1], $after, $table[1], self::CHUNK ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		}
 		return array_map( 'absint', (array) $ids );
 	}
 
-	/**
-	 * Changes the status (or the status before the trash) of orders from one status to another.
-	 *
-	 * @param array  $t       Tables.
-	 * @param int[]  $ids     Order ids.
-	 * @param string $from    Status with wc- prefix.
-	 * @param string $to      Status with wc- prefix.
-	 * @param bool   $trashed Trashed orders.
-	 * @return void
-	 */
 	private static function change( array $t, array $ids, $from, $to, $trashed ) {
 		global $wpdb;
 		if ( empty( $ids ) ) {
@@ -213,27 +138,18 @@ class Pause {
 		$in = implode( ', ', array_fill( 0, count( $ids ), '%d' ) );
 		if ( $trashed ) {
 			foreach ( self::meta_tables( $t ) as $meta ) {
-				$wpdb->query( $wpdb->prepare( "UPDATE %i SET meta_value = %s WHERE meta_key = %s AND meta_value = %s AND %i IN ( {$in} )", array_merge( array( $meta[0], $to, '_wp_trash_meta_status', $from, $meta[1] ), $ids ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- one %d placeholder per id.
+				$wpdb->query( $wpdb->prepare( "UPDATE %i SET meta_value = %s WHERE meta_key = %s AND meta_value = %s AND %i IN ( {$in} )", array_merge( array( $meta[0], $to, '_wp_trash_meta_status', $from, $meta[1] ), $ids ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
 			}
 			return;
 		}
 		foreach ( self::status_tables( $t ) as $table ) {
-			$wpdb->query( $wpdb->prepare( "UPDATE %i SET %i = %s WHERE %i = %s AND %i = %s AND %i IN ( {$in} )", array_merge( array( $table[0], $table[2], $to, $table[2], $from, $table[3], 'shop_order', $table[1] ), $ids ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- one %d placeholder per id.
+			$wpdb->query( $wpdb->prepare( "UPDATE %i SET %i = %s WHERE %i = %s AND %i = %s AND %i IN ( {$in} )", array_merge( array( $table[0], $table[2], $to, $table[2], $from, $table[3], 'shop_order', $table[1] ), $ids ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
 		}
 		if ( '' !== $t['stats'] ) {
-			$wpdb->query( $wpdb->prepare( "UPDATE %i SET status = %s WHERE status = %s AND order_id IN ( {$in} )", array_merge( array( $t['stats'], $to, $from ), $ids ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- one %d placeholder per id.
+			$wpdb->query( $wpdb->prepare( "UPDATE %i SET status = %s WHERE status = %s AND order_id IN ( {$in} )", array_merge( array( $t['stats'], $to, $from ), $ids ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
 		}
 	}
 
-	/**
-	 * Saves or removes the "moved" meta of orders.
-	 *
-	 * @param array       $t    Tables.
-	 * @param int[]       $ids  Order ids.
-	 * @param string|null $from Managed status (no prefix), or null to remove.
-	 * @param string      $to   Standard status (no prefix).
-	 * @return void
-	 */
 	private static function mark( array $t, array $ids, $from, $to = '' ) {
 		global $wpdb;
 		if ( empty( $ids ) ) {
@@ -241,7 +157,7 @@ class Pause {
 		}
 		$in = implode( ', ', array_fill( 0, count( $ids ), '%d' ) );
 		foreach ( self::meta_tables( $t ) as $meta ) {
-			$wpdb->query( $wpdb->prepare( "DELETE FROM %i WHERE meta_key IN ( %s, %s ) AND %i IN ( {$in} )", array_merge( array( $meta[0], self::FROM, self::TO, $meta[1] ), $ids ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- one %d placeholder per id.
+			$wpdb->query( $wpdb->prepare( "DELETE FROM %i WHERE meta_key IN ( %s, %s ) AND %i IN ( {$in} )", array_merge( array( $meta[0], self::FROM, self::TO, $meta[1] ), $ids ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
 			if ( null === $from ) {
 				continue;
 			}
@@ -249,17 +165,10 @@ class Pause {
 			foreach ( $ids as $id ) {
 				array_push( $values, $id, self::FROM, $from, $id, self::TO, $to );
 			}
-			$wpdb->query( $wpdb->prepare( 'INSERT INTO %i ( %i, meta_key, meta_value ) VALUES ' . implode( ', ', array_fill( 0, count( $ids ), '( %d, %s, %s ), ( %d, %s, %s )' ) ), $values ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- placeholders for every value.
+			$wpdb->query( $wpdb->prepare( 'INSERT INTO %i ( %i, meta_key, meta_value ) VALUES ' . implode( ', ', array_fill( 0, count( $ids ), '( %d, %s, %s ), ( %d, %s, %s )' ) ), $values ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
 		}
 	}
 
-	/**
-	 * Adds the same order note to orders.
-	 *
-	 * @param int[]  $ids  Order ids.
-	 * @param string $note Note.
-	 * @return void
-	 */
 	private static function note( array $ids, $note ) {
 		global $wpdb;
 		if ( empty( $ids ) ) {
@@ -273,16 +182,9 @@ class Pause {
 		foreach ( $ids as $id ) {
 			array_push( $values, $id, 'WooCommerce', $email, $local, $gmt, $note, '1', 'WooCommerce', 'order_note' );
 		}
-		$wpdb->query( $wpdb->prepare( 'INSERT INTO %i ( comment_post_ID, comment_author, comment_author_email, comment_date, comment_date_gmt, comment_content, comment_approved, comment_agent, comment_type ) VALUES ' . implode( ', ', array_fill( 0, count( $ids ), '( %d, %s, %s, %s, %s, %s, %s, %s, %s )' ) ), $values ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- placeholders for every value.
+		$wpdb->query( $wpdb->prepare( 'INSERT INTO %i ( comment_post_ID, comment_author, comment_author_email, comment_date, comment_date_gmt, comment_content, comment_approved, comment_agent, comment_type ) VALUES ' . implode( ', ', array_fill( 0, count( $ids ), '( %d, %s, %s, %s, %s, %s, %s, %s, %s )' ) ), $values ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
 	}
 
-	/**
-	 * Drops cached copies of a batch of orders and their customers' order totals.
-	 *
-	 * @param array $t   Tables.
-	 * @param int[] $ids Order ids.
-	 * @return void
-	 */
 	private static function forget( array $t, array $ids ) {
 		global $wpdb;
 		if ( empty( $ids ) ) {
@@ -292,13 +194,12 @@ class Pause {
 		wp_cache_delete_multiple( $ids, 'post_meta' );
 		$in = implode( ', ', array_fill( 0, count( $ids ), '%d' ) );
 		if ( $t['hpos'] ) {
-			$customers = $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT customer_id FROM %i WHERE customer_id > 0 AND id IN ( {$in} )", array_merge( array( $t['orders'] ), $ids ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- one %d placeholder per id.
+			$customers = $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT customer_id FROM %i WHERE customer_id > 0 AND id IN ( {$in} )", array_merge( array( $t['orders'] ), $ids ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
 		} else {
-			$customers = $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT meta_value FROM {$wpdb->postmeta} WHERE meta_key = %s AND meta_value > 0 AND post_id IN ( {$in} )", array_merge( array( '_customer_user' ), $ids ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- one %d placeholder per id.
+			$customers = $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT meta_value FROM {$wpdb->postmeta} WHERE meta_key = %s AND meta_value > 0 AND post_id IN ( {$in} )", array_merge( array( '_customer_user' ), $ids ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
 		}
 		$suffix = '_' . rtrim( $wpdb->get_blog_prefix(), '_' );
 		foreach ( array_unique( array_map( 'absint', (array) $customers ) ) as $customer ) {
-			// Order count, last order and money spent are worked out again by WooCommerce.
 			foreach ( array( 'wc_order_count', 'wc_last_order', 'wc_money_spent' ) as $key ) {
 				delete_user_meta( $customer, $key . $suffix );
 				delete_user_meta( $customer, $key );
@@ -306,11 +207,6 @@ class Pause {
 		}
 	}
 
-	/**
-	 * After all batches: cached order objects, order counts and note lists are rebuilt.
-	 *
-	 * @return void
-	 */
 	private static function finish() {
 		if ( function_exists( 'wc_get_container' ) && class_exists( '\Automattic\WooCommerce\Caches\OrderCache' ) ) {
 			try {
@@ -339,13 +235,6 @@ class Pause {
 		}
 	}
 
-	/**
-	 * Label of a status.
-	 *
-	 * @param string $slug     Status slug without wc-.
-	 * @param array  $statuses Managed statuses.
-	 * @return string
-	 */
 	private static function label( $slug, array $statuses ) {
 		if ( isset( $statuses[ $slug ]['label'] ) ) {
 			return (string) $statuses[ $slug ]['label'];
@@ -354,11 +243,6 @@ class Pause {
 		return isset( $targets[ $slug ] ) ? $targets[ $slug ] : $slug;
 	}
 
-	/**
-	 * Number of orders (including trashed ones) per managed status, and where they will move.
-	 *
-	 * @return array<string,array{count: int, label: string, target: string, target_label: string}>
-	 */
 	public static function plan() {
 		$t        = self::tables();
 		$statuses = Settings::statuses();
@@ -387,11 +271,6 @@ class Pause {
 		return $plan;
 	}
 
-	/**
-	 * Moves every order in a managed status to its standard status. No emails are sent.
-	 *
-	 * @return array<string,int> Moved orders per managed status.
-	 */
 	public static function pause() {
 		if ( function_exists( 'wc_set_time_limit' ) ) {
 			wc_set_time_limit( 0 );
@@ -399,7 +278,6 @@ class Pause {
 		$t        = self::tables();
 		$statuses = Settings::statuses();
 		$moved    = array();
-		// Set first: if the request stops halfway, the moved orders still go back.
 		update_option( self::FLAG, time(), false );
 		foreach ( $statuses as $slug => $status ) {
 			$target = self::target( $status, $statuses );
@@ -408,7 +286,6 @@ class Pause {
 			foreach ( array( false, true ) as $trashed ) {
 				$last = array();
 				do {
-					// Moved orders leave the status, so the next query starts from the beginning.
 					$ids = self::ids( $t, 'wc-' . $slug, $trashed, 0 );
 					if ( empty( $ids ) || $ids === $last ) {
 						break;
@@ -432,23 +309,12 @@ class Pause {
 		return $moved;
 	}
 
-	/**
-	 * Whether orders moved earlier still wait to move back.
-	 *
-	 * @param array $t Tables.
-	 * @return bool
-	 */
 	private static function waiting( array $t ) {
 		global $wpdb;
 		$meta = $t['hpos'] ? $t['orders_meta'] : $wpdb->postmeta;
-		return (bool) $wpdb->get_var( $wpdb->prepare( 'SELECT 1 FROM %i WHERE meta_key = %s LIMIT 1', $meta, self::FROM ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- check on turn off.
+		return (bool) $wpdb->get_var( $wpdb->prepare( 'SELECT 1 FROM %i WHERE meta_key = %s LIMIT 1', $meta, self::FROM ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 	}
 
-	/**
-	 * Moves orders back to their managed statuses; orders whose status was changed meanwhile stay as they are.
-	 *
-	 * @return array<string,int> Orders moved back per managed status.
-	 */
 	public static function resume() {
 		global $wpdb;
 		if ( function_exists( 'wc_set_time_limit' ) ) {
@@ -461,7 +327,7 @@ class Pause {
 		$back     = array();
 		$after    = 0;
 		do {
-			$rows = (array) $wpdb->get_results( $wpdb->prepare( 'SELECT f.%i AS id, f.meta_value AS from_status, d.meta_value AS to_status, o.%i AS status, tm.meta_value AS trash_status FROM %i f LEFT JOIN %i d ON d.%i = f.%i AND d.meta_key = %s LEFT JOIN %i o ON o.%i = f.%i LEFT JOIN %i tm ON tm.%i = f.%i AND tm.meta_key = %s WHERE f.meta_key = %s AND f.%i > %d ORDER BY f.%i LIMIT %d', $meta[1], $main[2], $meta[0], $meta[0], $meta[1], $meta[1], self::TO, $main[0], $main[1], $meta[1], $meta[0], $meta[1], $meta[1], '_wp_trash_meta_status', self::FROM, $meta[1], $after, $meta[1], self::CHUNK ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- batch on turn on.
+			$rows = (array) $wpdb->get_results( $wpdb->prepare( 'SELECT f.%i AS id, f.meta_value AS from_status, d.meta_value AS to_status, o.%i AS status, tm.meta_value AS trash_status FROM %i f LEFT JOIN %i d ON d.%i = f.%i AND d.meta_key = %s LEFT JOIN %i o ON o.%i = f.%i LEFT JOIN %i tm ON tm.%i = f.%i AND tm.meta_key = %s WHERE f.meta_key = %s AND f.%i > %d ORDER BY f.%i LIMIT %d', $meta[1], $main[2], $meta[0], $meta[0], $meta[1], $meta[1], self::TO, $main[0], $main[1], $meta[1], $meta[0], $meta[1], $meta[1], '_wp_trash_meta_status', self::FROM, $meta[1], $after, $meta[1], self::CHUNK ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 			if ( empty( $rows ) ) {
 				break;
 			}
@@ -498,15 +364,8 @@ class Pause {
 		return $back;
 	}
 
-	/**
-	 * Turn off: move the orders of every site where the plugin was active.
-	 *
-	 * @param bool $network_wide Turned off for the whole network.
-	 * @return void
-	 */
 	public static function on_deactivate( $network_wide = false ) {
 		$run = static function () {
-			// Works without WooCommerce loaded too: only the settings and the order tables are needed.
 			Settings::flush_cache();
 			self::pause();
 			if ( function_exists( 'as_unschedule_all_actions' ) ) {
@@ -529,14 +388,8 @@ class Pause {
 		$run();
 	}
 
-	/**
-	 * Turned on again: move orders back once, then show the result.
-	 *
-	 * @return void
-	 */
 	public static function maybe_resume() {
 		$flag = (int) get_option( self::FLAG, 0 );
-		// Not while the plugin is being turned off in another request.
 		if ( $flag <= 0 || $flag > time() - 30 || wp_doing_ajax() || wp_doing_cron() ) {
 			return;
 		}
@@ -556,11 +409,6 @@ class Pause {
 		}
 	}
 
-	/**
-	 * One notice after orders moved back.
-	 *
-	 * @return void
-	 */
 	public static function resumed_notice() {
 		$back = get_option( self::NOTICE );
 		if ( ! is_array( $back ) || empty( $back ) || ! current_user_can( 'manage_woocommerce' ) ) {
@@ -573,12 +421,6 @@ class Pause {
 		echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( $text ) . '</p></div>';
 	}
 
-	/**
-	 * Plugins screen: explain what turning off does before it happens.
-	 *
-	 * @param string $hook Screen hook.
-	 * @return void
-	 */
 	public static function plugins_screen( $hook ) {
 		if ( 'plugins.php' !== $hook || ! current_user_can( 'deactivate_plugin', plugin_basename( STATUS_DESK_FILE ) ) ) {
 			return;

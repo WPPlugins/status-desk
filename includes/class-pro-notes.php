@@ -1,55 +1,22 @@
 <?php
-/**
- * Short notes about Status Desk Pro on the Status Desk screen.
- *
- * Shown only on Status Desk's own screen, to users who manage WooCommerce, while Status Desk Pro is not active.
- * Plain text, a link to the plugin page and local example images; nothing is loaded from the network.
- * The main note is a full-width card on the Statuses tab, from the first day and with no close button (owner,
- * 2026-11-15). "Hide Pro notes" hides every note for the current login session only (owner, 2026-11-14); they
- * come back after the next log-in. The Status Desk Pro tab can show them again sooner.
- *
- * @package StatusDesk
- */
 
 namespace StatusDesk;
 
 defined( 'ABSPATH' ) || exit;
 
-/**
- * Notes about Status Desk Pro.
- */
 final class Pro_Notes {
 
-	/**
-	 * Page of the plugin on our site (banner, then the Free and Pro plans).
-	 */
 	const PAGE = 'https://wedoingood.com/plugins/status-desk/';
 
-	/**
-	 * Key in the current login session (WP_Session_Tokens) for what the user hid: 'hide' (all notes).
-	 */
 	const SESSION_KEY = 'status_desk_pro_notes';
 
-	/**
-	 * Option: when this site started using Status Desk (Unix time, local only).
-	 */
 	const SINCE_OPTION = 'status_desk_since';
 
-	/**
-	 * Hooks.
-	 *
-	 * @return void
-	 */
 	public function init() {
 		add_action( 'admin_post_status_desk_pro_notes', array( $this, 'handle' ) );
 		add_action( 'status_desk_status_saved', array( __CLASS__, 'remember_start' ) );
 	}
 
-	/**
-	 * Whether Pro notes are shown to the current user.
-	 *
-	 * @return bool
-	 */
 	public static function visible() {
 		if ( defined( 'STATUS_DESK_PRO_VERSION' ) || ! current_user_can( 'manage_woocommerce' ) ) {
 			return false;
@@ -57,20 +24,9 @@ final class Pro_Notes {
 		if ( self::hidden_in_session( 'hide' ) ) {
 			return false;
 		}
-		/**
-		 * Whether Status Desk shows its short notes about Status Desk Pro (for example, false on client sites).
-		 *
-		 * @param bool $show Default true.
-		 */
 		return (bool) apply_filters( 'status_desk_show_pro_notes', true );
 	}
 
-	/**
-	 * Link to the plugin page (its top: the banner and the Free and Pro plans). The UTM values are fixed text: no site or user data.
-	 *
-	 * @param string $place Where the link is (utm_medium).
-	 * @return string
-	 */
 	public static function page_url( $place ) {
 		return add_query_arg(
 			array(
@@ -82,12 +38,6 @@ final class Pro_Notes {
 		);
 	}
 
-	/**
-	 * Link that hides, shows or closes notes for the current user.
-	 *
-	 * @param string $task hide|show|close.
-	 * @return string
-	 */
 	public static function task_url( $task ) {
 		return wp_nonce_url(
 			add_query_arg(
@@ -101,23 +51,12 @@ final class Pro_Notes {
 		);
 	}
 
-	/**
-	 * Store when the site started using Status Desk (the first time a status is saved, or seen).
-	 *
-	 * @return void
-	 */
 	public static function remember_start() {
 		if ( false === get_option( self::SINCE_OPTION, false ) ) {
 			add_option( self::SINCE_OPTION, time(), '', false );
 		}
 	}
 
-	/**
-	 * Whether the user hid something in the current login session.
-	 *
-	 * @param string $what hide|close.
-	 * @return bool
-	 */
 	public static function hidden_in_session( $what ) {
 		$token = wp_get_session_token();
 		if ( '' === $token ) {
@@ -127,13 +66,6 @@ final class Pro_Notes {
 		return is_array( $session ) && ! empty( $session[ self::SESSION_KEY ][ $what ] );
 	}
 
-	/**
-	 * Remember or forget, for the current login session, that the user hid something.
-	 *
-	 * @param string $what hide|close.
-	 * @param bool   $on   Hide (true) or show again (false).
-	 * @return void
-	 */
 	private static function hide_in_session( $what, $on ) {
 		$token = wp_get_session_token();
 		if ( '' === $token ) {
@@ -154,11 +86,6 @@ final class Pro_Notes {
 		$manager->update( $token, $session );
 	}
 
-	/**
-	 * Hide or show the notes for the current user, for this login session.
-	 *
-	 * @return void
-	 */
 	public function handle() {
 		if ( ! current_user_can( 'manage_woocommerce' ) ) {
 			wp_die( esc_html__( 'You do not have permission to manage order statuses.', 'status-desk' ), '', array( 'response' => 403 ) );
@@ -177,69 +104,30 @@ final class Pro_Notes {
 		exit;
 	}
 
-	// Output.
-
-	/**
-	 * "Opens in a new tab" icon and text for screen readers.
-	 *
-	 * @return void
-	 */
 	private static function print_new_tab() {
 		echo '<span class="dashicons dashicons-external sdesk-pro-ext" aria-hidden="true"></span><span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'status-desk' ) . '</span>';
 	}
 
-	/**
-	 * Link to the plugin page.
-	 *
-	 * @param string $place Where the link is.
-	 * @param string $text  Link text.
-	 * @param bool   $button Outline button style.
-	 * @return void
-	 */
 	private static function print_page_link( $place, $text, $button = false ) {
 		echo '<a class="' . ( $button ? 'button sdesk-pro-button' : 'sdesk-pro-go' ) . '" href="' . esc_url( self::page_url( $place ) ) . '" target="_blank" rel="noopener">' . esc_html( $text );
 		self::print_new_tab();
 		echo '</a>';
 	}
 
-	/**
-	 * Last line of the main card: Pro does more than the features above, with a link to the full list.
-	 *
-	 * @param string $place Where the link is (utm_medium).
-	 * @return void
-	 */
 	private static function print_more_item( $place ) {
 		echo '<li class="sdesk-pro-more"><span class="dashicons dashicons-plus-alt2" aria-hidden="true"></span><span>' . esc_html__( 'And many more great features.', 'status-desk' ) . ' ';
 		self::print_page_link( $place, __( 'See the full list on our site', 'status-desk' ) );
 		echo '</span></li>';
 	}
 
-	/**
-	 * "Hide Pro notes" link.
-	 *
-	 * @return void
-	 */
 	private static function print_hide_link() {
 		echo '<a class="sdesk-pro-hide" href="' . esc_url( self::task_url( 'hide' ) ) . '">' . esc_html__( 'Hide Pro notes', 'status-desk' ) . '</a>';
 	}
 
-	/**
-	 * Small local example image with a caption.
-	 *
-	 * @param string $file    File in assets/images/.
-	 * @param string $alt     Alternative text.
-	 * @param string $caption Caption.
-	 * @return void
-	 */
 	private static function print_example( $file, $alt, $caption ) {
 		echo '<figure class="sdesk-pro-example"><img src="' . esc_url( STATUS_DESK_URL . 'assets/images/' . $file ) . '" alt="' . esc_attr( $alt ) . '" width="220" loading="lazy" decoding="async" /><figcaption>' . esc_html( $caption ) . '</figcaption></figure>';
 	}
 
-	/**
-	 * Settings → Notifications: team emails and My Account messages.
-	 *
-	 * @return void
-	 */
 	public static function print_settings_note() {
 		if ( ! self::visible() ) {
 			return;
@@ -258,23 +146,10 @@ final class Pro_Notes {
 		echo '</div>';
 	}
 
-	/**
-	 * Whether a status is where orders wait for an offline payment (shown after Pending payment, or payable).
-	 *
-	 * @param array $status Status.
-	 * @return bool
-	 */
 	public static function waits_for_payment( array $status ) {
 		return empty( $status['is_paid'] ) && ( 'pending' === ( $status['position_after'] ?? '' ) || ! empty( $status['needs_payment'] ) );
 	}
 
-	/**
-	 * Status form: one line, in the card it belongs to.
-	 *
-	 * @param string $card   behavior|buttons.
-	 * @param array  $status Status being edited (defaults when creating).
-	 * @return void
-	 */
 	public static function print_status_form_note( $card, array $status ) {
 		if ( ! self::visible() ) {
 			return;
@@ -295,13 +170,6 @@ final class Pro_Notes {
 		echo '</p>';
 	}
 
-	/**
-	 * How long the site has used Status Desk, in the unit that reads naturally: days for the first two weeks (the
-	 * first day is day 1), then weeks for the first two months, then months, then years.
-	 *
-	 * @param int $seconds Time since the start.
-	 * @return string
-	 */
 	public static function duration( $seconds ) {
 		$days = (int) floor( max( 0, (int) $seconds ) / DAY_IN_SECONDS );
 		if ( $days < 14 ) {
@@ -324,13 +192,6 @@ final class Pro_Notes {
 		return sprintf( _n( '%d year with Status Desk', '%d years with Status Desk', $years, 'status-desk' ), $years );
 	}
 
-	/**
-	 * Statuses tab: the main note, a full-width card from the first day, with five Pro features (owner, 2026-11-15).
-	 * It has no close button; "Hide Pro notes" hides it for the login session.
-	 *
-	 * @param array $statuses Managed statuses.
-	 * @return void
-	 */
 	public static function print_statuses_card( array $statuses ) {
 		self::remember_start();
 		if ( ! self::visible() ) {
@@ -377,12 +238,6 @@ final class Pro_Notes {
 		echo '</div>';
 	}
 
-	/**
-	 * Five Pro features, with the shop's own status named where one fits.
-	 *
-	 * @param array $statuses Managed statuses.
-	 * @return array<int,array{name:string,text:string,icon:string,for:string}>
-	 */
 	private static function card_items( array $statuses ) {
 		$bank   = '';
 		$auto   = '';
@@ -447,20 +302,10 @@ final class Pro_Notes {
 		return $items;
 	}
 
-	/**
-	 * Whether the Status Desk Pro tab is shown. Also shown when the notes are hidden, so they can be shown again there.
-	 *
-	 * @return bool
-	 */
 	public static function tab_visible() {
 		return ! defined( 'STATUS_DESK_PRO_VERSION' ) && current_user_can( 'manage_woocommerce' ) && (bool) apply_filters( 'status_desk_show_pro_notes', true );
 	}
 
-	/**
-	 * Tab "Status Desk Pro": what the add-on does, with local example images.
-	 *
-	 * @return void
-	 */
 	public static function render_pro_tab() {
 		if ( ! self::tab_visible() ) {
 			return;

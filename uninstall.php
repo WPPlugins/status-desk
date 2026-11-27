@@ -1,9 +1,4 @@
 <?php
-/**
- * Removes plugin data on uninstall when the site opted in.
- *
- * @package StatusDesk
- */
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
@@ -12,11 +7,9 @@ require_once __DIR__ . '/includes/class-icons.php';
 require_once __DIR__ . '/includes/class-settings.php';
 require_once __DIR__ . '/includes/class-pause.php';
 
-// Data of the current site.
 $status_desk_uninstall_site = static function () {
 	global $wpdb;
 
-	// Orders still in a Status Desk status move to a standard status, so they stay visible (normally done when the plugin was turned off).
 	\StatusDesk\Settings::flush_cache();
 	\StatusDesk\Pause::pause();
 
@@ -25,7 +18,6 @@ $status_desk_uninstall_site = static function () {
 		return;
 	}
 
-	// Data of early Status Desk versions that Pro also uses: removed only when Pro is not installed and never ran.
 	$pro_keep = file_exists( dirname( __DIR__ ) . '/status-desk-pro/status-desk-pro.php' ) || false !== get_option( 'status_desk_pro_version', false ) || false !== get_option( 'status_desk_pro_state', false );
 
 	delete_option( 'status_desk_settings' );
@@ -40,30 +32,28 @@ $status_desk_uninstall_site = static function () {
 		delete_option( 'status_desk_pro_settings' );
 	}
 
-	// Settings of the per-status customer emails.
 	$prefix = 'woocommerce_sdesk_customer_';
-	foreach ( (array) $wpdb->get_col( $wpdb->prepare( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( $prefix ) . '%' ) ) as $option ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-time cleanup.
+	foreach ( (array) $wpdb->get_col( $wpdb->prepare( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( $prefix ) . '%' ) ) as $option ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		if ( 0 === strpos( (string) $option, $prefix ) ) {
 			delete_option( $option );
 		}
 	}
 
-	// Order meta in post and HPOS tables, in chunks.
 	$keys = array( '_status_desk_emailed', \StatusDesk\Pause::FROM, \StatusDesk\Pause::TO );
 	if ( ! $pro_keep ) {
 		$keys[] = '_status_desk_history';
 	}
 	$tables    = array( $wpdb->postmeta => 'meta_id' );
 	$hpos_meta = $wpdb->prefix . 'wc_orders_meta';
-	if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $hpos_meta ) ) ) === $hpos_meta ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-time cleanup.
+	if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $hpos_meta ) ) ) === $hpos_meta ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		$tables[ $hpos_meta ] = 'id';
 	}
 	foreach ( $tables as $table => $id_column ) {
 		foreach ( $keys as $key ) {
 			do {
-				$ids = array_map( 'absint', (array) $wpdb->get_col( $wpdb->prepare( 'SELECT %i FROM %i WHERE meta_key = %s LIMIT 5000', $id_column, $table, $key ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-time cleanup.
+				$ids = array_map( 'absint', (array) $wpdb->get_col( $wpdb->prepare( 'SELECT %i FROM %i WHERE meta_key = %s LIMIT 5000', $id_column, $table, $key ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 				if ( ! empty( $ids ) ) {
-					$wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE %i IN ( ' . implode( ', ', array_fill( 0, count( $ids ), '%d' ) ) . ' )', array_merge( array( $table, $id_column ), $ids ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- one %d placeholder per id.
+					$wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE %i IN ( ' . implode( ', ', array_fill( 0, count( $ids ), '%d' ) ) . ' )', array_merge( array( $table, $id_column ), $ids ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
 				}
 				$found = count( $ids );
 			} while ( 5000 === $found );
@@ -78,7 +68,6 @@ $status_desk_uninstall_site = static function () {
 		wp_cache_flush_group( 'orders' );
 	}
 
-	// User meta is removed on single sites only.
 	if ( ! is_multisite() ) {
 		delete_metadata( 'user', 0, 'status_desk_actions_notice_dismissed', '', true );
 	}

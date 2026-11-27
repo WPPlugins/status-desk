@@ -1,63 +1,22 @@
 <?php
-/**
- * Customer email for one managed status.
- *
- * @package StatusDesk
- */
 
 namespace StatusDesk;
 
 defined( 'ABSPATH' ) || exit;
 
-/**
- * Status email.
- */
 class Status_Email extends \WC_Email {
-	/**
-	 * Managed status.
-	 *
-	 * @var array
-	 */
 	public $status = array();
 
-	/**
-	 * Send even if this email was already sent for the order (order action "Email the customer").
-	 *
-	 * @var bool
-	 */
 	public $force = false;
 
-	/**
-	 * This call is the background send of a queued email.
-	 *
-	 * @var bool
-	 */
 	public $queued = false;
 
-	/**
-	 * Whether the last trigger() sent the email.
-	 *
-	 * @var bool
-	 */
 	public $sent = false;
 
-	/**
-	 * Customer status emails sent in this request (all statuses).
-	 *
-	 * @var int
-	 */
 	private static $sent_now = 0;
 
-	/**
-	 * Emails sent right away per request; further emails are queued.
-	 */
 	const SEND_NOW = 5;
 
-	/**
-	 * Constructor.
-	 *
-	 * @param array $status Managed status.
-	 */
 	public function __construct( array $status ) {
 		$this->status         = $status;
 		$this->id             = Emails::key( $status['slug'] );
@@ -84,40 +43,18 @@ class Status_Email extends \WC_Email {
 		parent::__construct();
 	}
 
-	/**
-	 * Default subject.
-	 *
-	 * @return string
-	 */
 	public function get_default_subject() {
 		return __( 'Your {site_title} order #{order_number} is now {status}', 'status-desk' );
 	}
 
-	/**
-	 * Default heading.
-	 *
-	 * @return string
-	 */
 	public function get_default_heading() {
 		return __( 'Your order is now {status}', 'status-desk' );
 	}
 
-	/**
-	 * Default additional content.
-	 *
-	 * @return string
-	 */
 	public function get_default_additional_content() {
 		return __( 'Thanks for shopping with us.', 'status-desk' );
 	}
 
-	/**
-	 * Send the email.
-	 *
-	 * @param int            $order_id Order id.
-	 * @param \WC_Order|bool $order    Order.
-	 * @return void
-	 */
 	public function trigger( $order_id, $order = false ) {
 		$this->sent = false;
 		$this->setup_locale();
@@ -135,13 +72,6 @@ class Status_Email extends \WC_Email {
 			$this->recipient                      = $order->get_billing_email();
 		}
 
-		/**
-		 * Whether this status email should be sent for this order.
-		 *
-		 * @param bool      $send  Send the email.
-		 * @param \WC_Order $order Order.
-		 * @param \WC_Email $email This email.
-		 */
 		$send = $this->object ? (bool) apply_filters( 'status_desk_send_status_email', true, $this->object, $this ) : false;
 
 		if ( $send && $this->is_enabled() && $this->get_recipient() ) {
@@ -151,12 +81,6 @@ class Status_Email extends \WC_Email {
 		$this->restore_locale();
 	}
 
-	/**
-	 * Send now, send later (busy request) or skip (already sent for this order).
-	 *
-	 * @param \WC_Order $order Order.
-	 * @return void
-	 */
 	private function deliver( $order ) {
 		$slug    = $this->status['slug'];
 		$sent_at = $this->force ? 0 : Emails::sent_at( $order, $slug );
@@ -186,32 +110,13 @@ class Status_Email extends \WC_Email {
 		}
 	}
 
-	/**
-	 * Reset the per-request counter.
-	 *
-	 * @return void
-	 */
 	public static function reset_counter() {
 		self::$sent_now = 0;
 	}
 
-	/**
-	 * Template arguments.
-	 *
-	 * @param bool $plain Plain text.
-	 * @return array
-	 */
 	private function template_args( $plain ) {
 		$status = Settings::status( $this->status['slug'] );
 
-		/**
-		 * Filter the status message printed in the customer email (plain text, empty for none).
-		 *
-		 * @param string         $message Message.
-		 * @param array          $status  Managed status.
-		 * @param \WC_Order|null $order   Order (null in some previews).
-		 * @param \WC_Email      $email   This email.
-		 */
 		$message = (string) apply_filters( 'status_desk_email_status_message', '', null !== $status ? $status : $this->status, $this->object instanceof \WC_Order ? $this->object : null, $this );
 
 		return array(
@@ -226,20 +131,10 @@ class Status_Email extends \WC_Email {
 		);
 	}
 
-	/**
-	 * HTML content.
-	 *
-	 * @return string
-	 */
 	public function get_content_html() {
 		return wc_get_template_html( $this->template_html, $this->template_args( false ), '', $this->template_base );
 	}
 
-	/**
-	 * Plain content.
-	 *
-	 * @return string
-	 */
 	public function get_content_plain() {
 		return wc_get_template_html( $this->template_plain, $this->template_args( true ), '', $this->template_base );
 	}

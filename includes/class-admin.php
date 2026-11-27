@@ -1,67 +1,26 @@
 <?php
-/**
- * Admin screen: WooCommerce → Status Desk.
- *
- * @package StatusDesk
- */
 
 namespace StatusDesk;
 
 defined( 'ABSPATH' ) || exit;
 
-/**
- * Admin UI.
- */
 class Admin {
-	/**
-	 * Admin page slug.
-	 */
 	const PAGE = 'status-desk';
 
-	/**
-	 * Rows per page in the managed-status table.
-	 */
 	const PER_PAGE = 20;
 
-	/**
-	 * Show the search box from this many statuses on.
-	 */
 	const SEARCH_FROM = 10;
 
-	/**
-	 * Maximum next-status buttons per status.
-	 */
 	const MAX_NEXT = Settings::MAX_NEXT;
 
-	/**
-	 * The plugin's own page on the author's site.
-	 */
 	const PLUGIN_PAGE = 'https://wedoingood.com/plugins/status-desk/';
 
-	/**
-	 * The plugin's support forum on WordPress.org.
-	 */
 	const SUPPORT_URL = 'https://wordpress.org/support/plugin/status-desk/';
 
-	/**
-	 * Page hook suffix.
-	 *
-	 * @var string
-	 */
 	private $hook = '';
 
-	/**
-	 * Extension fields of the form being saved.
-	 *
-	 * @var array
-	 */
 	private static $extension_fields = array();
 
-	/**
-	 * Register hooks.
-	 *
-	 * @return void
-	 */
 	public function init() {
 		add_action( 'admin_menu', array( $this, 'register_menu' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ) );
@@ -73,11 +32,6 @@ class Admin {
 		add_action( 'admin_post_status_desk_create_example', array( $this, 'handle_create_example' ) );
 	}
 
-	/**
-	 * Tabs: slug => label.
-	 *
-	 * @return array
-	 */
 	public static function tabs() {
 		$tabs = array(
 			'statuses' => __( 'Statuses', 'status-desk' ),
@@ -85,25 +39,14 @@ class Admin {
 			'settings' => __( 'Settings', 'status-desk' ),
 		);
 
-		/**
-		 * Filter the admin tabs.
-		 *
-		 * @param array $tabs Tabs.
-		 */
 		$tabs = (array) apply_filters( 'status_desk_admin_tabs', $tabs );
 
-		// Status Desk Pro stays the last tab, also after tabs added by add-ons.
 		if ( Pro_Notes::tab_visible() ) {
 			$tabs['pro'] = __( 'Status Desk Pro', 'status-desk' );
 		}
 		return $tabs;
 	}
 
-	/**
-	 * Register the submenu under WooCommerce.
-	 *
-	 * @return void
-	 */
 	public function register_menu() {
 		$this->hook = (string) add_submenu_page(
 			'woocommerce',
@@ -119,12 +62,6 @@ class Admin {
 		}
 	}
 
-	/**
-	 * Load WooCommerce admin styles/scripts (help tips, enhanced selects) on the plugin page.
-	 *
-	 * @param array $ids Screen ids.
-	 * @return array
-	 */
 	public function add_screen_id( $ids ) {
 		if ( is_array( $ids ) ) {
 			$ids[] = 'woocommerce_page_' . self::PAGE;
@@ -132,12 +69,6 @@ class Admin {
 		return $ids;
 	}
 
-	/**
-	 * Assets for the plugin page only.
-	 *
-	 * @param string $hook Current admin page hook.
-	 * @return void
-	 */
 	public function enqueue( $hook ) {
 		if ( '' === $this->hook || $hook !== $this->hook ) {
 			return;
@@ -167,11 +98,6 @@ class Admin {
 		wp_add_inline_style( 'status-desk-admin', Orders_List::build_css() );
 	}
 
-	/**
-	 * Help shown in the WordPress "Help" tab at the top of the screen.
-	 *
-	 * @return void
-	 */
 	public function add_contextual_help() {
 		$screen = get_current_screen();
 		if ( ! $screen ) {
@@ -199,13 +125,6 @@ class Admin {
 		);
 	}
 
-	/**
-	 * Base URL of a tab.
-	 *
-	 * @param string $tab  Tab slug.
-	 * @param array  $args Extra query args.
-	 * @return string
-	 */
 	public static function url( $tab = 'statuses', array $args = array() ) {
 		return add_query_arg(
 			array_merge(
@@ -219,12 +138,6 @@ class Admin {
 		);
 	}
 
-	/**
-	 * URL of the orders list filtered by a status, for HPOS and post storage.
-	 *
-	 * @param string $status Status slug without wc- ("trash" for the Trash).
-	 * @return string
-	 */
 	public static function orders_url( $status ) {
 		$status = sanitize_key( (string) $status );
 		$value  = 'trash' === $status ? 'trash' : 'wc-' . $status;
@@ -248,14 +161,7 @@ class Admin {
 		);
 	}
 
-	/**
-	 * WooCommerce-style help tip.
-	 *
-	 * @param string $text Tip text.
-	 * @return string HTML (escaped).
-	 */
 	public static function help_tip( $text ) {
-		// The tooltip renders its text as HTML.
 		$text = Settings::plain_text( $text );
 		if ( function_exists( 'wc_help_tip' ) ) {
 			return wc_help_tip( $text );
@@ -263,21 +169,10 @@ class Admin {
 		return '<span class="woocommerce-help-tip" tabindex="0" aria-label="' . esc_attr( $text ) . '" data-tip="' . esc_attr( $text ) . '"></span>';
 	}
 
-	/**
-	 * Print a help tip, escaped at output.
-	 *
-	 * @param string $text Tip text (plain).
-	 * @return void
-	 */
 	public static function print_help_tip( $text ) {
 		echo wp_kses( self::help_tip( $text ), self::help_tip_html() );
 	}
 
-	/**
-	 * Tags and attributes a help tip may contain (for wp_kses()).
-	 *
-	 * @return array
-	 */
 	public static function help_tip_html() {
 		return array(
 			'span' => array(
@@ -289,22 +184,10 @@ class Admin {
 		);
 	}
 
-	/**
-	 * A query-string value as an unslashed, NOT sanitized string ('' when missing or not a scalar).
-	 *
-	 * @param string $key Key.
-	 * @return string
-	 */
 	public static function query( $key ) {
-		return isset( $_GET[ $key ] ) && is_scalar( $_GET[ $key ] ) ? (string) wp_unslash( $_GET[ $key ] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- read-only view state; every caller sanitizes.
+		return isset( $_GET[ $key ] ) && is_scalar( $_GET[ $key ] ) ? (string) wp_unslash( $_GET[ $key ] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 	}
 
-	/**
-	 * Non-empty keys from a list that was run through sanitize_key().
-	 *
-	 * @param mixed $values Sanitized values.
-	 * @return string[]
-	 */
 	private static function key_list( $values ) {
 		if ( ! is_array( $values ) ) {
 			return array();
@@ -319,20 +202,10 @@ class Admin {
 		);
 	}
 
-	/**
-	 * Fields that extensions add to Status Desk forms (status_desk_ext[<extension>][<field>]), as read by the current handler.
-	 *
-	 * @return array
-	 */
 	public static function extension_fields() {
 		return self::$extension_fields;
 	}
 
-	/**
-	 * Current view on the Statuses tab: list, new or edit.
-	 *
-	 * @return string
-	 */
 	private static function current_view() {
 		if ( '' !== self::query( 'edit' ) ) {
 			return 'edit';
@@ -343,11 +216,6 @@ class Admin {
 		return 'list';
 	}
 
-	/**
-	 * Render the admin page.
-	 *
-	 * @return void
-	 */
 	public function render_page() {
 		if ( ! current_user_can( 'manage_woocommerce' ) ) {
 			wp_die( esc_html__( 'You do not have permission to manage order statuses.', 'status-desk' ) );
@@ -394,24 +262,12 @@ class Admin {
 				}
 				break;
 			default:
-				/**
-				 * Render a custom tab added through status_desk_admin_tabs.
-				 *
-				 * @param string $tab Tab slug.
-				 */
 				do_action( 'status_desk_render_tab', $active_tab );
 		}
 
 		echo '</div>';
 	}
 
-	// Statuses: list view.
-
-	/**
-	 * List of managed statuses, delete confirmation and hints.
-	 *
-	 * @return void
-	 */
 	private function render_statuses_list() {
 		$statuses    = Settings::statuses();
 		$delete_slug = Settings::sanitize_slug( sanitize_key( self::query( 'delete' ) ) );
@@ -437,11 +293,6 @@ class Admin {
 			$this->render_delete_confirmation( $statuses[ $delete_slug ] );
 		}
 
-		/**
-		 * Print content above the list of managed statuses.
-		 *
-		 * @param array $statuses Managed statuses.
-		 */
 		do_action( 'status_desk_before_statuses_list', $statuses );
 
 		Pro_Notes::print_statuses_card( $statuses );
@@ -449,11 +300,6 @@ class Admin {
 		$this->render_status_table( $statuses );
 	}
 
-	/**
-	 * Empty state.
-	 *
-	 * @return void
-	 */
 	private function render_empty_state() {
 		echo '<div class="sdesk-card sdesk-empty">';
 		echo '<h2>' . esc_html__( 'No custom statuses yet', 'status-desk' ) . '</h2>';
@@ -468,12 +314,6 @@ class Admin {
 		echo '</div>';
 	}
 
-	/**
-	 * Delete confirmation panel.
-	 *
-	 * @param array $status Status.
-	 * @return void
-	 */
 	private function render_delete_confirmation( array $status ) {
 		$order_count = Settings::count_orders_with_status( $status['slug'] );
 		$trash_count = Settings::count_trashed_orders_with_status( $status['slug'] );
@@ -543,21 +383,10 @@ class Admin {
 		echo '</form></div>';
 	}
 
-	/**
-	 * Print a status badge (uses the same CSS as the orders list).
-	 *
-	 * @param array $status Status.
-	 * @return void
-	 */
 	private static function print_badge( array $status ) {
 		echo '<mark class="order-status status-' . esc_attr( $status['slug'] ) . '"><span>' . esc_html( $status['label'] ) . '</span></mark>';
 	}
 
-	/**
-	 * Tags and attributes allowed in the Emails column links (for wp_kses()).
-	 *
-	 * @return array
-	 */
 	private static function link_html() {
 		return array(
 			'a' => array(
@@ -568,24 +397,11 @@ class Admin {
 		);
 	}
 
-	/**
-	 * Text of a link in the Emails column: the email name, marked when the email is switched off.
-	 *
-	 * @param string $name Email name, e.g. "Customer".
-	 * @param bool   $on   Whether the email is switched on in WooCommerce.
-	 * @return string Plain text.
-	 */
 	public static function email_link_text( $name, $on ) {
 		/* translators: %s: email name, e.g. Customer */
 		return $on ? (string) $name : sprintf( __( '%s (off)', 'status-desk' ), $name );
 	}
 
-	/**
-	 * Managed statuses table (WordPress list-table markup, responsive).
-	 *
-	 * @param array $statuses Managed statuses.
-	 * @return void
-	 */
 	private function render_status_table( array $statuses ) {
 		$search    = sanitize_text_field( self::query( 'status_search' ) );
 		$page      = max( 1, absint( self::query( 'status_page' ) ) );
@@ -684,12 +500,6 @@ class Admin {
 				$email_links[] = '<a href="' . esc_url( Emails::settings_url( Emails::key( $status['slug'] ) ) ) . '">' . esc_html( self::email_link_text( __( 'Customer', 'status-desk' ), Emails::is_switched_on( Emails::key( $status['slug'] ) ) ) ) . '</a>';
 			}
 
-			/**
-			 * Filter the email links shown in the Emails column of the status list.
-			 *
-			 * @param string[] $email_links Links (escaped HTML).
-			 * @param array    $status      Managed status.
-			 */
 			$email_links = (array) apply_filters( 'status_desk_status_email_links', $email_links, $status );
 
 			/* translators: %s: status label */
@@ -703,11 +513,6 @@ class Admin {
 			echo '<a class="row-title" href="' . esc_url( $edit_url ) . '" aria-label="' . esc_attr( $edit_label ) . '">';
 			self::print_badge( $status );
 			echo '</a>';
-			/**
-			 * Print extra details under the status badge in the status list.
-			 *
-			 * @param array $status Managed status.
-			 */
 			do_action( 'status_desk_status_table_after_badge', $status );
 			echo '<div class="row-actions">';
 			echo '<span class="edit"><a href="' . esc_url( $edit_url ) . '" aria-label="' . esc_attr( $edit_label ) . '">' . esc_html__( 'Edit', 'status-desk' ) . '</a> | </span>';
@@ -758,14 +563,6 @@ class Admin {
 		}
 	}
 
-	// Statuses: add / edit view.
-
-	/**
-	 * Add or edit view.
-	 *
-	 * @param string $view new|edit.
-	 * @return void
-	 */
 	private function render_status_form_view( $view ) {
 		$editing = null;
 		if ( 'edit' === $view ) {
@@ -778,7 +575,6 @@ class Admin {
 			}
 		}
 
-		// Values typed before a validation error are restored once.
 		$key  = 'status_desk_form_' . get_current_user_id();
 		$kept = get_transient( $key );
 		if ( is_array( $kept ) ) {
@@ -788,13 +584,6 @@ class Admin {
 		$this->render_status_form( $editing, is_array( $kept ) ? $kept : null );
 	}
 
-	/**
-	 * Create/edit form.
-	 *
-	 * @param array|null $editing Status being edited or null.
-	 * @param array|null $kept    Values from a failed submit.
-	 * @return void
-	 */
 	private function render_status_form( $editing, $kept = null ) {
 		$is_edit = is_array( $editing );
 		$status  = $is_edit ? $editing : Settings::status_defaults();
@@ -807,7 +596,7 @@ class Admin {
 		$preview = array_merge(
 			$status,
 			array(
-				'slug'  => 'sdesk-preview', // Placeholder slug; admin.js draws the preview.
+				'slug'  => 'sdesk-preview',
 				'label' => '' !== $status['label'] ? $status['label'] : __( 'Preview', 'status-desk' ),
 			)
 		);
@@ -847,7 +636,6 @@ class Admin {
 		}
 		echo '</h2>';
 
-		// Section: name and look.
 		echo '<div class="sdesk-card"><h3>' . esc_html__( 'Name and look', 'status-desk' ) . '</h3>';
 		echo '<table class="form-table" role="presentation"><tbody>';
 
@@ -919,7 +707,6 @@ class Admin {
 		echo '</td></tr>';
 		echo '</tbody></table></div>';
 
-		// Section: behavior.
 		echo '<div class="sdesk-card"><h3>' . esc_html__( 'Order behavior', 'status-desk' ) . '</h3>';
 		echo '<table class="form-table" role="presentation"><tbody><tr><th scope="row">' . esc_html__( 'While an order has this status', 'status-desk' ) . '</th><td>';
 		echo '<fieldset><legend class="screen-reader-text">' . esc_html__( 'Order behavior', 'status-desk' ) . '</legend>';
@@ -953,7 +740,6 @@ class Admin {
 		echo '</select><p class="description">' . esc_html__( 'Where orders with this status go while Status Desk is off. Automatic uses the standard status this one is shown after. A paid status moves only to Processing or Completed.', 'status-desk' ) . '</p></td></tr>';
 		echo '</tbody></table></div>';
 
-		// Section: buttons.
 		echo '<div class="sdesk-card"><h3>' . esc_html__( 'Buttons', 'status-desk' ) . '</h3>';
 		echo '<table class="form-table" role="presentation"><tbody><tr><th scope="row"><label for="sdesk-next">' . esc_html__( 'Next-status buttons', 'status-desk' ) . '</label> ';
 		self::print_help_tip( __( 'One-click buttons to move an order on, e.g. Packed → Shipped. Shown in the Actions column of the orders list and in the order preview.', 'status-desk' ) );
@@ -964,7 +750,6 @@ class Admin {
 		Pro_Notes::print_status_form_note( 'buttons', $status );
 		echo '</td></tr></tbody></table></div>';
 
-		// Section: communication; add-ons may add fields here.
 		$communication = has_action( 'status_desk_status_form_after_fields' ) ? __( 'Customer and team communication', 'status-desk' ) : __( 'Customer communication', 'status-desk' );
 		echo '<div class="sdesk-card"><h3>' . esc_html( $communication ) . '</h3>';
 		echo '<table class="form-table" role="presentation"><tbody>';
@@ -982,13 +767,6 @@ class Admin {
 		}
 		echo '</td></tr>';
 
-		/**
-		 * Print extra fields (table rows) inside the status form.
-		 *
-		 * @param array      $status  Status being edited (defaults when creating).
-		 * @param bool       $is_edit Whether an existing status is edited.
-		 * @param array|null $kept    Raw values from a submit that failed validation, or null.
-		 */
 		do_action( 'status_desk_status_form_after_fields', $status, $is_edit, $kept );
 
 		echo '</tbody></table></div>';
@@ -998,15 +776,6 @@ class Admin {
 		echo '</form>';
 	}
 
-	/**
-	 * Multi-select for next statuses (enhanced with selectWoo when available).
-	 *
-	 * @param string $name     Input name (without []).
-	 * @param string $id       Element id.
-	 * @param array  $selected Selected slugs.
-	 * @param string $exclude  Slug to leave out.
-	 * @return void
-	 */
 	public static function render_next_select( $name, $id, array $selected, $exclude = '' ) {
 		echo '<select multiple class="sdesk-next-select" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '[]" data-max="' . esc_attr( (string) self::MAX_NEXT ) . '">';
 		foreach ( self::status_choices() as $slug => $label ) {
@@ -1018,13 +787,6 @@ class Admin {
 		echo '</select>';
 	}
 
-	// Other tabs.
-
-	/**
-	 * Import statuses registered by other plugins.
-	 *
-	 * @return void
-	 */
 	private function render_import_tab() {
 		$external = Importer::external_statuses();
 		$counts   = Settings::order_counts();
@@ -1065,24 +827,15 @@ class Admin {
 		echo '</form>';
 	}
 
-	/**
-	 * General settings.
-	 *
-	 * @return void
-	 */
 	private function render_settings_tab() {
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		wp_nonce_field( 'status_desk_save_settings' );
 		echo '<input type="hidden" name="action" value="status_desk_save_settings" />';
 
-		// Notifications: who gets which email, and how often.
 		echo '<div class="sdesk-card sdesk-settings-card" id="notifications"><h2>' . esc_html__( 'Notifications', 'status-desk' ) . '</h2>';
 		echo '<p class="description">' . esc_html__( 'Which emails Status Desk sends, to whom, and how often.', 'status-desk' ) . '</p>';
 		echo '<table class="form-table" role="presentation"><tbody>';
 
-		/**
-		 * Print extra rows (table rows) at the top of the Notifications card of the Settings tab.
-		 */
 		do_action( 'status_desk_notification_fields' );
 
 		$sent_for = array();
@@ -1105,32 +858,19 @@ class Admin {
 
 		echo '<tr><th scope="row">' . esc_html__( 'WooCommerce emails', 'status-desk' ) . '</th><td><p>' . esc_html__( 'WooCommerce\'s own emails (New order, Processing order, Completed order…) are set in WooCommerce.', 'status-desk' ) . ' <a href="' . esc_url( admin_url( 'admin.php?page=wc-settings&tab=email' ) ) . '">' . esc_html__( 'WooCommerce → Settings → Emails', 'status-desk' ) . '</a></p></td></tr>';
 
-		/**
-		 * Print extra rows (table rows) at the end of the Notifications card of the Settings tab.
-		 */
 		do_action( 'status_desk_notification_fields_end' );
 		echo '</tbody></table></div>';
 
-		/**
-		 * Print extra cards (.sdesk-card blocks) between Notifications and Plugin data on the Settings tab.
-		 */
 		do_action( 'status_desk_settings_cards' );
 
 		if ( has_action( 'status_desk_settings_fields' ) ) {
-			// Card for add-ons that print plain rows.
 			echo '<div class="sdesk-card sdesk-settings-card"><table class="form-table" role="presentation"><tbody>';
-			/**
-			 * Print extra settings rows (table rows) on the Settings tab.
-			 */
 			do_action( 'status_desk_settings_fields' );
 			echo '</tbody></table></div>';
 		}
 
 		echo '<div class="sdesk-card sdesk-settings-card" id="plugin-data"><h2>' . esc_html__( 'Plugin data', 'status-desk' ) . '</h2><table class="form-table" role="presentation"><tbody>';
 
-		/**
-		 * Print extra rows (table rows) at the top of the Plugin data card of the Settings tab.
-		 */
 		do_action( 'status_desk_settings_data_fields' );
 
 		echo '<tr><th scope="row">' . esc_html__( 'Status Desk data', 'status-desk' ) . ' ';
@@ -1143,11 +883,6 @@ class Admin {
 		echo '</form>';
 	}
 
-	/**
-	 * Help content (translatable), shown in the WordPress Help tab.
-	 *
-	 * @return array
-	 */
 	public static function help_sections() {
 		$sections = array(
 			array(
@@ -1186,21 +921,9 @@ class Admin {
 			),
 		);
 
-		/**
-		 * Filter the help sections (WordPress Help tab of the Status Desk screen).
-		 *
-		 * @param array $sections Sections: array( 'title' => string, 'paragraphs' => string[] ).
-		 */
 		return (array) apply_filters( 'status_desk_help_sections', $sections );
 	}
 
-	// Handlers.
-
-	/**
-	 * Save create/edit form.
-	 *
-	 * @return void
-	 */
 	public function handle_save_status() {
 		check_admin_referer( 'status_desk_save_status' );
 		$this->assert_capability();
@@ -1224,13 +947,6 @@ class Admin {
 
 		self::$extension_fields = isset( $_POST['status_desk_ext'] ) && is_array( $_POST['status_desk_ext'] ) ? map_deep( wp_unslash( $_POST['status_desk_ext'] ), 'sanitize_textarea_field' ) : array();
 
-		/**
-		 * Filter the raw status values read from the form, before saving.
-		 *
-		 * @param array  $raw  Raw values.
-		 * @param array  $ext  Extension fields, see Admin::extension_fields().
-		 * @param string $mode create|edit.
-		 */
 		$raw    = apply_filters( 'status_desk_status_form_values', $raw, self::$extension_fields, $mode );
 		$status = Settings::sanitize_status( $raw );
 		$back   = 'edit' === $mode ? array( 'edit' => $status['slug'] ) : array( 'action' => 'new' );
@@ -1274,15 +990,6 @@ class Admin {
 		$this->redirect( 'statuses', array( 'highlight' => $saved ), 'sdesk-status-' . $saved );
 	}
 
-	/**
-	 * Keep the typed values, show an error and go back to the form.
-	 *
-	 * @param string $message Error.
-	 * @param array  $raw     Typed values.
-	 * @param array  $back    Return args.
-	 * @param string $field   Field the error belongs to (label, slug, position_after) or ''.
-	 * @return void
-	 */
 	private function fail( $message, array $raw, array $back, $field = '' ) {
 		$raw['_error_field'] = sanitize_key( $field );
 		$raw['_error']       = $message;
@@ -1291,11 +998,6 @@ class Admin {
 		$this->redirect( 'statuses', $back );
 	}
 
-	/**
-	 * Delete a managed status.
-	 *
-	 * @return void
-	 */
 	public function handle_delete_status() {
 		check_admin_referer( 'status_desk_delete_status' );
 		$this->assert_capability();
@@ -1343,11 +1045,6 @@ class Admin {
 		$this->redirect( 'statuses', $return );
 	}
 
-	/**
-	 * Import statuses.
-	 *
-	 * @return void
-	 */
 	public function handle_import() {
 		check_admin_referer( 'status_desk_import' );
 		$this->assert_capability();
@@ -1388,11 +1085,6 @@ class Admin {
 		$this->redirect( 'statuses' );
 	}
 
-	/**
-	 * Save general settings.
-	 *
-	 * @return void
-	 */
 	public function handle_save_settings() {
 		check_admin_referer( 'status_desk_save_settings' );
 		$this->assert_capability();
@@ -1406,24 +1098,13 @@ class Admin {
 
 		self::$extension_fields = isset( $_POST['status_desk_ext'] ) && is_array( $_POST['status_desk_ext'] ) ? map_deep( wp_unslash( $_POST['status_desk_ext'] ), 'sanitize_textarea_field' ) : array();
 
-		// Default notice; add-ons may replace it.
 		$this->set_notice( __( 'Settings saved.', 'status-desk' ) );
 
-		/**
-		 * Fires when the Settings tab form is saved (nonce and capability already checked).
-		 *
-		 * @param array $ext Extension fields, see Admin::extension_fields().
-		 */
 		do_action( 'status_desk_settings_saved', self::$extension_fields );
 
 		$this->redirect( 'settings' );
 	}
 
-	/**
-	 * Create the example workflow Packed → Shipped.
-	 *
-	 * @return void
-	 */
 	public function handle_create_example() {
 		check_admin_referer( 'status_desk_create_example' );
 		$this->assert_capability();
@@ -1461,11 +1142,6 @@ class Admin {
 		}
 
 		if ( ! empty( $created ) ) {
-			/**
-			 * Fires after the example statuses were created.
-			 *
-			 * @param string[] $created Slugs created.
-			 */
 			do_action( 'status_desk_example_created', $created );
 		}
 
@@ -1477,13 +1153,6 @@ class Admin {
 		$this->redirect( 'statuses' );
 	}
 
-	// Helpers.
-
-	/**
-	 * All statuses (core + other plugins + managed) for dropdowns.
-	 *
-	 * @return array slug without wc- => label
-	 */
 	public static function status_choices() {
 		$choices = array();
 
@@ -1502,12 +1171,6 @@ class Admin {
 		return $choices;
 	}
 
-	/**
-	 * Prevent creating a status another plugin or core already owns.
-	 *
-	 * @param string $slug Raw slug.
-	 * @return string Error message or empty string.
-	 */
 	private function validate_external_status_collision( $slug ) {
 		$slug = Settings::sanitize_slug( $slug );
 		if ( '' === $slug || ! function_exists( 'wc_get_order_statuses' ) ) {
@@ -1518,7 +1181,6 @@ class Admin {
 			return '';
 		}
 
-		// Built-in WooCommerce statuses are rejected by Settings.
 		if ( Settings::is_protected_slug( $slug ) ) {
 			return '';
 		}
@@ -1530,35 +1192,16 @@ class Admin {
 		return '';
 	}
 
-	/**
-	 * Capability guard.
-	 *
-	 * @return void
-	 */
 	private function assert_capability() {
 		if ( ! current_user_can( 'manage_woocommerce' ) ) {
 			wp_die( esc_html__( 'You do not have permission to manage order statuses.', 'status-desk' ), 403 );
 		}
 	}
 
-	/**
-	 * One-time admin notice.
-	 *
-	 * @param string $message Notice text.
-	 * @param string $type    success|error|warning.
-	 * @return void
-	 */
 	private function set_notice( $message, $type = 'success' ) {
 		self::flash( $message, $type );
 	}
 
-	/**
-	 * Store a notice shown once on the next load of the Status Desk screen.
-	 *
-	 * @param string $message Notice text.
-	 * @param string $type    success|error|warning.
-	 * @return void
-	 */
 	public static function flash( $message, $type = 'success' ) {
 		set_transient(
 			'status_desk_notice_' . get_current_user_id(),
@@ -1570,11 +1213,6 @@ class Admin {
 		);
 	}
 
-	/**
-	 * Print and clear the stored notice.
-	 *
-	 * @return void
-	 */
 	private function render_notice() {
 		$key    = 'status_desk_notice_' . get_current_user_id();
 		$notice = get_transient( $key );
@@ -1588,15 +1226,6 @@ class Admin {
 		echo '<div class="notice notice-' . esc_attr( $type ) . ' is-dismissible"' . ( 'error' === $type ? ' role="alert"' : '' ) . '><p>' . esc_html( (string) $notice['message'] ) . '</p></div>';
 	}
 
-	/**
-	 * Redirect back to a tab.
-	 *
-	 * @param string $tab    Tab slug.
-	 * @param array  $args   Extra args.
-	 * @param string $anchor Optional element id to jump to.
-	 * @return void
-	 * @phpstan-return never
-	 */
 	private function redirect( $tab = 'statuses', array $args = array(), $anchor = '' ) {
 		$args = array_filter(
 			$args,

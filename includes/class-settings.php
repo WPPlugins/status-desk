@@ -1,57 +1,22 @@
 <?php
-/**
- * Settings and status persistence.
- *
- * @package StatusDesk
- */
 
 namespace StatusDesk;
 
 defined( 'ABSPATH' ) || exit;
 
-/**
- * Settings helper.
- */
 class Settings {
-	/**
-	 * Maximum custom slug length without the "wc-" prefix.
-	 */
 	const MAX_SLUG_LENGTH = 17;
 
-	/**
-	 * Maximum length of multi-line notes (helper for extensions).
-	 */
 	const MAX_NOTE_LENGTH = 1000;
 
-	/**
-	 * Maximum length of a status label.
-	 */
 	const MAX_LABEL_LENGTH = 100;
 
-	/**
-	 * Maximum next-status buttons per status.
-	 */
 	const MAX_NEXT = 5;
 
-	/**
-	 * Request-level cache of the sanitized settings.
-	 *
-	 * @var array|null
-	 */
 	private static $cache = null;
 
-	/**
-	 * Changes whenever the cached settings change (for derived per-request caches).
-	 *
-	 * @var int
-	 */
 	private static $revision = 0;
 
-	/**
-	 * Default settings.
-	 *
-	 * @return array
-	 */
 	public static function defaults() {
 		return array(
 			'statuses'            => array(),
@@ -60,11 +25,6 @@ class Settings {
 		);
 	}
 
-	/**
-	 * Default values for one status row.
-	 *
-	 * @return array
-	 */
 	public static function status_defaults() {
 		return array(
 			'slug'               => '',
@@ -83,11 +43,6 @@ class Settings {
 		);
 	}
 
-	/**
-	 * Get saved settings merged with defaults.
-	 *
-	 * @return array
-	 */
 	public static function get() {
 		if ( null !== self::$cache ) {
 			return self::$cache;
@@ -103,12 +58,6 @@ class Settings {
 		return self::$cache;
 	}
 
-	/**
-	 * Persist settings.
-	 *
-	 * @param array $settings Raw settings.
-	 * @return void
-	 */
 	public static function update( array $settings ) {
 		$clean = self::sanitize( $settings );
 		update_option( STATUS_DESK_OPTION, $clean, true );
@@ -116,31 +65,15 @@ class Settings {
 		++self::$revision;
 	}
 
-	/**
-	 * Drop the request cache.
-	 *
-	 * @return void
-	 */
 	public static function flush_cache() {
 		self::$cache = null;
 		++self::$revision;
 	}
 
-	/**
-	 * Revision of the cached settings in this request; changes on every update or flush.
-	 *
-	 * @return int
-	 */
 	public static function revision() {
 		return self::$revision;
 	}
 
-	/**
-	 * Sanitize the full settings payload.
-	 *
-	 * @param array $settings Raw settings.
-	 * @return array
-	 */
 	public static function sanitize( array $settings ) {
 		$clean = self::defaults();
 
@@ -158,18 +91,11 @@ class Settings {
 		}
 
 		$clean['delete_on_remove'] = empty( $settings['delete_on_remove'] ) ? 0 : 1;
-		// On unless switched off.
 		$clean['customer_email_once'] = array_key_exists( 'customer_email_once', $settings ) && empty( $settings['customer_email_once'] ) ? 0 : 1;
 
 		return $clean;
 	}
 
-	/**
-	 * Sanitize one status row.
-	 *
-	 * @param array $status Raw status.
-	 * @return array
-	 */
 	public static function sanitize_status( array $status ) {
 		$label = self::sanitize_label( $status['label'] ?? '' );
 		$slug  = isset( $status['slug'] ) && is_scalar( $status['slug'] ) ? self::sanitize_slug( $status['slug'] ) : '';
@@ -200,17 +126,10 @@ class Settings {
 			'email_customer'     => empty( $status['email_customer'] ) ? 0 : 1,
 			'fallback'           => isset( $status['fallback'] ) && is_scalar( $status['fallback'] ) && in_array( (string) $status['fallback'], Pause::TARGETS, true ) ? (string) $status['fallback'] : '',
 		);
-		// A paid status can only move to a paid standard status.
 		if ( $clean['is_paid'] && ! in_array( $clean['fallback'], array( '', 'processing', 'completed' ), true ) ) {
 			$clean['fallback'] = '';
 		}
 
-		/**
-		 * Filter a sanitized status row; keys outside the status row are dropped afterwards.
-		 *
-		 * @param array $clean  Sanitized status.
-		 * @param array $status Raw status.
-		 */
 		$filtered = apply_filters( 'status_desk_sanitize_status', $clean, $status );
 		if ( ! is_array( $filtered ) ) {
 			return $clean;
@@ -227,23 +146,11 @@ class Settings {
 		return $merged;
 	}
 
-	/**
-	 * Sanitize a status label: one line of plain text, at most MAX_LABEL_LENGTH characters.
-	 *
-	 * @param mixed $label Raw label.
-	 * @return string
-	 */
 	public static function sanitize_label( $label ) {
 		$label = self::plain_text( $label );
 		return function_exists( 'mb_substr' ) ? mb_substr( $label, 0, self::MAX_LABEL_LENGTH ) : (string) substr( $label, 0, self::MAX_LABEL_LENGTH );
 	}
 
-	/**
-	 * Sanitize a multi-line note.
-	 *
-	 * @param mixed $note Raw note.
-	 * @return string
-	 */
 	public static function sanitize_note( $note ) {
 		$note = self::plain_text( $note, true );
 		if ( function_exists( 'mb_substr' ) ) {
@@ -252,13 +159,6 @@ class Settings {
 		return (string) substr( $note, 0, self::MAX_NOTE_LENGTH );
 	}
 
-	/**
-	 * Plain text from a value that may contain markup, also when the markup is written as HTML entities.
-	 *
-	 * @param mixed $value     Raw value.
-	 * @param bool  $multiline Keep line breaks (notes).
-	 * @return string Empty when the value is not a scalar or does not settle.
-	 */
 	public static function plain_text( $value, $multiline = false ) {
 		if ( ! is_scalar( $value ) ) {
 			return '';
@@ -283,12 +183,6 @@ class Settings {
 		return '';
 	}
 
-	/**
-	 * Sanitize a hex color (#rgb or #rrggbb).
-	 *
-	 * @param mixed $color Raw color.
-	 * @return string Lowercase hex color or empty string.
-	 */
 	public static function sanitize_color( $color ) {
 		$color = strtolower( trim( (string) $color ) );
 		if ( preg_match( '/^#([a-f0-9]{3}){1,2}$/', $color ) ) {
@@ -297,13 +191,6 @@ class Settings {
 		return '';
 	}
 
-	/**
-	 * Sanitize a list of next-status slugs.
-	 *
-	 * @param mixed  $next Raw list.
-	 * @param string $exclude Slug of the status that owns the list (excluded).
-	 * @return array
-	 */
 	public static function sanitize_next_statuses( $next, $exclude = '' ) {
 		if ( is_string( $next ) ) {
 			$next = '' === $next ? array() : explode( ',', $next );
@@ -327,12 +214,6 @@ class Settings {
 		return array_slice( array_values( array_unique( $clean ) ), 0, self::MAX_NEXT );
 	}
 
-	/**
-	 * Sanitize custom status slug.
-	 *
-	 * @param mixed $slug Raw slug.
-	 * @return string
-	 */
 	public static function sanitize_slug( $slug ) {
 		$slug = strtolower( remove_accents( sanitize_text_field( (string) $slug ) ) );
 		$slug = (string) preg_replace( '/^wc-/', '', $slug );
@@ -342,12 +223,6 @@ class Settings {
 		return trim( (string) substr( $slug, 0, self::MAX_SLUG_LENGTH ), '-_' );
 	}
 
-	/**
-	 * Sanitize an order status slug that can reference core or custom statuses.
-	 *
-	 * @param mixed $slug Raw slug.
-	 * @return string
-	 */
 	public static function sanitize_order_status_slug( $slug ) {
 		$slug = strtolower( sanitize_text_field( (string) $slug ) );
 		$slug = (string) preg_replace( '/^wc-/', '', $slug );
@@ -357,11 +232,6 @@ class Settings {
 		return '' !== $slug ? (string) substr( $slug, 0, self::MAX_SLUG_LENGTH ) : 'processing';
 	}
 
-	/**
-	 * Protected WooCommerce statuses that this plugin must not override.
-	 *
-	 * @return array
-	 */
 	public static function protected_slugs() {
 		return array(
 			'pending',
@@ -378,42 +248,20 @@ class Settings {
 		);
 	}
 
-	/**
-	 * Built-in statuses that can carry next-status buttons.
-	 *
-	 * @return array
-	 */
 	public static function workflow_core_slugs() {
 		return array( 'pending', 'processing', 'on-hold', 'completed', 'cancelled', 'refunded', 'failed' );
 	}
 
-	/**
-	 * Check if a slug is built-in/protected.
-	 *
-	 * @param string $slug Status slug without wc- prefix.
-	 * @return bool
-	 */
 	public static function is_protected_slug( $slug ) {
 		return in_array( self::sanitize_order_status_slug( $slug ), self::protected_slugs(), true );
 	}
 
-	/**
-	 * Managed custom statuses.
-	 *
-	 * @return array
-	 */
 	public static function statuses() {
 		$settings = self::get();
 
 		return is_array( $settings['statuses'] ) ? $settings['statuses'] : array();
 	}
 
-	/**
-	 * One managed status or null.
-	 *
-	 * @param string $slug Status slug (with or without wc-).
-	 * @return array|null
-	 */
 	public static function status( $slug ) {
 		$slug     = self::sanitize_order_status_slug( $slug );
 		$statuses = self::statuses();
@@ -421,11 +269,6 @@ class Settings {
 		return isset( $statuses[ $slug ] ) ? $statuses[ $slug ] : null;
 	}
 
-	/**
-	 * Managed statuses that count as a placed order (all except those awaiting payment).
-	 *
-	 * @return string[]
-	 */
 	public static function new_order_statuses() {
 		$slugs = array();
 		foreach ( self::statuses() as $status ) {
@@ -437,46 +280,21 @@ class Settings {
 		return $slugs;
 	}
 
-	/**
-	 * Next-status buttons for any status.
-	 *
-	 * @param string $slug Status slug.
-	 * @return array
-	 */
 	public static function next_statuses_for( $slug ) {
 		$slug   = self::sanitize_order_status_slug( $slug );
 		$status = self::status( $slug );
 		$next   = null !== $status ? $status['next_statuses'] : array();
 
-		/**
-		 * Filter the next-status buttons of a status.
-		 *
-		 * @param string[] $next       Target status slugs (without wc-).
-		 * @param string   $slug       Status slug.
-		 * @param bool     $is_managed Whether the status is managed by Status Desk.
-		 */
 		$next = apply_filters( 'status_desk_next_statuses', $next, $slug, null !== $status );
 
 		return self::sanitize_next_statuses( is_array( $next ) ? $next : array(), $slug );
 	}
 
-	/**
-	 * Read a general flag.
-	 *
-	 * @param string $key Setting key.
-	 * @return mixed
-	 */
 	public static function flag( $key ) {
 		$settings = self::get();
 		return $settings[ $key ] ?? null;
 	}
 
-	/**
-	 * Merge and save top-level settings (not statuses).
-	 *
-	 * @param array $values Values to merge.
-	 * @return void
-	 */
 	public static function update_general( array $values ) {
 		$settings = self::get();
 		foreach ( array( 'delete_on_remove', 'customer_email_once' ) as $key ) {
@@ -487,12 +305,6 @@ class Settings {
 		self::update( $settings );
 	}
 
-	/**
-	 * Add a status.
-	 *
-	 * @param array $status Raw status.
-	 * @return array
-	 */
 	public static function create_status( array $status ) {
 		$raw      = $status;
 		$status   = self::sanitize_status( $status );
@@ -522,13 +334,6 @@ class Settings {
 		$settings['statuses'][ $status['slug'] ] = $status;
 		self::update( $settings );
 
-		/**
-		 * Fires after a managed status was created or updated.
-		 *
-		 * @param string $slug   Status slug.
-		 * @param array  $status Stored status.
-		 * @param array  $raw    Raw values as submitted (extensions read their own fields here).
-		 */
 		do_action( 'status_desk_status_saved', $status['slug'], $status, $raw );
 
 		return array(
@@ -537,13 +342,6 @@ class Settings {
 		);
 	}
 
-	/**
-	 * Update an existing status without changing its slug.
-	 *
-	 * @param string $slug Existing status slug.
-	 * @param array  $status Raw status values.
-	 * @return array
-	 */
 	public static function update_status( $slug, array $status ) {
 		$slug     = self::sanitize_slug( $slug );
 		$settings = self::get();
@@ -573,7 +371,6 @@ class Settings {
 		$settings['statuses'][ $slug ] = $status;
 		self::update( $settings );
 
-		/** This action is documented in includes/class-settings.php */
 		do_action( 'status_desk_status_saved', $slug, $status, $raw );
 
 		return array(
@@ -582,12 +379,6 @@ class Settings {
 		);
 	}
 
-	/**
-	 * Validate a sanitized status.
-	 *
-	 * @param array $status Sanitized status.
-	 * @return array Field (label, slug, position_after) => message.
-	 */
 	private static function validate_status( array $status ) {
 		$errors = array();
 
@@ -608,14 +399,6 @@ class Settings {
 		return $errors;
 	}
 
-	/**
-	 * Check whether a position change creates a managed-status cycle.
-	 *
-	 * @param string $slug Status being saved.
-	 * @param string $position_after Proposed parent status.
-	 * @param array  $statuses Existing managed statuses.
-	 * @return bool
-	 */
 	public static function would_create_position_cycle( $slug, $position_after, array $statuses ) {
 		$slug           = self::sanitize_slug( $slug );
 		$position_after = self::sanitize_order_status_slug( $position_after );
@@ -637,12 +420,6 @@ class Settings {
 		return false;
 	}
 
-	/**
-	 * Delete a managed status only when no orders (including trashed ones) use it.
-	 *
-	 * @param string $slug Status slug without wc- prefix.
-	 * @return array
-	 */
 	public static function delete_status( $slug ) {
 		$slug     = self::sanitize_slug( $slug );
 		$settings = self::get();
@@ -703,11 +480,6 @@ class Settings {
 		unset( $settings['statuses'][ $slug ] );
 		self::update( $settings );
 
-		/**
-		 * Fires after a managed status was deleted.
-		 *
-		 * @param string $slug Status slug.
-		 */
 		do_action( 'status_desk_status_deleted', $slug );
 
 		return array(
@@ -717,12 +489,6 @@ class Settings {
 		);
 	}
 
-	/**
-	 * Count orders currently using a status.
-	 *
-	 * @param string $slug Status slug without wc- prefix.
-	 * @return int
-	 */
 	public static function count_orders_with_status( $slug ) {
 		$slug = self::sanitize_order_status_slug( $slug );
 
@@ -738,9 +504,8 @@ class Settings {
 			);
 		}
 
-		// Post storage: count in the posts table directly.
 		global $wpdb;
-		$count = $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- admin-only count, must not be cached.
+		$count = $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 			$wpdb->prepare(
 				"SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type = 'shop_order' AND post_status = %s",
 				'wc-' . $slug
@@ -750,11 +515,6 @@ class Settings {
 		return absint( $count );
 	}
 
-	/**
-	 * Number of orders per status (slug without wc- => count), for display.
-	 *
-	 * @return array<string,int>
-	 */
 	public static function order_counts() {
 		$counts = array();
 		if ( class_exists( '\Automattic\WooCommerce\Utilities\OrderUtil' ) && method_exists( '\Automattic\WooCommerce\Utilities\OrderUtil', 'get_count_for_type' ) ) { // @phpstan-ignore function.alreadyNarrowedType (get_count_for_type() needs WooCommerce 8.7+.)
@@ -769,55 +529,24 @@ class Settings {
 		return $counts;
 	}
 
-	/**
-	 * Whether WooCommerce uses HPOS for orders.
-	 *
-	 * @return bool
-	 */
 	public static function hpos_enabled() {
 		return class_exists( '\Automattic\WooCommerce\Utilities\OrderUtil' ) && \Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled();
 	}
 
-	/**
-	 * Count trashed orders whose pre-trash status was this status.
-	 *
-	 * @param string $slug Status slug without wc- prefix.
-	 * @return int
-	 */
 	public static function count_trashed_orders_with_status( $slug ) {
 		return self::trashed_order_total( $slug );
 	}
 
-	/**
-	 * Ids of trashed orders whose pre-trash status was this status.
-	 *
-	 * @param string $slug  Status slug without wc- prefix.
-	 * @param int    $limit Maximum ids (1–500).
-	 * @return int[]
-	 */
 	public static function trashed_order_ids_with_status( $slug, $limit = 100 ) {
 		$result = self::trashed_query( $slug, min( 500, max( 1, (int) $limit ) ) );
 		return $result['ids'];
 	}
 
-	/**
-	 * Total number of trashed orders with this pre-trash status.
-	 *
-	 * @param string $slug Status slug.
-	 * @return int
-	 */
 	private static function trashed_order_total( $slug ) {
 		$result = self::trashed_query( $slug, 1 );
 		return $result['total'];
 	}
 
-	/**
-	 * Query trashed orders by their pre-trash status, for HPOS and post storage.
-	 *
-	 * @param string $slug  Status slug.
-	 * @param int    $limit Limit.
-	 * @return array { ids: int[], total: int }
-	 */
 	private static function trashed_query( $slug, $limit ) {
 		$slug  = self::sanitize_order_status_slug( $slug );
 		$empty = array(
@@ -837,7 +566,7 @@ class Settings {
 					'limit'      => $limit,
 					'paginate'   => true,
 					'return'     => 'ids',
-					'meta_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- admin only, small limit.
+					'meta_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
 						array(
 							'key'   => '_wp_trash_meta_status',
 							'value' => 'wc-' . $slug,
@@ -860,8 +589,8 @@ class Settings {
 				'fields'                 => 'ids',
 				'update_post_meta_cache' => false,
 				'update_post_term_cache' => false,
-				'meta_key'               => '_wp_trash_meta_status', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- admin only, small limit.
-				'meta_value'             => 'wc-' . $slug, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- admin only, small limit.
+				'meta_key'               => '_wp_trash_meta_status', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+				'meta_value'             => 'wc-' . $slug, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
 			)
 		);
 
@@ -876,12 +605,6 @@ class Settings {
 		);
 	}
 
-	/**
-	 * Run a paginated wc_get_orders count query.
-	 *
-	 * @param array $args Query args.
-	 * @return int
-	 */
 	private static function count_query( array $args ) {
 		$query = wc_get_orders(
 			array_merge(

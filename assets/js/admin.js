@@ -1,4 +1,3 @@
-/* Status Desk admin page: color picker, icon picker, live badge preview, enhanced selects, help tips, unsaved-changes warning. */
 ( function ( $ ) {
 	'use strict';
 
@@ -21,7 +20,6 @@
 			return '';
 		}
 		var l = luminance( hex );
-		// Black or white, whichever has the higher WCAG contrast.
 		return 1.05 / ( l + 0.05 ) >= ( l + 0.05 ) / 0.05 ? '#ffffff' : '#000000';
 	}
 
@@ -81,7 +79,6 @@
 				delay: 200,
 				keepAlive: true
 			} );
-			// Keyboard users: open the tip on focus, like on hover.
 			$( '.sdesk-wrap' ).on( 'focus', '.woocommerce-help-tip', function () {
 				$( this ).trigger( 'mouseover' );
 			} ).on( 'blur', '.woocommerce-help-tip', function () {
@@ -89,7 +86,6 @@
 			} );
 		}
 
-		// Disable "Customer can pay" while the status counts as paid.
 		var $paid = $( '#sdesk-is_paid' );
 		var $pay = $( '#sdesk-needs_payment' );
 		function syncPayment() {
@@ -102,12 +98,10 @@
 			syncPayment();
 		}
 
-		// Warn before leaving the status form with unsaved changes.
 		var $form = $( '#sdesk-status-form' );
 		if ( $form.length ) {
 			var initial = null;
 			setTimeout( function () {
-				// Restored values after a validation error count as unsaved.
 				initial = $( '.sdesk-field-error' ).length ? '' : $form.serialize();
 			}, 0 );
 			$form.on( 'submit', function () {

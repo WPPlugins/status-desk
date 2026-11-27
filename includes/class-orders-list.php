@@ -1,28 +1,12 @@
 <?php
-/**
- * Orders screens: colors, icons, bulk actions, next-status buttons.
- *
- * @package StatusDesk
- */
 
 namespace StatusDesk;
 
 defined( 'ABSPATH' ) || exit;
 
-/**
- * Orders list integration.
- */
 class Orders_List {
-	/**
-	 * Action key prefix for next-status buttons.
-	 */
 	const ACTION_PREFIX = 'sdesk-';
 
-	/**
-	 * Register hooks.
-	 *
-	 * @return void
-	 */
 	public function init() {
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_styles' ) );
 		add_filter( 'bulk_actions-edit-shop_order', array( $this, 'add_bulk_actions' ), 20 );
@@ -34,29 +18,14 @@ class Orders_List {
 		add_action( 'admin_post_status_desk_dismiss_actions_notice', array( $this, 'handle_dismiss_notice' ) );
 	}
 
-	/**
-	 * Screen ids of the orders list (HPOS and posts screen).
-	 *
-	 * @return array
-	 */
 	public static function list_screen_ids() {
 		return array( 'woocommerce_page_wc-orders', 'edit-shop_order' );
 	}
 
-	/**
-	 * Whether any next-status buttons are configured.
-	 *
-	 * @return bool
-	 */
 	public static function has_buttons() {
 		return ! empty( self::statuses_with_buttons() );
 	}
 
-	/**
-	 * Next-status buttons of every status that can carry them (managed and built-in).
-	 *
-	 * @return array slug => target slugs
-	 */
 	public static function statuses_with_buttons() {
 		$all = array();
 		foreach ( array_merge( array_keys( Settings::statuses() ), Settings::workflow_core_slugs() ) as $slug ) {
@@ -68,26 +37,15 @@ class Orders_List {
 		return $all;
 	}
 
-	/**
-	 * Whether the current user has the Actions column hidden on the orders list.
-	 *
-	 * @return bool
-	 */
 	public static function actions_column_hidden() {
 		$screen_id = Settings::hpos_enabled() ? 'woocommerce_page_wc-orders' : 'edit-shop_order';
 		$hidden    = get_user_option( 'manage' . $screen_id . 'columnshidden' );
 		if ( ! is_array( $hidden ) ) {
-			return true; // Hidden by default.
+			return true;
 		}
 		return in_array( 'wc_actions', $hidden, true );
 	}
 
-	/**
-	 * URL that turns the Actions column on and returns to $return_url.
-	 *
-	 * @param string $return_url Return URL.
-	 * @return string
-	 */
 	public static function show_actions_url( $return_url ) {
 		return wp_nonce_url(
 			add_query_arg(
@@ -101,17 +59,11 @@ class Orders_List {
 		);
 	}
 
-	/**
-	 * One-time, dismissible hint on the orders list when buttons exist but the column is hidden.
-	 *
-	 * @return void
-	 */
 	public function maybe_actions_column_notice() {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
 		if ( ! $screen || ! in_array( $screen->id, self::list_screen_ids(), true ) || ! current_user_can( 'edit_shop_orders' ) ) {
 			return;
 		}
-		// Skip the HPOS order edit and new-order screens.
 		if ( in_array( Admin::query( 'action' ), array( 'edit', 'new' ), true ) ) {
 			return;
 		}
@@ -129,11 +81,6 @@ class Orders_List {
 		echo '</p></div>';
 	}
 
-	/**
-	 * Unhide the Actions column for the current user (both order screens).
-	 *
-	 * @return void
-	 */
 	public function handle_show_actions() {
 		check_admin_referer( 'status_desk_show_actions' );
 		if ( ! current_user_can( 'edit_shop_orders' ) ) {
@@ -155,11 +102,6 @@ class Orders_List {
 		exit;
 	}
 
-	/**
-	 * Hide the orders-list hint for the current user.
-	 *
-	 * @return void
-	 */
 	public function handle_dismiss_notice() {
 		check_admin_referer( 'status_desk_dismiss_actions_notice' );
 		if ( ! current_user_can( 'edit_shop_orders' ) ) {
@@ -170,11 +112,6 @@ class Orders_List {
 		exit;
 	}
 
-	/**
-	 * Screen ids of WooCommerce order screens (list and edit, HPOS and posts screens).
-	 *
-	 * @return array
-	 */
 	public static function order_screen_ids() {
 		$ids = array( 'edit-shop_order', 'shop_order', 'woocommerce_page_wc-orders' );
 		if ( function_exists( 'wc_get_page_screen_id' ) ) {
@@ -183,11 +120,6 @@ class Orders_List {
 		return array_values( array_unique( array_filter( $ids ) ) );
 	}
 
-	/**
-	 * Print badge and button styles on order screens.
-	 *
-	 * @return void
-	 */
 	public function enqueue_styles() {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
 		if ( ! $screen || ! in_array( $screen->id, self::order_screen_ids(), true ) ) {
@@ -204,11 +136,6 @@ class Orders_List {
 		wp_add_inline_style( 'status-desk-orders', $css );
 	}
 
-	/**
-	 * Build CSS for badges and action buttons.
-	 *
-	 * @return string
-	 */
 	public static function build_css() {
 		$css     = '';
 		$targets = array();
@@ -216,7 +143,7 @@ class Orders_List {
 		foreach ( Settings::statuses() as $status ) {
 			$slug = (string) $status['slug'];
 			if ( ! preg_match( '/^[a-z0-9_-]+$/', $slug ) ) {
-				continue; // Only safe slug characters in CSS.
+				continue;
 			}
 			$status['color'] = Settings::sanitize_color( $status['color'] ?? '' );
 			$status['icon']  = Icons::exists( $status['icon'] ?? '' ) ? $status['icon'] : '';
@@ -258,12 +185,6 @@ class Orders_List {
 		return $css;
 	}
 
-	/**
-	 * Icon used on the button that moves an order to $target.
-	 *
-	 * @param string $target Target status slug.
-	 * @return string Icon key.
-	 */
 	public static function button_icon( $target ) {
 		$status = Settings::status( $target );
 		if ( null !== $status && '' !== $status['icon'] ) {
@@ -283,12 +204,6 @@ class Orders_List {
 		return $core[ $target ] ?? 'flag';
 	}
 
-	/**
-	 * Black or white text depending on the background (WCAG AA for normal text).
-	 *
-	 * @param string $hex Background color.
-	 * @return string
-	 */
 	public static function contrast_color( $hex ) {
 		$hex = ltrim( (string) $hex, '#' );
 		if ( 3 === strlen( $hex ) ) {
@@ -300,19 +215,12 @@ class Orders_List {
 
 		$luminance = self::luminance( $hex );
 
-		// WCAG contrast ratio against white and against black.
 		$with_white = 1.05 / ( $luminance + 0.05 );
 		$with_black = ( $luminance + 0.05 ) / 0.05;
 
 		return $with_white >= $with_black ? '#ffffff' : '#000000';
 	}
 
-	/**
-	 * WCAG relative luminance of a 6-digit hex color (without #).
-	 *
-	 * @param string $hex Color.
-	 * @return float
-	 */
 	private static function luminance( $hex ) {
 		$channels = array();
 		foreach ( array( 0, 2, 4 ) as $offset ) {
@@ -323,12 +231,6 @@ class Orders_List {
 		return 0.2126 * $channels[0] + 0.7152 * $channels[1] + 0.0722 * $channels[2];
 	}
 
-	/**
-	 * "Change status to …" bulk actions for managed statuses.
-	 *
-	 * @param array $actions Bulk actions.
-	 * @return array
-	 */
 	public function add_bulk_actions( $actions ) {
 		if ( ! is_array( $actions ) || isset( $actions['untrash'] ) ) {
 			return $actions;
@@ -336,7 +238,6 @@ class Orders_List {
 
 		$extra = array();
 		foreach ( Settings::statuses() as $status ) {
-			// Escape the label for the bulk actions menu.
 			$extra[ 'mark_' . $status['slug'] ] = esc_html(
 				sprintf(
 					/* translators: %s: order status label */
@@ -350,7 +251,6 @@ class Orders_List {
 			return $actions;
 		}
 
-		// Insert before "Move to Trash" when present.
 		$result = array();
 		foreach ( $actions as $key => $label ) {
 			if ( 'trash' === $key ) {
@@ -363,12 +263,6 @@ class Orders_List {
 		return array_merge( $result, $extra );
 	}
 
-	/**
-	 * Next-status actions for an order.
-	 *
-	 * @param \WC_Order $order Order.
-	 * @return array action key => array( url, name, action )
-	 */
 	public static function next_actions_for_order( $order ) {
 		if ( ! $order || ! is_callable( array( $order, 'get_status' ) ) ) {
 			return array();
@@ -383,7 +277,6 @@ class Orders_List {
 				continue;
 			}
 
-			// The tooltip renders the title as HTML.
 			$label = Settings::plain_text( $known[ 'wc-' . $target ] );
 			if ( '' === $label ) {
 				$label = $target;
@@ -405,13 +298,6 @@ class Orders_List {
 		return $actions;
 	}
 
-	/**
-	 * Remove next-status actions that WooCommerce already offers.
-	 *
-	 * @param array $existing Existing actions.
-	 * @param array $ours     Next-status actions.
-	 * @return array
-	 */
 	private static function dedupe( array $existing, array $ours ) {
 		foreach ( $existing as $action ) {
 			if ( empty( $action['url'] ) ) {
@@ -426,13 +312,6 @@ class Orders_List {
 		return $ours;
 	}
 
-	/**
-	 * Add next-status buttons to the Actions column.
-	 *
-	 * @param array     $actions Existing actions.
-	 * @param \WC_Order $order   Order.
-	 * @return array
-	 */
 	public function add_order_actions( $actions, $order ) {
 		if ( ! is_array( $actions ) || ! current_user_can( 'edit_shop_orders' ) ) {
 			return $actions;
@@ -441,13 +320,6 @@ class Orders_List {
 		return array_merge( $actions, self::dedupe( $actions, self::next_actions_for_order( $order ) ) );
 	}
 
-	/**
-	 * Add next-status buttons to the order preview modal.
-	 *
-	 * @param array     $actions Grouped preview actions.
-	 * @param \WC_Order $order   Order.
-	 * @return array
-	 */
 	public function add_preview_actions( $actions, $order ) {
 		if ( ! is_array( $actions ) || ! current_user_can( 'edit_shop_orders' ) ) {
 			return $actions;

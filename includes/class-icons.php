@@ -1,23 +1,10 @@
 <?php
-/**
- * Curated Dashicons set for status badges and action buttons.
- *
- * @package StatusDesk
- */
 
 namespace StatusDesk;
 
 defined( 'ABSPATH' ) || exit;
 
-/**
- * Icon catalog.
- */
 class Icons {
-	/**
-	 * Icon key => Dashicons code point.
-	 *
-	 * @return array
-	 */
 	public static function all() {
 		return array(
 			'yes'          => 'f147',
@@ -52,11 +39,6 @@ class Icons {
 		);
 	}
 
-	/**
-	 * Human-readable names (for screen readers and the icon picker).
-	 *
-	 * @return array
-	 */
 	public static function labels() {
 		return array(
 			'yes'          => __( 'Check mark', 'status-desk' ),
@@ -91,22 +73,10 @@ class Icons {
 		);
 	}
 
-	/**
-	 * Whether a key is a known icon.
-	 *
-	 * @param string $key Icon key.
-	 * @return bool
-	 */
 	public static function exists( $key ) {
 		return '' !== $key && array_key_exists( (string) $key, self::all() );
 	}
 
-	/**
-	 * CSS content value for an icon key.
-	 *
-	 * @param string $key Icon key.
-	 * @return string Empty when unknown.
-	 */
 	public static function css_content( $key ) {
 		$all = self::all();
 		return isset( $all[ $key ] ) ? '"\\' . $all[ $key ] . '"' : '';

@@ -5,7 +5,7 @@ Tags: custom order status, order status, woocommerce order status, custom status
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.7.8
+Stable tag: 1.7.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -186,6 +186,9 @@ Plugin homepage and author links. No functional changes.
 First release on WordPress.org.
 
 == Changelog ==
+
+= 1.7.9 =
+* Code comments removed, so the plugin files are smaller. No changes to how the plugin works.
 
 = 1.7.8 =
 * Tested with WordPress 7.2 and WooCommerce 11.3.

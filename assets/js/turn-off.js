@@ -1,6 +1,3 @@
-/**
- * Plugins screen: before Status Desk is turned off, show where its orders move.
- */
 ( function () {
 	'use strict';
 	var data = window.statusDeskTurnOff;
