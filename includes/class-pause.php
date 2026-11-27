@@ -430,6 +430,7 @@ class Pause {
 			return;
 		}
 		wp_enqueue_script( 'status-desk-turn-off', STATUS_DESK_URL . 'assets/js/turn-off.js', array(), STATUS_DESK_VERSION, true );
+		add_filter( 'status_desk_feedback_chained', '__return_true' );
 		$lines = array();
 		$total = 0;
 		foreach ( $plan as $row ) {

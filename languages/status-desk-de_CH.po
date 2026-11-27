@@ -901,3 +901,155 @@ msgstr "Hallo,"
 
 msgid "The status of your order #%1$s is now \"%2$s\"."
 msgstr "Der Status Ihrer Bestellung #%1$s ist jetzt «%2$s»."
+
+#. translators: %s: plugin name.
+#: includes/class-feedback.php
+#, php-format
+msgid "Rate %s on WordPress.org (opens in a new tab)"
+msgstr "%s auf WordPress.org bewerten (öffnet in einem neuen Tab)"
+
+#. translators: %s: plugin name.
+#: includes/class-feedback.php
+#, php-format
+msgid "Thank you so much for using %s!"
+msgstr "Vielen Dank, dass Sie %s verwenden!"
+
+#: includes/class-feedback.php
+msgid "We’re truly very, very, very happy. If you have a minute, please rate it — that would make us even happier"
+msgstr "Wir freuen uns wirklich sehr, sehr, sehr. Wenn Sie eine Minute Zeit haben, bewerten Sie das Plugin bitte – dann freuen wir uns noch mehr"
+
+#: includes/class-feedback.php
+msgid "Leave a review"
+msgstr "Bewertung schreiben"
+
+#: includes/class-feedback.php
+msgid "Later"
+msgstr "Später"
+
+#: includes/class-feedback.php
+msgid "Don’t ask again"
+msgstr "Nicht mehr fragen"
+
+#. translators: %s: plugin name.
+#: includes/class-feedback.php
+#, php-format
+msgid "Rate %s"
+msgstr "%s bewerten"
+
+#: includes/class-feedback.php
+msgid "Sorry, you are not allowed to do that."
+msgstr "Dazu haben Sie leider keine Berechtigung."
+
+#: includes/class-feedback.php
+msgid "Just for a while"
+msgstr "Nur vorübergehend"
+
+#: includes/class-feedback.php
+msgid "Doesn’t work as I need"
+msgstr "Funktioniert nicht so, wie ich es brauche"
+
+#: includes/class-feedback.php
+msgid "What did you expect?"
+msgstr "Was haben Sie erwartet?"
+
+#: includes/class-feedback.php
+msgid "Broke something"
+msgstr "Hat etwas kaputt gemacht"
+
+#: includes/class-feedback.php
+msgid "What broke?"
+msgstr "Was ist kaputt gegangen?"
+
+#: includes/class-feedback.php
+msgid "Missing a feature"
+msgstr "Eine Funktion fehlt"
+
+#: includes/class-feedback.php
+msgid "Which feature?"
+msgstr "Welche Funktion?"
+
+#: includes/class-feedback.php
+msgid "Hard to set up"
+msgstr "Schwer einzurichten"
+
+#: includes/class-feedback.php
+msgid "Where did you get stuck?"
+msgstr "Wo sind Sie hängen geblieben?"
+
+#: includes/class-feedback.php
+msgid "Found another plugin"
+msgstr "Anderes Plugin gefunden"
+
+#: includes/class-feedback.php
+msgid "Which one?"
+msgstr "Welches?"
+
+#: includes/class-feedback.php
+msgctxt "reason for turning the plugin off"
+msgid "Price"
+msgstr "Preis"
+
+#: includes/class-feedback.php
+msgid "What price would feel fair?"
+msgstr "Welcher Preis wäre fair?"
+
+#: includes/class-feedback.php
+msgid "Don’t need it now"
+msgstr "Brauche ich gerade nicht"
+
+#: includes/class-feedback.php
+msgctxt "reason for turning the plugin off"
+msgid "Other"
+msgstr "Anderes"
+
+#: includes/class-feedback.php
+msgid "Tell us more"
+msgstr "Erzählen Sie uns mehr"
+
+#. translators: %s: plugin name.
+#: includes/class-feedback.php
+#, php-format
+msgid "Please tell us why you’re turning off %s"
+msgstr "Bitte sagen Sie uns, warum Sie %s deaktivieren"
+
+#: includes/class-feedback.php
+msgid "We’re really sad something went wrong"
+msgstr "Wir sind wirklich traurig, dass etwas schiefgelaufen ist"
+
+#: includes/class-feedback.php
+msgid "Sorry about that! Tell us what happened and we’ll help you fix it."
+msgstr "Das tut uns leid! Erzählen Sie uns, was passiert ist, und wir helfen Ihnen, es zu beheben."
+
+#: includes/class-feedback.php
+msgid "Get help"
+msgstr "Hilfe holen"
+
+#. translators: %s: email address.
+#: includes/class-feedback.php
+#, php-format
+msgid "You may reply to me at %s"
+msgstr "Sie dürfen mir unter %s antworten"
+
+#: includes/class-feedback.php
+msgid "Sends your answer and version numbers to wedoingood.com, not your site address."
+msgstr "Sendet Ihre Antwort und die Versionsnummern an wedoingood.com, nicht die Adresse Ihrer Website."
+
+#: includes/class-feedback.php
+msgid "Privacy"
+msgstr "Datenschutz"
+
+#: includes/class-feedback.php
+msgid "Skip & turn off"
+msgstr "Überspringen und deaktivieren"
+
+#: includes/class-feedback.php
+msgid "Send & turn off"
+msgstr "Senden und deaktivieren"
+
+#: includes/class-feedback.php
+msgid "Turn off"
+msgstr "Deaktivieren"
+
+#: includes/class-feedback.php
+msgid "Sending…"
+msgstr "Wird gesendet …"

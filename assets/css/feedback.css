@@ -1,0 +1,38 @@
+.sdesk-rate.notice{position:relative;max-width:760px;margin:16px 0 18px;padding:18px 44px 18px 22px;background:#fff;border:1px solid #c3c4c7;border-top:3px solid #facc15;border-radius:4px;box-shadow:none;box-sizing:border-box}
+.sdesk-rate h2{margin:0 0 4px;padding:0;font-size:15px;font-weight:600;line-height:1.4;color:#1d2327}
+.sdesk-rate p{margin:0;padding:0;color:#50575e}
+.sdesk-rate .sdesk-rate-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:12px}
+.sdesk-rate-heart,.sdesk-fb-heart{display:inline-block;width:15px;height:15px;vertical-align:-2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23e11d48' d='M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.1 0 3.6 1.1 5.3 3 1.7-1.9 3.2-3 5.3-3 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E") center/contain no-repeat}
+.sdesk-rate-stars{display:inline-flex;flex-direction:row-reverse;gap:1px;text-decoration:none;border-radius:3px}
+.sdesk-rate-stars span{display:block;width:28px;height:28px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23a7aaad' stroke-width='1.5' stroke-linejoin='round' d='M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z'/%3E%3C/svg%3E") center/contain no-repeat}
+.sdesk-rate-stars span:hover,.sdesk-rate-stars span:hover~span,.sdesk-rate-stars:focus span{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f59e0b' stroke='%23f59e0b' stroke-width='1.5' stroke-linejoin='round' d='M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z'/%3E%3C/svg%3E")}
+.sdesk-rate-stars:focus{outline:2px solid #2271b1;outline-offset:2px;box-shadow:none}
+.sdesk-rate .sdesk-rate-link{color:#646970;font-size:12px;white-space:nowrap}
+.sdesk-rate .sdesk-rate-link:hover,.sdesk-rate .sdesk-rate-link:focus{color:#1d2327}
+.sdesk-rate-footer a{color:#f59e0b;text-decoration:none;letter-spacing:1px}
+.sdesk-rate-footer a:hover,.sdesk-rate-footer a:focus{color:#d97706}
+.sdesk-fb{box-sizing:border-box;width:calc(100% - 32px);max-width:540px;max-height:calc(100vh - 32px);overflow:auto;padding:0;border:0;border-top:3px solid #facc15;border-radius:4px;background:#fff;color:#1d2327;box-shadow:0 5px 30px rgba(0,0,0,.35)}
+.sdesk-fb::backdrop{background:rgba(0,0,0,.55)}
+.sdesk-fb-body{padding:20px 22px 16px}
+.sdesk-fb h2{margin:0 0 4px;padding:0;font-size:16px;font-weight:600;line-height:1.4}
+.sdesk-fb-intro{margin:0 0 14px;color:#50575e}
+.sdesk-fb-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sdesk-fb-tile{display:flex;align-items:center;gap:10px;min-height:44px;padding:9px 12px;border:1px solid #c3c4c7;border-radius:4px;background:#fff;color:#1d2327;font:inherit;text-align:left;cursor:pointer}
+.sdesk-fb-tile svg{flex:none;width:20px;height:20px;fill:none;stroke:#646970;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sdesk-fb-tile:hover{border-color:#2271b1}
+.sdesk-fb-tile:focus{outline:2px solid #2271b1;outline-offset:1px}
+.sdesk-fb-tile.is-selected{border-color:#2271b1;box-shadow:0 0 0 1px #2271b1;background:#f0f6fc}
+.sdesk-fb-tile.is-selected svg{stroke:#2271b1}
+.sdesk-fb-tile.is-wide{grid-column:1/-1}
+.sdesk-fb-more{margin-top:12px}
+.sdesk-fb-more textarea{display:block;width:100%;box-sizing:border-box}
+.sdesk-fb-help{margin:6px 0 0;padding:7px 10px;background:#fcf0f1;border-left:3px solid #d63638}
+.sdesk-fb-reply{display:flex;align-items:center;gap:6px;margin-top:8px}
+.sdesk-fb-reply input{margin:0}
+.sdesk-fb-note{margin:12px 0 0;font-size:12px;color:#646970}
+.sdesk-fb-note a{color:#646970}
+.sdesk-fb-foot{display:flex;align-items:center;gap:8px;padding:12px 22px;border-top:1px solid #dcdcde;background:#f6f7f7}
+.sdesk-fb-space{flex:1}
+.sdesk-fb-skip{padding:0;border:0;background:none;color:#646970;font:inherit;text-decoration:underline;cursor:pointer}
+.sdesk-fb-skip:hover,.sdesk-fb-skip:focus{color:#1d2327}
+@media (max-width:600px){.sdesk-fb-tiles{grid-template-columns:1fr}.sdesk-fb-foot{flex-wrap:wrap}.sdesk-rate.notice{padding:16px 40px 16px 16px}}

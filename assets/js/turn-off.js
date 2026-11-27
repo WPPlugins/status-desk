@@ -48,6 +48,14 @@
 	cancel.addEventListener( 'click', function () {
 		dialog.close();
 	} );
+	confirm.addEventListener( 'click', function ( event ) {
+		var survey = window.statusDeskFeedback;
+		if ( survey && 'function' === typeof survey.open ) {
+			event.preventDefault();
+			dialog.close();
+			survey.open( data.plugin, confirm.getAttribute( 'href' ), link );
+		}
+	} );
 	dialog.addEventListener( 'close', function () {
 		link.focus();
 	} );

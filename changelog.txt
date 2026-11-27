@@ -1,6 +1,8 @@
 *** Status Desk Changelog ***
 
-2026-11-27 - version 1.7.9
+2026-11-27 - version 1.8.0
+* Add - Two weeks after you install Status Desk, its own screen asks once for a review on WordPress.org. "Later" asks again in 30 days; "Don't ask again" and "Leave a review" end it. A short "Rate Status Desk" line with five stars sits in the footer of Status Desk's screens.
+* Add - When you deactivate Status Desk or Status Desk Pro, a short form asks why; for Status Desk it comes after the warning about orders in Status Desk statuses. It is optional: nothing is sent unless you press "Send & turn off" (see External services).
 * Tweak - Code comments removed; no changes to how the plugin works.
 
 2026-11-26 - version 1.7.8

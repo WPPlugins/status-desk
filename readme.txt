@@ -5,7 +5,7 @@ Tags: custom order status, order status, woocommerce order status, custom status
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.7.9
+Stable tag: 1.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -53,7 +53,7 @@ Status Desk adds your own order statuses to WooCommerce — "Packed", "Shipped",
 
 * High-Performance Order Storage (HPOS) and legacy order storage.
 * Cart and Checkout blocks (the plugin does not change checkout).
-* No external requests, no tracking, no custom database tables.
+* No external requests (except an optional feedback form when you turn it off), no tracking, no custom database tables.
 
 = Status Desk Pro =
 
@@ -74,6 +74,12 @@ A paid add-on for shops where more than one person handles orders. Everything in
 And many more features: [see the full list of Status Desk Pro features →](https://wedoingood.com/plugins/status-desk/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=status-desk-pro)
 
 More about Status Desk: [wedoingood.com/plugins/status-desk](https://wedoingood.com/plugins/status-desk/?utm_source=wordpress.org&utm_medium=readme-more&utm_campaign=status-desk-pro)
+
+== External services ==
+
+Status Desk contacts no outside service while it works.
+
+**Feedback form when you turn Status Desk off (wedoingood.com, run by us, the authors of Status Desk).** When you click "Deactivate" for Status Desk or its Pro add-on on the Plugins screen, a short form asks why. Nothing is sent unless you pick a reason and press "Send & turn off"; "Skip & turn off" and "Just for a while" send nothing. When you send it, your server sends to wedoingood.com: the reason you picked and what you typed, the Status Desk, WordPress, WooCommerce and PHP versions and the language of your dashboard, and your email address only if you tick "You may reply to me". Your site address is not sent. Like any web request, it shows wedoingood.com your server's IP address; only a scrambled form of it is kept, for one hour, to stop floods. [Privacy policy](https://wedoingood.com/privacy-policy/), [legal notice](https://wedoingood.com/legal-notice/). The review request on the plugin's own screen is only a link to its review page on wordpress.org; nothing is sent.
 
 == Installation ==
 
@@ -187,7 +193,9 @@ First release on WordPress.org.
 
 == Changelog ==
 
-= 1.7.9 =
+= 1.8.0 =
+* Two weeks after you install Status Desk, its own screen asks once for a review on WordPress.org. "Later" asks again in 30 days; "Don't ask again" and "Leave a review" end it. A short "Rate Status Desk" line with five stars sits in the footer of Status Desk's screens.
+* When you deactivate Status Desk or Status Desk Pro, a short form asks why; for Status Desk it comes after the warning about orders in Status Desk statuses. It is optional: nothing is sent unless you press "Send & turn off" (see External services).
 * Code comments removed, so the plugin files are smaller. No changes to how the plugin works.
 
 = 1.7.8 =

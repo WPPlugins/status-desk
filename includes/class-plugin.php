@@ -25,6 +25,7 @@ class Plugin {
 			( new Orders_List() )->init();
 			( new Admin() )->init();
 			( new Pro_Notes() )->init();
+			Feedback::init();
 			add_filter( 'plugin_action_links_' . plugin_basename( STATUS_DESK_FILE ), array( __CLASS__, 'action_links' ) );
 			add_filter( 'plugin_row_meta', array( __CLASS__, 'row_meta' ), 10, 2 );
 		}

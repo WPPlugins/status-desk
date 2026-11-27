@@ -12,6 +12,8 @@ $status_desk_uninstall_site = static function () {
 
 	\StatusDesk\Settings::flush_cache();
 	\StatusDesk\Pause::pause();
+	delete_option( 'status_desk_feedback_since' );
+	delete_metadata( 'user', 0, 'status_desk_feedback', '', true );
 
 	$settings = get_option( 'status_desk_settings', array() );
 	if ( ! is_array( $settings ) || empty( $settings['delete_on_remove'] ) ) {
