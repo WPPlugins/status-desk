@@ -5,7 +5,7 @@ Tags: custom order status, order status, woocommerce order status, custom status
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.9.0
+Stable tag: 1.9.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -158,6 +158,9 @@ Please email office@wedoingood.com and do not post it in the support forum. We c
 
 == Upgrade Notice ==
 
+= 1.9.1 =
+The dashboard widget shows your statuses in their colors. Settings don't change.
+
 = 1.9.0 =
 Status order by drag and drop, test emails, a dashboard widget and settings import & export. Fixes for shops with Germanized or a deposits plugin. Settings don't change.
 
@@ -198,6 +201,9 @@ Plugin homepage and author links. No functional changes.
 First release on WordPress.org.
 
 == Changelog ==
+
+= 1.9.1 =
+* Fix: the dashboard widget "Orders by status" shows your own statuses in their colors again; before, their badges were grey.
 
 = 1.9.0 =
 * New: arrange your statuses by dragging them or with the arrows ("Change order" on the Statuses screen). WooCommerce's own statuses stay where they are; the order is used in the orders list, its filters and the status dropdown.

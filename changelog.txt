@@ -1,5 +1,8 @@
 *** Status Desk Changelog ***
 
+2026-12-03 - version 1.9.1
+* Fix - The dashboard widget "Orders by status" shows your own statuses in their colors again; before, their badges were grey.
+
 2026-12-03 - version 1.9.0
 * Add - Arrange your statuses by dragging them or with the arrows ("Change order" on the Statuses screen). WooCommerce's own statuses stay where they are; the order is used in the orders list, its filters and the status dropdown.
 * Add - "Send a test email to me" next to a status's customer email. It uses a recent order and goes only to you.
