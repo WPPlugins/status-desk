@@ -6,8 +6,6 @@ defined( 'ABSPATH' ) || exit;
 
 class Plugin {
 	public static function boot() {
-		add_filter( 'lang_dir_for_domain', array( __CLASS__, 'own_translations' ), 5, 3 );
-
 		if ( ! class_exists( 'WooCommerce' ) ) {
 			add_action( 'admin_notices', array( __CLASS__, 'missing_woocommerce_notice' ) );
 			return;
@@ -25,6 +23,9 @@ class Plugin {
 			( new Orders_List() )->init();
 			( new Admin() )->init();
 			( new Pro_Notes() )->init();
+			( new Dashboard() )->init();
+			( new Transfer() )->init();
+			( new Reorder() )->init();
 			Feedback::init();
 			add_filter( 'plugin_action_links_' . plugin_basename( STATUS_DESK_FILE ), array( __CLASS__, 'action_links' ) );
 			add_filter( 'plugin_row_meta', array( __CLASS__, 'row_meta' ), 10, 2 );
@@ -52,25 +53,5 @@ class Plugin {
 			$links[] = '<a href="' . esc_url( Admin::SUPPORT_URL ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Support forum', 'status-desk' ) . '</a>';
 		}
 		return $links;
-	}
-
-	public static function own_translations( $path, $domain, $locale ) {
-		if ( 'status-desk' !== $domain || ! is_string( $locale ) || 1 !== preg_match( '/^[a-z]{2,3}(_[A-Z]{2})?(_[a-z0-9]+)?$/', $locale ) ) {
-			return $path;
-		}
-
-		if ( is_string( $path ) && '' !== $path && self::has_translation( $path, $locale ) ) {
-			return $path;
-		}
-
-		$own = STATUS_DESK_PATH . 'languages/';
-
-		return self::has_translation( $own, $locale ) ? $own : $path;
-	}
-
-	private static function has_translation( $dir, $locale ) {
-		$dir = trailingslashit( $dir );
-
-		return is_readable( $dir . 'status-desk-' . $locale . '.mo' ) || is_readable( $dir . 'status-desk-' . $locale . '.l10n.php' );
 	}
 }

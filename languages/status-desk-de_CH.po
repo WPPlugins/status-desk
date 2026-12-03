@@ -1053,3 +1053,238 @@ msgstr "Deaktivieren"
 #: includes/class-feedback.php
 msgid "Sending…"
 msgstr "Wird gesendet …"
+
+#: includes/class-admin.php:822
+msgid "Belongs to a deposits or pre-orders plugin that needs it. Leave it with that plugin."
+msgstr "Gehört zu einem Plugin für Anzahlungen oder Vorbestellungen, das ihn braucht. Lassen Sie ihn bei diesem Plugin."
+
+#: includes/class-admin.php:39
+msgid "Import & export"
+msgstr "Import & Export"
+
+#. translators: 1: status that was moved, 2: status above it now
+#: includes/class-admin.php:98
+msgid "%1$s is now after %2$s."
+msgstr "%1$s steht jetzt nach %2$s."
+
+#. translators: %s: status label
+#: includes/class-admin.php:100
+msgid "%s cannot go above the first WooCommerce status."
+msgstr "%s kann nicht über den ersten WooCommerce-Status."
+
+#: includes/class-admin.php:244
+msgid "Change order"
+msgstr "Reihenfolge ändern"
+
+#: includes/class-admin.php:777
+msgid "Send a test email to me"
+msgstr "Test-E-Mail an mich senden"
+
+#: includes/class-admin.php:809
+msgid "Statuses of another plugin"
+msgstr "Status eines anderen Plugins"
+
+#: includes/class-admin.php:1117
+msgid "This status has no customer email. Check \"Email the customer\" and save the status first."
+msgstr "Dieser Status hat keine Kunden-E-Mail. Aktivieren Sie zuerst «Dem Kunden eine E-Mail senden» und speichern Sie den Status."
+
+#: includes/class-admin.php:1124
+msgid "Your user account has no email address to send the test to."
+msgstr "Ihr Benutzerkonto hat keine E-Mail-Adresse für den Test."
+
+#: includes/class-admin.php:1130
+msgid "A test email was just sent. Wait a few seconds before sending another one."
+msgstr "Gerade wurde eine Test-E-Mail gesendet. Warten Sie ein paar Sekunden, bevor Sie die nächste senden."
+
+#: includes/class-admin.php:1155
+msgid "The test uses one of your orders, and there is none yet. Place a test order first."
+msgstr "Der Test verwendet eine Ihrer Bestellungen, und es gibt noch keine. Legen Sie zuerst eine Testbestellung an."
+
+#: includes/class-admin.php:1163
+msgid "The test email could not be sent."
+msgstr "Die Test-E-Mail konnte nicht gesendet werden."
+
+#. translators: 1: email address, 2: order number
+#: includes/class-admin.php:1170
+msgid "Test email sent to %1$s, with the details of order #%2$s. The customer got nothing."
+msgstr "Test-E-Mail an %1$s gesendet, mit den Daten der Bestellung #%2$s. Der Kunde hat nichts bekommen."
+
+#: includes/class-admin.php:1172
+msgid "The test email could not be sent. Check that your site can send emails, for example with an SMTP plugin."
+msgstr "Die Test-E-Mail konnte nicht gesendet werden. Prüfen Sie, ob Ihre Website E-Mails senden kann, zum Beispiel mit einem SMTP-Plugin."
+
+#: includes/class-dashboard.php:25
+msgid "Orders by status"
+msgstr "Bestellungen nach Status"
+
+#: includes/class-dashboard.php:63
+msgid "Add your own order steps, like \"Packed\" or \"Shipped\", and see here how many orders wait in each."
+msgstr "Legen Sie eigene Bestellschritte wie «Verpackt» oder «Versendet» an und sehen Sie hier, wie viele Bestellungen in jedem warten."
+
+#: includes/class-dashboard.php:64
+msgid "Add a status"
+msgstr "Status hinzufügen"
+
+#. translators: 1: number of orders, 2: status label
+#: includes/class-dashboard.php:73
+msgid "%1$d order in %2$s"
+msgid_plural "%1$d orders in %2$s"
+msgstr[0] "%1$d Bestellung in %2$s"
+msgstr[1] "%1$d Bestellungen in %2$s"
+
+#: includes/class-dashboard.php:78
+msgid "All orders"
+msgstr "Alle Bestellungen"
+
+#: includes/class-dashboard.php:80
+msgid "Manage statuses"
+msgstr "Status verwalten"
+
+#: includes/class-reorder.php:113
+msgid "The order could not be saved because the statuses changed in the meantime. Arrange them again."
+msgstr "Die Reihenfolge konnte nicht gespeichert werden, weil sich die Status inzwischen geändert haben. Ordnen Sie sie noch einmal an."
+
+#: includes/class-reorder.php:117
+msgid "The order is unchanged."
+msgstr "Die Reihenfolge ist unverändert."
+
+#: includes/class-reorder.php:117
+msgid "New order of the statuses saved. Lists, filters and the status dropdown use it now."
+msgstr "Neue Reihenfolge der Status gespeichert. Listen, Filter und die Status-Auswahl verwenden sie ab sofort."
+
+#: includes/class-reorder.php:125
+msgid "Order of the statuses"
+msgstr "Reihenfolge der Status"
+
+#: includes/class-reorder.php:126
+msgid "Drag your statuses to where they belong in the order process, or use the arrows. WooCommerce's own statuses stay where they are. The order is used in the orders list, its filters and the status dropdown."
+msgstr "Ziehen Sie Ihre Status an ihre Stelle im Bestellablauf oder nutzen Sie die Pfeile. Die Status von WooCommerce bleiben, wo sie sind. Die Reihenfolge gilt in der Bestellliste, ihren Filtern und der Status-Auswahl."
+
+#: includes/class-reorder.php:126
+msgid "Statuses set to \"Automatic\" under \"If Status Desk is turned off\" take the standard status their new place gives them."
+msgstr "Status, die unter «Wenn Status Desk deaktiviert ist» auf «Automatisch» stehen, bekommen den Standardstatus, der zu ihrem neuen Platz gehört."
+
+#: includes/class-reorder.php:135
+msgid "Drag to move"
+msgstr "Zum Verschieben ziehen"
+
+#. translators: %s: status label
+#: includes/class-reorder.php:139
+msgid "Move %s up"
+msgstr "%s nach oben verschieben"
+
+#. translators: %s: status label
+#: includes/class-reorder.php:141
+msgid "Move %s down"
+msgstr "%s nach unten verschieben"
+
+#: includes/class-reorder.php:147
+msgid "WooCommerce"
+msgstr "WooCommerce"
+
+#: includes/class-reorder.php:152
+msgid "Your statuses cannot go above the first WooCommerce status."
+msgstr "Ihre Status können nicht über den ersten WooCommerce-Status."
+
+#: includes/class-reorder.php:154
+msgid "Save order"
+msgstr "Reihenfolge speichern"
+
+#. translators: %s: email subject
+#: includes/class-status-email.php:122
+msgid "[Test] %s"
+msgstr "[Test] %s"
+
+#: includes/class-transfer.php:222
+msgid "Choose the settings file (.json) you downloaded from Status Desk."
+msgstr "Wählen Sie die Einstellungsdatei (.json), die Sie aus Status Desk heruntergeladen haben."
+
+#: includes/class-transfer.php:226
+msgid "This file is too large for a Status Desk settings file."
+msgstr "Diese Datei ist zu gross für eine Einstellungsdatei von Status Desk."
+
+#: includes/class-transfer.php:231
+msgid "This is not a Status Desk settings file. Download one with \"Download settings\" on the other shop."
+msgstr "Das ist keine Einstellungsdatei von Status Desk. Laden Sie im anderen Shop eine mit «Einstellungen herunterladen» herunter."
+
+#: includes/class-transfer.php:242
+msgid "The uploaded file has expired. Upload it again."
+msgstr "Die hochgeladene Datei ist abgelaufen. Laden Sie sie noch einmal hoch."
+
+#: includes/class-transfer.php:247
+msgid "Nothing was imported."
+msgstr "Es wurde nichts importiert."
+
+#. translators: 1: number of statuses added, 2: number of statuses updated
+#: includes/class-transfer.php:253
+msgid "Settings imported: %1$d statuses added, %2$d updated. Orders were not changed."
+msgstr "Einstellungen importiert: %1$d Status hinzugefügt, %2$d aktualisiert. Bestellungen wurden nicht geändert."
+
+#. translators: %s: list of status slugs
+#: includes/class-transfer.php:259
+msgid "Skipped (the slug is used by another plugin here): %s."
+msgstr "Übersprungen (die Titelform verwendet hier ein anderes Plugin): %s."
+
+#: includes/class-transfer.php:272
+msgid "Copy your settings to another shop"
+msgstr "Einstellungen in einen anderen Shop übertragen"
+
+#: includes/class-transfer.php:273
+msgid "Download your statuses with their colors, icons, buttons and emails as a file, and upload it in Status Desk on another shop, for example from a test site to the live shop. Orders are never part of it."
+msgstr "Laden Sie Ihre Status mit Farben, Symbolen, Buttons und E-Mails als Datei herunter und laden Sie sie in Status Desk in einem anderen Shop hoch, zum Beispiel von einer Testseite in den Live-Shop. Bestellungen sind nie enthalten."
+
+#: includes/class-transfer.php:275
+msgid "Download settings"
+msgstr "Einstellungen herunterladen"
+
+#: includes/class-transfer.php:279
+msgid "Settings file"
+msgstr "Einstellungsdatei"
+
+#: includes/class-transfer.php:281
+msgid "Upload and check"
+msgstr "Hochladen und prüfen"
+
+#: includes/class-transfer.php:292
+msgid "Will be added"
+msgstr "Wird hinzugefügt"
+
+#: includes/class-transfer.php:293
+msgid "Already here, the same"
+msgstr "Schon vorhanden, gleich"
+
+#: includes/class-transfer.php:294
+msgid "Already here, different — kept unless you tick the box below"
+msgstr "Schon vorhanden, anders – bleibt, ausser Sie setzen unten das Häkchen"
+
+#: includes/class-transfer.php:295
+msgid "The slug is used by another plugin here — skipped"
+msgstr "Die Titelform verwendet hier ein anderes Plugin – übersprungen"
+
+#: includes/class-transfer.php:297
+msgid "Check before importing"
+msgstr "Vor dem Import prüfen"
+
+#: includes/class-transfer.php:298
+msgid "Result"
+msgstr "Ergebnis"
+
+#: includes/class-transfer.php:307
+msgid "Also update the statuses that are already here (their label, color, buttons and email)"
+msgstr "Auch die Status aktualisieren, die schon vorhanden sind (Bezeichnung, Farbe, Buttons und E-Mail)"
+
+#: includes/class-transfer.php:308
+msgid "Also take over the general settings (Settings tab)"
+msgstr "Auch die allgemeinen Einstellungen übernehmen (Tab «Einstellungen»)"
+
+#: includes/class-transfer.php:312
+msgid "The file also has settings of Status Desk Pro. They are imported only when Status Desk Pro is active."
+msgstr "Die Datei enthält auch Einstellungen von Status Desk Pro. Sie werden nur importiert, wenn Status Desk Pro aktiv ist."
+
+#: includes/class-transfer.php:314
+msgid "Nothing is deleted: statuses that are only here stay, and orders are not changed."
+msgstr "Es wird nichts gelöscht: Status, die es nur hier gibt, bleiben, und Bestellungen werden nicht geändert."
+
+#: includes/class-transfer.php:315
+msgid "Import settings"
+msgstr "Einstellungen importieren"

@@ -7,6 +7,18 @@ defined( 'ABSPATH' ) || exit;
 class Orders_List {
 	const ACTION_PREFIX = 'sdesk-';
 
+	const CORE_COLORS = array(
+		'processing' => '#5b841b',
+		'completed'  => '#2e4453',
+		'on-hold'    => '#94660c',
+		'pending'    => '#646970',
+		'cancelled'  => '#646970',
+		'refunded'   => '#646970',
+		'failed'     => '#b32d2e',
+	);
+
+	const BUTTON_CSS = 'td.wc_actions a.button.wc-action-button[class*="wc-action-button-sdesk-"],td.wc_actions a.button.wc-action-button-complete,td.wc_actions a.button.wc-action-button-processing{width:auto!important;height:30px!important;line-height:28px!important;min-height:30px;text-indent:0!important;padding:0 12px 0 10px!important;margin:2px 0 2px 6px;display:inline-flex!important;align-items:center;gap:6px;border-radius:15px;font-size:12.5px;font-weight:500;background:#fff;border:1px solid var(--sdesk-c);color:#1d2327;box-shadow:none;overflow:visible;white-space:nowrap;vertical-align:middle}td.wc_actions a.button.wc-action-button[class*="wc-action-button-sdesk-"]::after,td.wc_actions a.button.wc-action-button-complete::after,td.wc_actions a.button.wc-action-button-processing::after{position:static!important;margin:0!important;width:16px!important;height:16px!important;line-height:16px!important;top:auto;left:auto;font-size:15px;color:var(--sdesk-c);order:-1;text-indent:0}td.wc_actions a.button.wc-action-button[class*="wc-action-button-sdesk-"]:hover,td.wc_actions a.button.wc-action-button-complete:hover,td.wc_actions a.button.wc-action-button-processing:hover,td.wc_actions a.button.wc-action-button[class*="wc-action-button-sdesk-"]:focus,td.wc_actions a.button.wc-action-button-complete:focus,td.wc_actions a.button.wc-action-button-processing:focus{background:var(--sdesk-t);color:#1d2327;border-color:var(--sdesk-c)}td.wc_actions a.button.wc-action-button[class*="wc-action-button-sdesk-"]:focus,td.wc_actions a.button.wc-action-button-complete:focus,td.wc_actions a.button.wc-action-button-processing:focus{box-shadow:0 0 0 1px var(--sdesk-c);outline:2px solid transparent}td.wc_actions a.button.wc-action-button-complete{--sdesk-c:#2e4453;--sdesk-t:#e5e9ec}td.wc_actions a.button.wc-action-button-processing{--sdesk-c:#5b841b;--sdesk-t:#ebf0e3}.wp-list-table .column-wc_actions{width:auto;min-width:8em}';
+
 	public function init() {
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_styles' ) );
 		add_filter( 'bulk_actions-edit-shop_order', array( $this, 'add_bulk_actions' ), 20 );
@@ -147,19 +159,21 @@ class Orders_List {
 			}
 			$status['color'] = Settings::sanitize_color( $status['color'] ?? '' );
 			$status['icon']  = Icons::exists( $status['icon'] ?? '' ) ? $status['icon'] : '';
-			if ( '' !== $status['color'] ) {
+			$soft            = '' !== $status['color'] ? self::soft_colors( $status['color'] ) : null;
+			if ( null !== $soft ) {
 				$css .= sprintf(
 					'mark.order-status.status-%1$s{background:%2$s;color:%3$s;}',
 					$slug,
-					$status['color'],
-					self::contrast_color( $status['color'] )
+					$soft['bg'],
+					$soft['text']
 				);
 			}
 			if ( '' !== $status['icon'] ) {
 				$css .= sprintf(
-					'mark.order-status.status-%1$s>span::before{font-family:dashicons;content:%2$s;margin-right:4px;vertical-align:-2px;font-size:14px;line-height:1;}',
+					'mark.order-status.status-%1$s>span::before{font-family:dashicons;content:%2$s;margin-right:4px;vertical-align:-2px;font-size:14px;line-height:1;%3$s}',
 					$slug,
-					Icons::css_content( $status['icon'] )
+					Icons::css_content( $status['icon'] ),
+					null !== $soft ? 'color:' . $soft['icon'] . ';' : ''
 				);
 			}
 		}
@@ -175,11 +189,17 @@ class Orders_List {
 				continue;
 			}
 			$css .= sprintf(
-				'.wc-action-button-%1$s%2$s::after{font-family:dashicons!important;content:%3$s!important;}',
+				'.wc-action-button-%1$s%2$s::after{font-family:dashicons!important;content:%3$s!important;}.wc-action-button-%1$s%2$s{--sdesk-c:%4$s;--sdesk-t:%5$s;}',
 				self::ACTION_PREFIX,
 				$target,
-				Icons::css_content( self::button_icon( $target ) )
+				Icons::css_content( self::button_icon( $target ) ),
+				self::button_color( $target ),
+				self::tint( self::button_color( $target ), 0.12 )
 			);
+		}
+
+		if ( ! empty( $targets ) ) {
+			$css .= self::BUTTON_CSS;
 		}
 
 		return $css;
@@ -202,6 +222,73 @@ class Orders_List {
 		);
 
 		return $core[ $target ] ?? 'flag';
+	}
+
+	public static function button_color( $target ) {
+		$status = Settings::status( $target );
+		if ( null !== $status && '' !== Settings::sanitize_color( $status['color'] ?? '' ) ) {
+			return self::soft_colors( Settings::sanitize_color( $status['color'] ) )['icon'];
+		}
+		return self::CORE_COLORS[ $target ] ?? '#2271b1';
+	}
+
+	private static function hex6( $hex ) {
+		$hex = ltrim( (string) $hex, '#' );
+		if ( 3 === strlen( $hex ) ) {
+			$hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+		}
+		return preg_match( '/^[0-9a-fA-F]{6}$/', $hex ) ? strtolower( $hex ) : '';
+	}
+
+	public static function tint( $hex, $amount ) {
+		$hex = self::hex6( $hex );
+		if ( '' === $hex ) {
+			return '#f0f0f1';
+		}
+		$out = '#';
+		foreach ( array( 0, 2, 4 ) as $offset ) {
+			$c    = hexdec( substr( $hex, $offset, 2 ) );
+			$out .= sprintf( '%02x', (int) round( 255 - ( 255 - $c ) * $amount ) );
+		}
+		return $out;
+	}
+
+	private static function shade( $hex, $factor ) {
+		$out = '#';
+		foreach ( array( 0, 2, 4 ) as $offset ) {
+			$out .= sprintf( '%02x', (int) round( hexdec( substr( $hex, $offset, 2 ) ) * $factor ) );
+		}
+		return $out;
+	}
+
+	private static function ratio( $a, $b ) {
+		$la = self::luminance( self::hex6( $a ) );
+		$lb = self::luminance( self::hex6( $b ) );
+		return ( max( $la, $lb ) + 0.05 ) / ( min( $la, $lb ) + 0.05 );
+	}
+
+	public static function soft_colors( $hex ) {
+		$hex = self::hex6( $hex );
+		if ( '' === $hex ) {
+			return array(
+				'bg'   => '#e5e5e5',
+				'text' => '#454545',
+				'icon' => '#454545',
+			);
+		}
+		$bg     = self::tint( $hex, 0.16 );
+		$factor = 0.62;
+		$text   = self::shade( $hex, $factor );
+		while ( self::ratio( $text, $bg ) < 4.5 && $factor > 0.1 ) {
+			$factor -= 0.06;
+			$text    = self::shade( $hex, $factor );
+		}
+		$icon = self::ratio( '#' . $hex, $bg ) >= 3 ? '#' . $hex : $text;
+		return array(
+			'bg'   => $bg,
+			'text' => $text,
+			'icon' => $icon,
+		);
 	}
 
 	public static function contrast_color( $hex ) {
@@ -264,7 +351,7 @@ class Orders_List {
 	}
 
 	public static function next_actions_for_order( $order ) {
-		if ( ! $order || ! is_callable( array( $order, 'get_status' ) ) ) {
+		if ( ! is_object( $order ) || ! method_exists( $order, 'get_status' ) || ! method_exists( $order, 'get_id' ) ) {
 			return array();
 		}
 

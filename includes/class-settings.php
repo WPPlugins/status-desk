@@ -90,7 +90,7 @@ class Settings {
 			}
 		}
 
-		$clean['delete_on_remove'] = empty( $settings['delete_on_remove'] ) ? 0 : 1;
+		$clean['delete_on_remove']    = empty( $settings['delete_on_remove'] ) ? 0 : 1;
 		$clean['customer_email_once'] = array_key_exists( 'customer_email_once', $settings ) && empty( $settings['customer_email_once'] ) ? 0 : 1;
 
 		return $clean;

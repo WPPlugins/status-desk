@@ -5,7 +5,7 @@ Tags: custom order status, order status, woocommerce order status, custom status
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.0
+Stable tag: 1.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,7 +19,7 @@ Status Desk adds your own order statuses to WooCommerce — "Packed", "Shipped",
 
 * Create unlimited custom order statuses with a stable slug.
 * Badge color and icon in the orders list (text color is picked automatically for contrast).
-* Choose where each status appears in WooCommerce status lists.
+* Arrange your statuses in the order process by dragging them (or with the arrows); WooCommerce's own statuses stay where they are.
 * Ready-to-use example: Packed → Shipped in one click.
 
 = Customer emails =
@@ -28,11 +28,13 @@ Status Desk adds your own order statuses to WooCommerce — "Packed", "Shipped",
 * Each email is a regular WooCommerce email (WooCommerce → Settings → Emails): edit subject, heading, text and format, or switch it off.
 * Each status email goes to a customer only once per order, so an order moved back and forth does not send the same email twice. Send it again on purpose from the order actions.
 * Placeholders: {site_title}, {order_number}, {order_date}, {status}. The template can be overridden in your theme.
+* "Send a test email to me" shows a status email in your own inbox first; the customer gets nothing.
 
 = Faster order handling =
 
 * One-click next-status buttons for your statuses, in the orders list and in the order preview.
 * Bulk actions: "Change status to …" for every custom status.
+* Dashboard widget "Orders by status": how many orders wait in each status, linked to the orders list.
 
 = Order behavior per status =
 
@@ -48,6 +50,7 @@ Status Desk adds your own order statuses to WooCommerce — "Packed", "Shipped",
 * Built-in WooCommerce statuses cannot be overwritten.
 * Existing orders are never changed automatically.
 * Switching from another custom-status plugin? Import its statuses with one click, then deactivate it.
+* Copy your statuses to another shop as a settings file, for example from a test site to the live shop. A check screen shows what changes before anything is saved, and nothing is deleted.
 
 = Compatibility =
 
@@ -135,7 +138,7 @@ Check "Email the customer" on the status, save, then click "Edit customer email"
 
 = I use another custom status plugin. Can I switch? =
 
-Yes. Keep the other plugin active, open the Import tab, import its statuses, then deactivate the other plugin. Orders keep their status.
+Yes. Keep the other plugin active, open the Import & export tab, import its statuses, then deactivate the other plugin. Orders keep their status.
 
 = Where can I get help? =
 
@@ -154,6 +157,9 @@ Please email office@wedoingood.com and do not post it in the support forum. We c
 5. Import statuses from another plugin.
 
 == Upgrade Notice ==
+
+= 1.9.0 =
+Status order by drag and drop, test emails, a dashboard widget and settings import & export. Fixes for shops with Germanized or a deposits plugin. Settings don't change.
 
 = 1.7.7 =
 German (Germany) and Ukrainian now come from translate.wordpress.org as language packs. No changes to statuses, orders or emails.
@@ -192,6 +198,16 @@ Plugin homepage and author links. No functional changes.
 First release on WordPress.org.
 
 == Changelog ==
+
+= 1.9.0 =
+* New: arrange your statuses by dragging them or with the arrows ("Change order" on the Statuses screen). WooCommerce's own statuses stay where they are; the order is used in the orders list, its filters and the status dropdown.
+* New: "Send a test email to me" next to a status's customer email. It uses a recent order and goes only to you.
+* New: dashboard widget "Orders by status" with the orders waiting in Pending payment, On hold, Processing and your own statuses.
+* New: Import & export. Download your statuses with their colors, icons, buttons and emails as a file and upload it in another shop. A check screen shows what will be added or changed; nothing is deleted and orders are never part of it.
+* With Germanized, customers no longer get the order confirmation twice when a new order goes straight into a paid Status Desk status (for example with Status Desk Pro's status per payment method).
+* Turning Status Desk off no longer moves orders whose status still belongs to another active plugin, for example "Partially Paid" of a deposits plugin that was imported. On the Import & export tab, "Statuses of another plugin" marks such statuses and leaves them unchecked.
+* The next-status buttons in the orders list show the status name next to the icon, in the status color, and status badges use a softer shade of their color, like WooCommerce's own badges.
+* German for Austria and Switzerland is now loaded the same way as in the other wedoingood plugins. Nothing changes for you.
 
 = 1.8.0 =
 * Two weeks after you install Status Desk, its own screen asks once for a review on WordPress.org. "Later" asks again in 30 days; "Don't ask again" and "Leave a review" end it. A short "Rate Status Desk" line with five stars sits in the footer of Status Desk's screens.

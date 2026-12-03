@@ -334,9 +334,7 @@ final class Pro_Notes {
 		foreach ( $features as $feature ) {
 			echo '<div class="sdesk-pro-feature"><span class="dashicons dashicons-' . esc_attr( $feature[0] ) . '" aria-hidden="true"></span>';
 			echo '<h3>' . esc_html( $feature[1] ) . '</h3><p>' . esc_html( $feature[2] ) . '</p>';
-			if ( '' !== $feature[3] ) {
-				echo '<img src="' . esc_url( STATUS_DESK_URL . 'assets/images/' . $feature[3] ) . '" alt="' . esc_attr( $feature[4] ) . '" width="900" height="546" loading="lazy" decoding="async" />';
-			}
+			echo '<img src="' . esc_url( STATUS_DESK_URL . 'assets/images/' . $feature[3] ) . '" alt="' . esc_attr( $feature[4] ) . '" width="900" height="546" loading="lazy" decoding="async" />';
 			echo '</div>';
 		}
 		echo '</div>';

@@ -23,6 +23,29 @@ class Emails {
 		add_action( 'woocommerce_order_action_' . self::RESEND_ACTION, array( $this, 'resend' ) );
 		add_action( self::QUEUE_HOOK, array( __CLASS__, 'send_queued' ), 10, 2 );
 		add_action( 'woocommerce_order_status_changed', array( __CLASS__, 'remember_change' ), 10, 1 );
+		add_filter( 'woocommerce_email_enabled_customer_processing_order', array( __CLASS__, 'skip_second_confirmation' ), 20, 2 );
+		add_filter( 'woocommerce_email_enabled_customer_on_hold_order', array( __CLASS__, 'skip_second_confirmation' ), 20, 2 );
+	}
+
+	public static function skip_second_confirmation( $enabled, $order = null ) {
+		if ( ! $enabled || ! $order instanceof \WC_Order || ! function_exists( 'wc_gzd_send_instant_order_confirmation' ) ) {
+			return $enabled;
+		}
+		if ( in_array( $order->get_created_via(), array( 'admin', 'rest-api' ), true ) || ! self::placing_into_own_status() ) {
+			return $enabled;
+		}
+		return wc_gzd_send_instant_order_confirmation( $order ) ? false : $enabled;
+	}
+
+	private static function placing_into_own_status() {
+		foreach ( array_keys( Settings::statuses() ) as $slug ) {
+			foreach ( array( 'pending', 'failed' ) as $from ) {
+				if ( doing_action( 'woocommerce_order_status_' . $from . '_to_' . $slug . '_notification' ) ) {
+					return true;
+				}
+			}
+		}
+		return false;
 	}
 
 	public function hook_core_emails( $mailer ) {

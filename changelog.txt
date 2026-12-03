@@ -1,5 +1,15 @@
 *** Status Desk Changelog ***
 
+2026-12-03 - version 1.9.0
+* Add - Arrange your statuses by dragging them or with the arrows ("Change order" on the Statuses screen). WooCommerce's own statuses stay where they are; the order is used in the orders list, its filters and the status dropdown.
+* Add - "Send a test email to me" next to a status's customer email. It uses a recent order and goes only to you.
+* Add - Dashboard widget "Orders by status" with the orders waiting in Pending payment, On hold, Processing and your own statuses.
+* Add - Import & export: download your statuses with their colors, icons, buttons and emails as a file and upload it in another shop. A check screen shows what will be added or changed; nothing is deleted and orders are never part of it.
+* Fix - With Germanized, customers no longer get the order confirmation twice when a new order goes straight into a paid Status Desk status (for example with Status Desk Pro's status per payment method).
+* Fix - Turning Status Desk off no longer moves orders whose status still belongs to another active plugin, for example "Partially Paid" of a deposits plugin that was imported. On the Import & export tab, "Statuses of another plugin" marks such statuses and leaves them unchecked.
+* Tweak - The next-status buttons in the orders list show the status name next to the icon, in the status color, and status badges use a softer shade of their color, like WooCommerce's own badges.
+* Tweak - German for Austria and Switzerland is loaded the same way as in the other wedoingood plugins; nothing changes for you.
+
 2026-11-27 - version 1.8.0
 * Add - Two weeks after you install Status Desk, its own screen asks once for a review on WordPress.org. "Later" asks again in 30 days; "Don't ask again" and "Leave a review" end it. A short "Rate Status Desk" line with five stars sits in the footer of Status Desk's screens.
 * Add - When you deactivate Status Desk or Status Desk Pro, a short form asks why; for Status Desk it comes after the warning about orders in Status Desk statuses. It is optional: nothing is sent unless you press "Send & turn off" (see External services).

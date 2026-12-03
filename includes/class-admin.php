@@ -30,12 +30,13 @@ class Admin {
 		add_action( 'admin_post_status_desk_import', array( $this, 'handle_import' ) );
 		add_action( 'admin_post_status_desk_save_settings', array( $this, 'handle_save_settings' ) );
 		add_action( 'admin_post_status_desk_create_example', array( $this, 'handle_create_example' ) );
+		add_action( 'admin_post_status_desk_test_email', array( $this, 'handle_test_email' ) );
 	}
 
 	public static function tabs() {
 		$tabs = array(
 			'statuses' => __( 'Statuses', 'status-desk' ),
-			'import'   => __( 'Import', 'status-desk' ),
+			'import'   => __( 'Import & export', 'status-desk' ),
 			'settings' => __( 'Settings', 'status-desk' ),
 		);
 
@@ -76,7 +77,7 @@ class Admin {
 
 		wp_enqueue_style( 'wp-color-picker' );
 		wp_enqueue_style( 'status-desk-admin', STATUS_DESK_URL . 'assets/css/admin.css', array( 'dashicons' ), STATUS_DESK_VERSION );
-		$deps = array( 'jquery', 'wp-color-picker' );
+		$deps = array( 'jquery', 'wp-color-picker', 'jquery-ui-sortable' );
 		if ( wp_script_is( 'selectWoo', 'registered' ) ) {
 			$deps[] = 'selectWoo';
 		}
@@ -93,6 +94,10 @@ class Admin {
 				'maxNextText' => sprintf( __( 'You can choose up to %d buttons.', 'status-desk' ), self::MAX_NEXT ),
 				'placeholder' => __( 'Choose statuses…', 'status-desk' ),
 				'paidHint'    => __( 'Not needed while the order counts as paid.', 'status-desk' ),
+				/* translators: 1: status that was moved, 2: status above it now */
+				'movedAfter'  => __( '%1$s is now after %2$s.', 'status-desk' ),
+				/* translators: %s: status label */
+				'topLimit'    => __( '%s cannot go above the first WooCommerce status.', 'status-desk' ),
 			)
 		);
 		wp_add_inline_style( 'status-desk-admin', Orders_List::build_css() );
@@ -213,6 +218,9 @@ class Admin {
 		if ( 'new' === sanitize_key( self::query( 'action' ) ) ) {
 			return 'new';
 		}
+		if ( 'order' === sanitize_key( self::query( 'action' ) ) ) {
+			return 'order';
+		}
 		return 'list';
 	}
 
@@ -232,6 +240,9 @@ class Admin {
 		echo '<h1 class="wp-heading-inline">' . esc_html__( 'Status Desk', 'status-desk' ) . '</h1>';
 		if ( 'statuses' === $active_tab && 'list' === $view ) {
 			echo ' <a class="page-title-action" href="' . esc_url( self::url( 'statuses', array( 'action' => 'new' ) ) ) . '">' . esc_html__( 'Add status', 'status-desk' ) . '</a>';
+			if ( ! empty( Settings::statuses() ) ) {
+				echo ' <a class="page-title-action" href="' . esc_url( self::url( 'statuses', array( 'action' => 'order' ) ) ) . '">' . esc_html__( 'Change order', 'status-desk' ) . '</a>';
+			}
 		}
 		echo '<hr class="wp-header-end">';
 
@@ -257,6 +268,8 @@ class Admin {
 			case 'statuses':
 				if ( 'list' === $view ) {
 					$this->render_statuses_list();
+				} elseif ( 'order' === $view ) {
+					Reorder::render();
 				} else {
 					$this->render_status_form_view( $view );
 				}
@@ -760,7 +773,17 @@ class Admin {
 		echo '<label class="sdesk-flag" for="sdesk-email_customer"><input type="checkbox" id="sdesk-email_customer" name="email_customer" value="1" ' . checked( ! empty( $status['email_customer'] ), true, false ) . ' /> ' . esc_html__( 'Email the customer when an order moves to this status', 'status-desk' ) . '</label>';
 		if ( $is_edit && ! empty( $editing['email_customer'] ) ) {
 			$email_id = Emails::key( $status['slug'] );
-			echo '<p class="sdesk-email-state">' . ( Emails::is_switched_on( $email_id ) ? esc_html__( 'On', 'status-desk' ) : esc_html__( 'Switched off in WooCommerce → Emails', 'status-desk' ) ) . ' · <a href="' . esc_url( Emails::settings_url( $email_id ) ) . '">' . esc_html__( 'Edit customer email', 'status-desk' ) . '</a></p>';
+			$test_url = wp_nonce_url(
+				add_query_arg(
+					array(
+						'action' => 'status_desk_test_email',
+						'status' => $status['slug'],
+					),
+					admin_url( 'admin-post.php' )
+				),
+				'status_desk_test_email'
+			);
+			echo '<p class="sdesk-email-state">' . ( Emails::is_switched_on( $email_id ) ? esc_html__( 'On', 'status-desk' ) : esc_html__( 'Switched off in WooCommerce → Emails', 'status-desk' ) ) . ' · <a href="' . esc_url( Emails::settings_url( $email_id ) ) . '">' . esc_html__( 'Edit customer email', 'status-desk' ) . '</a> · <a class="sdesk-test-email" href="' . esc_url( $test_url ) . '">' . esc_html__( 'Send a test email to me', 'status-desk' ) . '</a></p>';
 		}
 		if ( ! empty( Settings::flag( 'customer_email_once' ) ) ) {
 			echo '<p class="description">' . esc_html__( 'Sent once per order. To send it again, use the order actions on the order screen.', 'status-desk' ) . '</p>';
@@ -791,6 +814,9 @@ class Admin {
 		$external = Importer::external_statuses();
 		$counts   = Settings::order_counts();
 
+		Transfer::render();
+		echo '<h2 class="sdesk-section-title">' . esc_html__( 'Statuses of another plugin', 'status-desk' ) . '</h2>';
+
 		echo '<p class="sdesk-intro">' . esc_html__( 'Switching from another custom-status plugin? While it is still active, its statuses are listed here. Import them, check the result, then deactivate the other plugin — existing orders keep their status.', 'status-desk' ) . ' ';
 		self::print_help_tip( __( 'Works with any plugin or custom code that registers WooCommerce order statuses.', 'status-desk' ) );
 		echo '</p>';
@@ -816,8 +842,12 @@ class Admin {
 		echo '</th>';
 		echo '</tr></thead><tbody>';
 		foreach ( $external as $slug => $row ) {
-			echo '<tr><th class="check-column" scope="row"><input type="checkbox" name="import[]" value="' . esc_attr( $slug ) . '" checked id="sdesk-import-' . esc_attr( $slug ) . '" /></th>';
-			echo '<td class="column-primary"><label for="sdesk-import-' . esc_attr( $slug ) . '"><strong>' . esc_html( $row['label'] ) . '</strong></label><button type="button" class="toggle-row"><span class="screen-reader-text">' . esc_html__( 'Show more details', 'status-desk' ) . '</span></button></td>';
+			echo '<tr><th class="check-column" scope="row"><input type="checkbox" name="import[]" value="' . esc_attr( $slug ) . '"' . ( empty( $row['elsewhere'] ) ? ' checked' : '' ) . ' id="sdesk-import-' . esc_attr( $slug ) . '" /></th>';
+			echo '<td class="column-primary"><label for="sdesk-import-' . esc_attr( $slug ) . '"><strong>' . esc_html( $row['label'] ) . '</strong></label>';
+			if ( ! empty( $row['elsewhere'] ) ) {
+				echo '<p class="description sdesk-import-elsewhere">' . esc_html__( 'Belongs to a deposits or pre-orders plugin that needs it. Leave it with that plugin.', 'status-desk' ) . '</p>';
+			}
+			echo '<button type="button" class="toggle-row"><span class="screen-reader-text">' . esc_html__( 'Show more details', 'status-desk' ) . '</span></button></td>';
 			echo '<td data-colname="' . esc_attr__( 'Slug', 'status-desk' ) . '"><code>wc-' . esc_html( $slug ) . '</code></td>';
 			echo '<td data-colname="' . esc_attr__( 'Paid', 'status-desk' ) . '">' . esc_html( $row['is_paid'] ? __( 'Yes', 'status-desk' ) : __( 'No', 'status-desk' ) ) . '</td>';
 			echo '<td data-colname="' . esc_attr__( 'Orders', 'status-desk' ) . '">' . esc_html( (string) ( $counts[ $slug ] ?? 0 ) ) . '</td></tr>';
@@ -1083,6 +1113,74 @@ class Admin {
 		}
 
 		$this->redirect( 'statuses' );
+	}
+
+	public function handle_test_email() {
+		check_admin_referer( 'status_desk_test_email' );
+		$this->assert_capability();
+
+		$slug   = Settings::sanitize_slug( self::query( 'status' ) );
+		$status = '' !== $slug ? Settings::status( $slug ) : null;
+		$back   = array( 'edit' => $slug );
+		if ( null === $status || empty( $status['email_customer'] ) ) {
+			$this->set_notice( __( 'This status has no customer email. Check "Email the customer" and save the status first.', 'status-desk' ), 'error' );
+			$this->redirect( 'statuses', null === $status ? array() : $back );
+		}
+
+		$user = wp_get_current_user();
+		$to   = $user instanceof \WP_User ? sanitize_email( (string) $user->user_email ) : '';
+		if ( '' === $to || ! is_email( $to ) ) {
+			$this->set_notice( __( 'Your user account has no email address to send the test to.', 'status-desk' ), 'error' );
+			$this->redirect( 'statuses', $back );
+		}
+
+		$wait = 'status_desk_test_email_' . get_current_user_id();
+		if ( false !== get_transient( $wait ) ) {
+			$this->set_notice( __( 'A test email was just sent. Wait a few seconds before sending another one.', 'status-desk' ), 'warning' );
+			$this->redirect( 'statuses', $back );
+		}
+
+		$orders = wc_get_orders(
+			array(
+				'type'    => 'shop_order',
+				'status'  => array( 'wc-' . $slug ),
+				'limit'   => 1,
+				'orderby' => 'date',
+				'order'   => 'DESC',
+			)
+		);
+		if ( empty( $orders ) ) {
+			$orders = wc_get_orders(
+				array(
+					'type'    => 'shop_order',
+					'limit'   => 1,
+					'orderby' => 'date',
+					'order'   => 'DESC',
+				)
+			);
+		}
+		$order = empty( $orders ) ? null : reset( $orders );
+		if ( ! $order instanceof \WC_Order ) {
+			$this->set_notice( __( 'The test uses one of your orders, and there is none yet. Place a test order first.', 'status-desk' ), 'error' );
+			$this->redirect( 'statuses', $back );
+		}
+
+		$mailer = function_exists( 'WC' ) ? WC()->mailer() : null;
+		$emails = $mailer ? $mailer->get_emails() : array();
+		$email  = $emails[ Emails::key( $slug ) ] ?? null;
+		if ( ! $email instanceof Status_Email ) {
+			$this->set_notice( __( 'The test email could not be sent.', 'status-desk' ), 'error' );
+			$this->redirect( 'statuses', $back );
+		}
+
+		set_transient( $wait, 1, 10 );
+		if ( $email instanceof Status_Email && $email->send_test( $to, $order ) ) {
+			/* translators: 1: email address, 2: order number */
+			$this->set_notice( sprintf( __( 'Test email sent to %1$s, with the details of order #%2$s. The customer got nothing.', 'status-desk' ), $to, $order->get_order_number() ) );
+		} else {
+			$this->set_notice( __( 'The test email could not be sent. Check that your site can send emails, for example with an SMTP plugin.', 'status-desk' ), 'error' );
+		}
+		$this->redirect( 'statuses', $back );
 	}
 
 	public function handle_save_settings() {

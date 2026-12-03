@@ -243,9 +243,37 @@ class Pause {
 		return isset( $targets[ $slug ] ) ? $targets[ $slug ] : $slug;
 	}
 
+	public static function kept_by_other_plugins() {
+		global $wp_filter;
+		if ( ! function_exists( 'wc_get_order_statuses' ) || empty( $wp_filter['wc_order_statuses'] ) ) {
+			return array();
+		}
+		$removed = array();
+		foreach ( $wp_filter['wc_order_statuses']->callbacks as $priority => $callbacks ) {
+			foreach ( $callbacks as $callback ) {
+				if ( is_array( $callback['function'] ) && $callback['function'][0] instanceof Status_Registry ) {
+					remove_filter( 'wc_order_statuses', $callback['function'], $priority );
+					$removed[] = array( $callback['function'], $priority, $callback['accepted_args'] );
+				}
+			}
+		}
+		$others = wc_get_order_statuses();
+		foreach ( $removed as $r ) {
+			add_filter( 'wc_order_statuses', $r[0], $r[1], $r[2] );
+		}
+		$kept = array();
+		foreach ( array_keys( Settings::statuses() ) as $slug ) {
+			if ( isset( $others[ 'wc-' . $slug ] ) ) {
+				$kept[] = $slug;
+			}
+		}
+		return $kept;
+	}
+
 	public static function plan() {
 		$t        = self::tables();
-		$statuses = Settings::statuses();
+		$all      = Settings::statuses();
+		$statuses = array_diff_key( $all, array_flip( self::kept_by_other_plugins() ) );
 		$plan     = array();
 		foreach ( $statuses as $slug => $status ) {
 			$count = 0;
@@ -259,12 +287,12 @@ class Pause {
 				} while ( self::CHUNK === $found );
 			}
 			if ( $count > 0 ) {
-				$target        = self::target( $status, $statuses );
+				$target        = self::target( $status, $all );
 				$plan[ $slug ] = array(
 					'count'        => $count,
-					'label'        => self::label( $slug, $statuses ),
+					'label'        => self::label( $slug, $all ),
 					'target'       => $target,
-					'target_label' => self::label( $target, $statuses ),
+					'target_label' => self::label( $target, $all ),
 				);
 			}
 		}
@@ -276,13 +304,14 @@ class Pause {
 			wc_set_time_limit( 0 );
 		}
 		$t        = self::tables();
-		$statuses = Settings::statuses();
+		$all      = Settings::statuses();
+		$statuses = array_diff_key( $all, array_flip( self::kept_by_other_plugins() ) );
 		$moved    = array();
 		update_option( self::FLAG, time(), false );
 		foreach ( $statuses as $slug => $status ) {
-			$target = self::target( $status, $statuses );
+			$target = self::target( $status, $all );
 			/* translators: 1: Status Desk status, 2: standard WooCommerce status. */
-			$note = sprintf( __( 'Status Desk was turned off, so the order status changed from %1$s to %2$s. It changes back when Status Desk is turned on again.', 'status-desk' ), self::label( $slug, $statuses ), self::label( $target, $statuses ) );
+			$note = sprintf( __( 'Status Desk was turned off, so the order status changed from %1$s to %2$s. It changes back when Status Desk is turned on again.', 'status-desk' ), self::label( $slug, $all ), self::label( $target, $all ) );
 			foreach ( array( false, true ) as $trashed ) {
 				$last = array();
 				do {

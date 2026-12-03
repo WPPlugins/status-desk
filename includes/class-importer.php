@@ -5,6 +5,12 @@ namespace StatusDesk;
 defined( 'ABSPATH' ) || exit;
 
 class Importer {
+	const OTHER_PLUGINS = array( 'partially-paid', 'pending-deposit', 'scheduled-payment', 'pre-ordered' );
+
+	public static function belongs_elsewhere( $slug ) {
+		$slugs = (array) apply_filters( 'status_desk_statuses_of_other_plugins', self::OTHER_PLUGINS );
+		return in_array( $slug, array_map( 'strval', $slugs ), true );
+	}
 	public static function external_statuses() {
 		if ( ! function_exists( 'wc_get_order_statuses' ) ) {
 			return array();
@@ -28,6 +34,7 @@ class Importer {
 					'is_paid'            => in_array( $slug, $paid, true ) ? 1 : 0,
 					'show_in_admin_list' => ( $object && empty( $object->show_in_admin_all_list ) ) ? 0 : 1,
 					'in_reports'         => in_array( $slug, $excluded, true ) ? 0 : 1,
+					'elsewhere'          => self::belongs_elsewhere( $slug ),
 				);
 			}
 
@@ -43,7 +50,7 @@ class Importer {
 		foreach ( $slugs as $slug ) {
 			$slug = Settings::sanitize_order_status_slug( $slug );
 			if ( isset( $available[ $slug ] ) ) {
-				$wanted[ $slug ] = $available[ $slug ];
+				$wanted[ $slug ] = array_diff_key( $available[ $slug ], array( 'elsewhere' => 1 ) );
 			}
 		}
 

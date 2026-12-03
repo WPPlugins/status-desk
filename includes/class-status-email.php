@@ -110,6 +110,21 @@ class Status_Email extends \WC_Email {
 		}
 	}
 
+	public function send_test( $to, $order ) {
+		$this->setup_locale();
+		$created                              = $order->get_date_created();
+		$this->object                         = $order;
+		$this->placeholders['{order_date}']   = $created ? wc_format_datetime( $created ) : '';
+		$this->placeholders['{order_number}'] = $order->get_order_number();
+		$this->placeholders['{status}']       = $this->status['label'];
+		$this->recipient                      = $to;
+		/* translators: %s: email subject */
+		$subject = sprintf( __( '[Test] %s', 'status-desk' ), $this->get_subject() );
+		$sent    = (bool) $this->send( $to, $subject, $this->get_content(), $this->get_headers(), $this->get_attachments() );
+		$this->restore_locale();
+		return $sent;
+	}
+
 	public static function reset_counter() {
 		self::$sent_now = 0;
 	}
